@@ -1,94 +1,122 @@
-/* Service worker: cache offline + banner "Versi baru tersedia".
+/* Service Worker - Latihan Soal UAS
+ * Strategi:
+ *  - Precache app shell saat install (agar bisa dibuka offline)
+ *  - Navigasi: network-first (dapat versi terbaru), fallback ke cache saat offline
+ *  - Aset same-origin lain: stale-while-revalidate
+ *  - Request lintas-origin (ut.ac.id, wa.me, dll.) tidak disentuh
+ *  - Update TIDAK langsung aktif: menunggu pesan 'SKIP_WAITING' dari tombol
+ *    "Perbarui" di index.html, supaya progres pengguna tidak terputus.
  *
- * PENTING: setiap kali kamu upload index.html baru ke GitHub, naikkan VERSION
- * di bawah (v1 -> v2 -> v3 ...). Perubahan isi sw.js inilah yang memicu
- * browser mendeteksi pembaruan dan menampilkan banner "Perbarui" di aplikasi.
+ * Setiap kali index.html diubah, naikkan CACHE_VERSION.
  */
-var VERSION = 'v2';
-var CACHE = 'soal-uas-' + VERSION;
+const CACHE_VERSION = 'v1';
+const CACHE_NAME = 'soal-uas-' + CACHE_VERSION;
 
-/* Path relatif, supaya jalan di GitHub Pages (https://user.github.io/nama-repo/). */
-var CORE = ['./', './index.html'];
-var EXTRA = ['./manifest.webmanifest', './icon-192.png', './apple-touch-icon.png'];
+// Aset inti (relatif terhadap lokasi sw.js)
+const CORE_ASSETS = ['./', './index.html'];
 
-self.addEventListener('install', function (e) {
-  /* Tidak memanggil skipWaiting() di sini: versi baru menunggu sampai
-     pengguna menekan "Perbarui" (pesan SKIP_WAITING dari index.html). */
-  e.waitUntil(
-    caches.open(CACHE).then(function (c) {
-      return c.addAll(CORE).then(function () {
-        /* Aset tambahan opsional: kalau ada yang belum ada, jangan gagalkan instalasi. */
-        return Promise.all(EXTRA.map(function (u) { return c.add(u).catch(function () {}); }));
-      });
-    })
+// Aset opsional: kalau salah satu tidak ada, install tetap berhasil
+const OPTIONAL_ASSETS = [
+  './manifest.webmanifest',
+  './icon-192.png',
+  './apple-touch-icon.png',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      // Wajib berhasil
+      await cache.addAll(CORE_ASSETS.map((u) => new Request(u, { cache: 'reload' })));
+      // Boleh gagal
+      await Promise.allSettled(
+        OPTIONAL_ASSETS.map((u) => cache.add(new Request(u, { cache: 'reload' })))
+      );
+      // Sengaja tanpa self.skipWaiting(): aktivasi menunggu persetujuan pengguna.
+    })()
   );
 });
 
-self.addEventListener('activate', function (e) {
-  e.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) {
-        return k.indexOf('soal-uas-') === 0 && k !== CACHE;
-      }).map(function (k) { return caches.delete(k); }));
-    }).then(function () { return self.clients.claim(); })
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      // Hapus cache versi lama
+      const keys = await caches.keys();
+      await Promise.all(
+        keys
+          .filter((k) => k.startsWith('soal-uas-') && k !== CACHE_NAME)
+          .map((k) => caches.delete(k))
+      );
+      await self.clients.claim();
+    })()
   );
 });
 
-self.addEventListener('message', function (e) {
-  if (e.data === 'SKIP_WAITING') self.skipWaiting();
-});
-
-/* Halaman utama: jaringan dulu (maks 4 detik), jatuh ke cache kalau offline/lambat. */
-function networkFirst(req) {
-  return new Promise(function (resolve) {
-    var done = false;
-    function fromCache() {
-      return caches.match('./index.html', { ignoreSearch: true }).then(function (r) {
-        return r || caches.match(req, { ignoreSearch: true });
-      });
-    }
-    var timer = setTimeout(function () {
-      fromCache().then(function (r) { if (r && !done) { done = true; resolve(r); } });
-    }, 4000);
-    fetch(req).then(function (res) {
-      clearTimeout(timer);
-      if (res && res.ok) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
-      }
-      if (!done) { done = true; resolve(res); }
-    }).catch(function () {
-      clearTimeout(timer);
-      fromCache().then(function (r) {
-        if (!done) { done = true; resolve(r || new Response('Anda sedang offline.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } })); }
-      });
-    });
-  });
-}
-
-/* Aset lain (ikon, manifest): cache dulu, perbarui di latar belakang. */
-function staleWhileRevalidate(req) {
-  return caches.match(req, { ignoreSearch: true }).then(function (hit) {
-    var net = fetch(req).then(function (res) {
-      if (res && res.ok) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      }
-      return res;
-    }).catch(function () { return hit; });
-    return hit || net;
-  });
-}
-
-self.addEventListener('fetch', function (e) {
-  var req = e.request;
-  if (req.method !== 'GET') return;
-  var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; /* link luar tidak disentuh */
-
-  if (req.mode === 'navigate') {
-    e.respondWith(networkFirst(req));
-  } else {
-    e.respondWith(staleWhileRevalidate(req));
+// Dipicu tombol "Perbarui" pada banner di index.html
+self.addEventListener('message', (event) => {
+  if (event.data === 'SKIP_WAITING' || (event.data && event.data.type === 'SKIP_WAITING')) {
+    self.skipWaiting();
   }
 });
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; // biarkan link luar apa adanya
+
+  // Navigasi halaman: network-first, fallback cache
+  if (req.mode === 'navigate') {
+    event.respondWith(networkFirstNavigate(req));
+    return;
+  }
+
+  // Aset same-origin lain: stale-while-revalidate
+  event.respondWith(staleWhileRevalidate(req, event));
+});
+
+async function networkFirstNavigate(req) {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const fresh = await fetch(req);
+    if (fresh && fresh.ok) {
+      // Simpan sebagai index.html agar fallback offline selalu tersedia
+      cache.put('./index.html', fresh.clone());
+    }
+    return fresh;
+  } catch (err) {
+    const cached =
+      (await cache.match(req, { ignoreSearch: true })) ||
+      (await cache.match('./index.html')) ||
+      (await cache.match('./'));
+    if (cached) return cached;
+    return new Response('Anda sedang offline dan halaman belum tersimpan.', {
+      status: 503,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+}
+
+async function staleWhileRevalidate(req, event) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(req);
+
+  const network = fetch(req)
+    .then((res) => {
+      if (res && res.ok && res.type === 'basic') {
+        cache.put(req, res.clone());
+      }
+      return res;
+    })
+    .catch(() => null);
+
+  if (cached) {
+    event.waitUntil(network); // perbarui di latar belakang
+    return cached;
+  }
+
+  const res = await network;
+  return res || new Response('', { status: 504, statusText: 'Offline' });
+}
