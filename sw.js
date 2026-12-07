@@ -4,7 +4,7 @@
  * di bawah (v1 -> v2 -> v3 ...). Perubahan isi sw.js inilah yang memicu
  * browser mendeteksi pembaruan dan menampilkan banner "Perbarui" di aplikasi.
  */
-var VERSION = 'v1';
+var VERSION = 'v2';
 var CACHE = 'soal-uas-' + VERSION;
 
 /* Path relatif, supaya jalan di GitHub Pages (https://user.github.io/nama-repo/). */
