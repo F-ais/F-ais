@@ -319,13 +319,34 @@ h1{letter-spacing:-.02em}
 .ld-sem .t{display:block;font-size:.72rem;color:var(--mu);margin-top:2px}
 .ld-chip{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:99px;font-size:.7rem;font-weight:700}
 .ld-chip.on{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}.ld-chip.off{background:var(--bd);color:var(--mu)}
-.ld-sem.off{opacity:.6;background:transparent;border-style:dashed}.ld-sem.off[aria-pressed=true]{opacity:1}
+.ld-sem.off{opacity:.82;background:transparent;border-style:dashed}.ld-sem.off[aria-pressed=true]{opacity:1}
 .ld-req{display:flex;justify-content:center;margin-top:12px;text-decoration:none}
 .ld-q{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1.5px solid var(--bd);border-radius:12px;padding:12px 14px;min-height:46px}
 .ld-q:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
 /* === v12 === */
 .ld-lg{font-size:.82rem;margin:2px 0 6px}
 #lst .sr{padding-top:14px;padding-bottom:14px}#lst .spg{margin-top:8px}
+.cdb{background:var(--card);border:1.5px solid var(--bd);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.cdh{display:flex;align-items:center;gap:10px}
+.cdi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac)}.cdi svg{width:22px;height:22px}
+.cdh b{flex:1;min-width:0;font-size:1rem}
+.cdr{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px 8px;margin-top:12px}
+.cdu b{display:block;min-width:1.2em;font-size:2.1rem;line-height:1;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cdu span{display:block;font-size:.68rem;font-weight:600;letter-spacing:.06em;color:var(--mu);margin-top:4px}
+.cds{align-self:flex-start;font-size:1.6rem;line-height:1.1;color:var(--bd);font-weight:700}
+.cdd{margin-left:auto;text-align:right;background:color-mix(in srgb,var(--ac) 9%,transparent);border-radius:12px;padding:8px 12px}.cdd span{display:block;font-size:.75rem;color:var(--mu)}.cdd b{display:block;font-size:.9rem;color:var(--ac)}
+.cdm{margin-top:10px}.cdm b{display:block;font-size:1.15rem}.cdm span{font-size:.88rem}
+.cdf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.cdbt{font:inherit;font-weight:650;color:var(--ac);background:none;border:0;border-radius:10px;padding:8px 10px;min-height:40px;cursor:pointer}
+.cdadd{display:block;font:inherit;font-size:.88rem;font-weight:600;color:var(--mu);background:none;border:1.5px dashed var(--bd);border-radius:12px;padding:8px 14px;min-height:40px;cursor:pointer;margin:0 0 14px}
+.cdin{font:inherit;padding:8px 10px;min-height:40px;border:1.5px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);flex:1;min-width:8.5em}
+.lyg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.lyn{display:flex;align-items:center;gap:10px;padding:12px;border:1.5px solid var(--bd);border-radius:14px;color:var(--tx);text-decoration:none;background:var(--card);min-width:0}
+.lyn:hover{border-color:var(--ac)}.lyn:active{transform:scale(.98)}
+.lyn svg{flex:none;width:24px;height:24px;color:var(--ac)}
+.lyn b{display:block;font-size:.95rem}.lyn .mu{display:block;font-size:.78rem;line-height:1.3;margin-top:1px}
+.srl{display:block;padding:12px 0;border-top:1px solid var(--bd);color:var(--tx);text-decoration:none}.srl b{display:block;color:var(--ac)}.srl .mu{display:block;margin-top:2px;font-size:.85rem}
+.mdo{display:block;border:1.5px solid var(--bd);border-radius:14px;padding:14px;margin-top:10px}.mdo b{display:block;font-size:1rem}.mdo .mu{margin-top:4px;font-size:.88rem;line-height:1.45}.mdb{display:flex;justify-content:center;align-items:center;width:100%;margin-top:12px;text-decoration:none;box-sizing:border-box}
 .rpt{display:inline-block;margin-top:12px;padding:6px 0;font:600 .85rem var(--sans);color:var(--mu);text-decoration:underline;text-underline-offset:3px}.rpt:hover{color:var(--ac)}
 .fl{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em}.fl svg{display:block;width:100%;height:100%}.nb .fl{margin-left:3px;width:.95em;height:.95em}
 .tabbar .ti{display:block;height:26px}.tabbar .ti svg{width:24px;height:24px;display:block;margin:1px auto 0}
@@ -351,10 +372,11 @@ mark.mn-hl{background:color-mix(in srgb,var(--ac) 22%,transparent);color:inherit
 @media (orientation:landscape) and (max-height:520px){.tabbar .tl{display:none}.tabbar button{min-height:40px}}
 </style></head><body><div id="lp"><main>
 <div class="hdl"><div class="tg"><b>Latihan Soal UAS</b><div class="mu">PGSD &middot; Universitas Terbuka</div></div></div>
-<div id="rsm"></div>
+<div id="rsm"></div><div id="cd"></div>
 
 <div class="card" id="semc"><b>Pilih semester</b><div class="mu">Saat ini tersedia semester 5 &middot; 1.124 soal &middot; 6 mata kuliah</div><div class="ld-grid" id="semg"></div><div class="ld-lb">Cari mata kuliah</div><input class="ld-q" id="semq" type="search" placeholder="Kode atau nama, mis. SPGK4411" aria-label="Cari mata kuliah" autocomplete="off"></div>
 <div class="card" id="lcard" hidden><div class="mu" id="lttl" aria-live="polite">Mata kuliah</div><div class="mu ld-lg">Bar dan angka di kanan: soal yang pernah dijawab benar dari total soal.</div><div class="sl" id="lst"></div><div class="mu" id="lnone" hidden></div></div>
+<div class="card"><b>Layanan UT</b><div class="lyg"><a class="lyn" href="https://myut.ut.ac.id/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg><span><b>My UT</b><span class="mu">Akun dan registrasi</span></span></a><a class="lyn" href="https://elearning.ut.ac.id/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span><b>Tuton</b><span class="mu">Tutorial online</span></span></a><a class="lyn" href="https://pustaka.ut.ac.id/lib/ruangbaca" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5Z"/><path d="M12 6v13.5"/></svg><span><b>Modul</b><span class="mu">Ruang Baca Virtual</span></span></a><a class="lyn" href="https://www.ut.ac.id/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span><b>Situs UT</b><span class="mu">ut.ac.id</span></span></a><a class="lyn" id="kal" style="grid-column:1/-1" href="https://fkip.ut.ac.id/kalender-akademik/" onclick="event.preventDefault();if(window.mnGo)window.mnGo('jadwal');else window.__kalQ=1;return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>Kalender akademik</b><span class="mu" id="kalst">Jadwal registrasi, tutorial, dan UAS</span></span></a></div></div>
 <div class="card"><b>Cara belajar</b>
 <details class="advd"><summary><b>Tentang soal</b><span class="mu">Soal Baru, Soal Lama, pembahasan</span></summary><ul class="ilst"><li><b>Soal Baru</b> dan <b>Soal Lama</b> tersedia di setiap mata kuliah.</li><li>Setiap soal dilengkapi pembahasan.</li><li>Progres tersimpan otomatis di perangkat ini.</li></ul></details>
 <details class="advd"><summary><b>Mode latihan</b><span class="mu">Pembahasan muncul setelah menjawab</span></summary><p>Cocok untuk mempelajari modul. Anda bisa memilih modul tertentu, jumlah soal, urutan acak, atau hanya soal yang belum pernah benar.</p></details>
@@ -557,7 +579,7 @@ function home(){document.body.classList.remove('qz','exm');
     const sm=document.createElement('summary'),st2=$('span','mu','');sm.append($('b','','Pengaturan lanjutan'),st2);
     const fl=[ms,sel,od,nw,tm].filter(Boolean),upd=()=>{st2.textContent=fl.map(x=>x.options[x.selectedIndex].text.replace(/ \(\d+ soal\)$/,'')).join(' \u00b7 ')};
     fl.forEach(x=>x.addEventListener('change',()=>{upd();go.textContent=mode==='p'?'Mulai latihan':'Mulai ujian'}));upd();dt.append(sm,r0,r1);
-    const r2=$('div','row');r2.append(go);cfg.append(dt,r2)};
+    const r2=$('div','row');r2.append(go);if(mode==='p'){const qk=$('button','btn g','Latihan cepat 10 soal');qk.type='button';qk.onclick=()=>{const mk=mastered(CUR);let b=D().filter(q=>!mk.has(q.n));if(!b.length)b=D();start(shuf(b).slice(0,10),'p',0)};r2.append(qk)}cfg.append(dt,r2)};
   draw();c.append($('div','sgl','Mode belajar'),mt,cfg);
    {const pf=rdF(CUR),nts=rdN(CUR),pw=rdW(CUR),fl=D().filter(q=>pf.has(q.n)),nl=D().filter(q=>nts[q.n]),wr=D().filter(q=>pw.has(q.n));
     if(fl.length||nl.length||wr.length){const d=$('div','w');d.append($('div','v','Koleksi saya'),$('div','mu','Soal yang pernah salah, tanda ragu, dan catatan tersimpan di semua sesi.'));
@@ -566,7 +588,13 @@ function home(){document.body.classList.remove('qz','exm');
       if(fl.length){const b=$('button','btn g','Latih soal ragu ('+fl.length+')');b.prepend(flag(),' ');b.onclick=()=>start(shuf(fl),'p',0);r.append(b);
         const x=$('button','btn g','Kosongkan tanda ragu');let a=false;x.onclick=()=>{if(!a){a=true;x.textContent='Yakin? Ketuk lagi';return}wrF(CUR,new Set());home()};r.append(x)}
       if(nl.length){const b=$('button','btn g','\ud83d\udcdd Latih soal bercatatan ('+nl.length+')');b.onclick=()=>start(shuf(nl),'p',0);r.append(b)}
-      d.append(r);c.append(d)}}
+      d.append(r);
+      if(wr.length){const mset=mastered(CUR),mm=modsOf(D()).map(m=>{const all=D().filter(q=>q.mod===m);return {m,all,bad:wr.filter(q=>q.mod===m),ok:all.filter(q=>mset.has(q.n)).length}}).filter(x=>x.bad.length).sort((x,y)=>y.bad.length-x.bad.length||x.m-y.m).slice(0,5);
+        if(mm.length>1){const t=$('div','v','Soal salah per modul');t.style.marginTop='14px';d.append(t,$('div','mu','Modul dengan soal salah terbanyak ada di atas.'));
+          mm.forEach(x=>{const row=$('div','mrow'),mi=$('div','mi'),mt=$('div','mt'),br=$('div','bar'),f=$('i');f.style.width=pct(x.ok,x.all.length)+'%';br.append(f);
+            mt.append($('div','',mn(x.m)),$('span','',x.bad.length+' salah \u00b7 '+pct(x.ok,x.all.length)+'% dikuasai'));mi.append(mt,br);row.append(mi);
+            const b=$('button','btn g','Latih '+x.bad.length);b.setAttribute('aria-label','Latih '+x.bad.length+' soal salah di '+mn(x.m));b.onclick=()=>start(shuf(x.bad),'p',0);row.append(b);d.append(row)})}}
+      c.append(d)}}
   const sv=load();if(FOCUS){const oth=SUBJ.find(x=>x.code===CUR.code&&x.ver!==CUR.ver);if(oth){const vw=$('div',''),vs=$('div','seg');vs.setAttribute('role','group');vs.setAttribute('aria-label','Pilih versi soal');vw.append($('div','sgl','Versi soal'),vs);[CUR,oth].sort((a,b)=>a.ver===b.ver?0:(a.ver==='baru'?-1:1)).forEach(s=>{const on=s===CUR,m=mCount(s),b=$('button','sgb'+(on?' on':''));b.type='button';b.setAttribute('aria-pressed',on?'true':'false');b.append($('b','',VERS[s.ver].n),$('span','',s.data.length+' soal'+(m?' \u00b7 '+m+' pernah benar':'')));if(!on)b.onclick=()=>lpGo(s.id);vs.append(b)});c.children[2].after(vw)}rz.style.marginTop='6px';rz.style.justifyContent='center';rb.style.marginLeft='0';c.append(rz)}else app.append(sc);
   if(sv){
     const ok=sv.list.filter(q=>sv.st[q.n]&&sv.st[q.n].ok).length,an=sv.list.filter(q=>sv.ans[q.n]&&sv.ans[q.n].length).length;
@@ -579,6 +607,11 @@ function home(){document.body.classList.remove('qz','exm');
     app.append(rc,c);
   }else app.append(c);
   {const _h=histCard();if(_h)app.append(_h)}
+  {const mc=$('div','card');mc.append($('div','v','Modul mata kuliah ini'));
+    const opt=(ttl,txt,lbl,href)=>{const o=$('div','mdo'),a=$('a','btn g mdb',lbl);a.href=href;a.target='_blank';a.rel='noopener noreferrer';o.append($('b','',ttl),$('div','mu',txt),a);mc.append(o)};
+    opt('Gratis, lewat perpustakaan UT','Cari \u201c'+CUR.code+'\u201d di Ruang Baca Virtual. Butuh akun UT dan internet.','Buka Ruang Baca Virtual','https://pustaka.ut.ac.id/lib/ruangbaca');
+    opt('Versi PDF, bisa dibaca offline','Tanya admin lewat WhatsApp untuk ketersediaan dan caranya.','Tanya admin','https://wa.me/6285201197548?text='+encodeURIComponent('Halo admin, saya mau tanya tentang PDF modul untuk mata kuliah '+CUR.code+' ('+(FULL[CUR.code]||CUR.title)+'). Modul yang saya butuhkan: '));
+    app.append(mc)}
   {const bc=$('div','card');const bd=document.createElement('details');bd.className='advd bkd';const bs=document.createElement('summary');bs.append($('b','','Cadangan progres'),$('span','mu','Simpan atau pulihkan progres dari file'));bd.append(bs,$('div','mu','Simpan semua progres, soal salah, tanda ragu, dan catatan ke satu file. Pulihkan di perangkat lain atau setelah data browser terhapus.'));
     const br=$('div','row'),eb=$('button','btn g','Simpan cadangan'),ib=$('button','btn g','Pulihkan dari file'),fi=document.createElement('input'),st=$('div','mu','');st.style.marginTop='8px';st.setAttribute('role','status');
     fi.type='file';fi.accept='.json,application/json';fi.hidden=true;
@@ -925,9 +958,12 @@ function viewTentang(w){
   function card(title,body){var c=el('div','mn-card');if(title)c.append(el('b','',title));body.forEach(function(x){c.append(x)});w.append(c);return c}
   function list(tag,items){var l=el(tag,'mn-ol');items.forEach(function(t){var li=el('li','');if(typeof t==='string')li.textContent=t;else{li.append(el('b','',t[0]),' '+t[1])}l.append(li)});return l}
   card('Latihan Soal UAS',[el('div','mu','Sarana belajar mandiri mahasiswa PGSD \u00b7 Universitas Terbuka'),el('div','','Berlatih soal pilihan ganda (soal baru dan soal lama) per mata kuliah, lengkap dengan pembahasan. Saat ini tersedia '+Object.keys(codes).length+' mata kuliah semester 5 dengan '+nq.toLocaleString('id-ID')+' soal.')]);
-  card('Fitur utama',[list('ul',[['Mode latihan.','pembahasan langsung muncul setelah menjawab.'],['Mode ujian.','memakai timer, tanpa pembahasan, nilai dan tinjauan di akhir.'],['Koleksi.','kumpulan soal yang kamu tandai ragu.'],['Riwayat.','nilai tiap percobaan dan perkembangannya.'],['Cari soal.','temukan soal lewat kata kunci di soal, pilihan jawaban, atau pembahasan.']])]);
+  card('Fitur utama',[list('ul',[['Mode latihan.','pembahasan langsung muncul setelah menjawab.'],['Mode ujian.','memakai timer, tanpa pembahasan, nilai dan tinjauan di akhir.'],['Latihan cepat.','10 soal acak yang belum pernah kamu jawab benar, satu ketukan dari halaman mata kuliah.'],['Hitung mundur UAS.','isi tanggal UAS di Beranda, tersimpan di perangkat ini.'],['Koleksi.','kumpulan soal yang kamu tandai ragu.'],['Riwayat.','nilai tiap percobaan dan perkembangannya.'],['Jadwal UT.','kalender akademik Program Sarjana, pengingat, dan jadwal pribadi.'],['Cari soal.','temukan soal lewat kata kunci di soal, pilihan jawaban, atau pembahasan.']])]);
   card('Cara memakai',[list('ol',['Di Beranda, pilih semester atau cari mata kuliah, lalu pilih mata kuliahnya.','Pilih versi soal (baru atau lama), lalu mode latihan atau ujian.','Ketuk Tandai ragu pada soal yang ingin diulang. Soal itu masuk ke menu Koleksi.','Pantau nilai di menu Riwayat.'])]);
   card('Data dan cadangan',[el('div','','Progres, tanda ragu, dan catatan tersimpan di browser perangkat ini saja. Data bisa hilang jika data situs dihapus atau HP diganti.'),el('div','mu','Simpan cadangan lewat bagian "Cadangan progres" di halaman tiap mata kuliah, lalu pulihkan dari file itu di perangkat mana pun.')]);
+  var srcs=[['Ruang Baca Virtual','Modul (BMP) lengkap. Butuh akun UT.','https://pustaka.ut.ac.id/lib/ruangbaca'],['Perpustakaan Digital UT','Portal koleksi, e-book, dan e-journal.','https://pustaka.ut.ac.id/'],['Katalog online (OPAC)','Cari buku dan koleksi berdasarkan judul atau subjek.','https://opac.ut.ac.id/'],['Repository UT','Karya ilmiah UT yang terbuka untuk umum.','https://repository.ut.ac.id/'],['SUAKA-UT','Materi pembelajaran terbuka gratis.','https://pustaka.ut.ac.id/lib/oer/'],['Situs resmi UT','Informasi akademik dan layanan mahasiswa.','https://www.ut.ac.id/']];
+  var sk=card('Sumber belajar resmi',[el('div','mu','Cocokkan pembahasan dengan modul dan sumber resmi Universitas Terbuka. Tautan membuka situs luar dan butuh internet.')]);
+  srcs.forEach(function(x){var a=el('a','srl');a.href=x[2];a.target='_blank';a.rel='noopener noreferrer';a.append(el('b','',x[0]),el('span','mu',x[1]));sk.append(a)});
   var sc=card('Bagikan ke teman',[el('div','mu','Kirim tautan aplikasi ke grup kelas atau teman seangkatan.')]);
   var sb=el('button','mn-btn','Bagikan aplikasi');sb.type='button';var ss=el('div','mu','');ss.style.marginTop='8px';ss.setAttribute('role','status');
   sb.onclick=function(){var u=location.href.split('#')[0].split('?')[0];if(location.protocol==='file:'){ss.textContent='Tautan baru tersedia setelah aplikasi diunggah ke internet.';return}
@@ -936,10 +972,250 @@ function viewTentang(w){
   sc.append(sb,ss);
   var n=card('Perlu diperhatikan',[el('div','','Ini bukan situs resmi Universitas Terbuka. Pembahasan membantu belajar, tetapi bila ada perbedaan, cocokkan dengan modul dan kunci resmi dari dosen. Soal bertanda peringatan berarti soal aslinya tidak lengkap atau kuncinya perlu dicocokkan.')]);
   var sa=el('div','mu','Ada saran atau menemukan kesalahan soal? ');sa.style.marginTop='8px';var a=el('a','wa','Kirim lewat WhatsApp');a.href='https://wa.me/6285201197548';a.target='_blank';a.rel='noopener noreferrer';sa.append(a,'.');n.append(sa);
-  var cr=el('div','mu','Dibuat oleh Al Faiz.');cr.style.marginTop='8px';n.append(cr);var vr=el('div','mu','Versi 1.0 \u00b7 Desember 2026');vr.style.marginTop='8px';n.append(vr)}
+  var cr=el('div','mu','Dibuat oleh Al Faiz.');cr.style.marginTop='8px';n.append(cr);var vr=el('div','mu','Versi 1.10 \u00b7 Desember 2026');vr.style.marginTop='8px';n.append(vr)}
+/* === Jadwal UT (Shadow DOM, gaya terpisah dari halaman utama) === */
+var JDCSS=`
+:host{display:block;--seg:color-mix(in srgb,var(--tx) 7%,var(--bg));--acb:color-mix(in srgb,var(--ac) 16%,var(--card));--gr:color-mix(in srgb,var(--ok) 55%,var(--card))}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.top{display:flex;gap:8px;margin:14px 0 12px}
+.top input{flex:1;min-width:0;border:1.5px solid var(--bd);border-radius:12px;padding:10px 14px;font:inherit;background:var(--card);color:var(--tx);min-height:46px}
+.nbell{flex:none;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--ac);display:grid;place-items:center}.nbell svg{width:22px;height:22px}
+.seg{display:flex;background:var(--seg);border-radius:16px;padding:5px;gap:4px}
+.seg button{flex:1;border:0;background:none;border-radius:12px;padding:10px 4px;font-weight:650;font-size:.9rem;color:var(--mu);display:flex;gap:6px;align-items:center;justify-content:center;min-height:44px}
+.seg button.on{background:var(--card);color:var(--ac);box-shadow:0 1px 3px rgba(16,26,51,.12)}
+.seg svg,.chip svg{width:18px;height:18px;flex:none}
+.seg button{white-space:nowrap}@media (max-width:440px){.seg button{font-size:.86rem;padding:10px 2px}.seg svg{display:none}}
+[hidden]{display:none!important}
+.vw{display:flex;gap:6px;margin:10px 0 0}
+.vw button{flex:1;border:1.5px solid var(--bd);background:var(--card);border-radius:12px;padding:8px;min-height:42px;font-weight:650;font-size:.9rem;color:var(--mu);display:flex;gap:6px;align-items:center;justify-content:center}
+.vw button.on{background:var(--acb);border-color:var(--ac);color:var(--ac)}.vw svg{width:18px;height:18px}
+.mh{display:flex;align-items:center;gap:8px;margin:16px 0 10px}.mh b{flex:1;text-align:center;font-size:1.05rem}
+.mh button{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);display:grid;place-items:center;color:var(--tx)}.mh svg{width:20px;height:20px}
+.mh .tdy{width:auto;padding:0 12px;font-weight:650;font-size:.85rem;color:var(--ac)}
+.wd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.75rem;font-weight:700;color:var(--mu);margin-bottom:4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dc{min-height:50px;border:1.5px solid var(--bd);background:var(--card);border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 0 0;font-size:.92rem;font-variant-numeric:tabular-nums;color:var(--tx)}
+.dc.x{border:0;background:none;visibility:hidden}
+.dc.td{border-color:var(--ac);font-weight:800;color:var(--ac)}
+.dc.sl{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.dots{display:flex;gap:3px;height:6px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--c)}.dc.sl .dots i{background:var(--onac)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0 0;padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:7px;border:1.5px solid var(--bd);background:var(--card);border-radius:999px;padding:8px 15px;min-height:42px;font-weight:650;font-size:.92rem;color:var(--tx)}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.sum{display:flex;align-items:center;gap:16px;background:var(--ac);color:var(--onac);border-radius:20px;padding:20px;margin:12px 0 18px}
+.sum .si{flex:none;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}.sum svg{width:26px;height:26px}
+.sum b{display:block;font-size:1.3rem;line-height:1.2}.sum span{opacity:.85;font-size:.92rem}
+.gh{display:flex;align-items:center;gap:10px;margin:20px 0 10px;font-size:.78rem;font-weight:700;letter-spacing:.03em;color:var(--mu);text-transform:uppercase}
+.gh::after{content:"";flex:1;height:1px;background:var(--bd)}
+.gh.on{color:var(--ok);text-transform:none;font-size:1rem;letter-spacing:0}.gh.on::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.gh.on em{font-style:normal;font-size:.8rem;background:var(--okb);border-radius:99px;padding:1px 10px}
+.gh.pl{text-transform:none;font-size:.95rem;color:var(--tx)}
+.ev{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:12px}
+.ico{flex:none;width:56px;height:56px;border-radius:16px;background:var(--cb);color:var(--c);display:grid;place-items:center}.ico svg{width:26px;height:26px}
+.bd{flex:1;min-width:0}.tg{display:flex;gap:6px;flex-wrap:wrap}
+.t{font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:9px;background:var(--cb);color:var(--c)}
+.t.s{background:var(--okb);color:var(--ok)}.t.h{background:var(--seg);color:var(--mu)}.t.h.r{background:var(--nob);color:var(--no)}.t.h.a{background:var(--wnb);color:var(--wn)}
+.bd h3{margin:6px 0 2px;font-size:1.05rem;line-height:1.28;font-weight:750}.dt{margin:0;color:var(--mu);font-size:.92rem}
+.pb{height:8px;border-radius:99px;background:var(--seg);overflow:hidden;margin:12px 0 6px}.pb i{display:block;height:100%;background:var(--gr);border-radius:99px}
+.pt{margin:0;font-size:.82rem;color:var(--mu)}
+.ev.pg{flex-wrap:wrap}.ev.pg .bd{flex-basis:calc(100% - 140px)}.ev.pg .pw{flex-basis:100%;order:5}
+.bl{flex:none;width:48px;height:48px;border-radius:14px;border:0;background:var(--seg);color:var(--mu);display:grid;place-items:center;align-self:center}
+.bl.on{background:var(--acb);color:var(--ac)}.bl svg{width:22px;height:22px}
+.add{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px dashed var(--ac);border-radius:18px;padding:14px 16px;margin-bottom:14px;color:var(--ac)}
+.add .ico{--c:var(--ac);--cb:var(--acb);width:48px;height:48px;border-radius:14px}.add b{display:block;font-size:1rem}.add span{color:var(--mu);font-size:.88rem}
+.emp{text-align:center;color:var(--mu);padding:36px 12px}.emp b{display:block;color:var(--tx);margin-bottom:4px}
+.md{position:fixed;inset:0;z-index:20;background:rgba(8,10,14,.55);display:grid;place-items:center;padding:16px}.md[hidden]{display:none}
+.mb{background:var(--card);color:var(--tx);border-radius:20px;padding:20px;width:min(440px,100%)}.mb h2{margin:0 0 12px;font-size:1.15rem}
+.mb label{display:block;font-size:.85rem;font-weight:650;color:var(--mu);margin:12px 0 4px}
+.mb input{width:100%;border:1.5px solid var(--bd);border-radius:12px;padding:11px 12px;font:inherit;background:var(--bg);color:var(--tx);min-height:46px}
+.ma{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}.ma button{border:0;border-radius:12px;padding:11px 18px;min-height:46px;font-weight:700;background:none;color:var(--mu)}.ma .ok{background:var(--ac);color:var(--onac)}
+.src{margin:24px 0 0;font-size:.82rem;color:var(--mu)}.src a{color:var(--ac)}
+.er{color:var(--no);font-size:.85rem;min-height:1.2em;margin-top:8px}
+.ts{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:30;max-width:90vw}.ts[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+`;
+var JDHTML=`
+<div class="top"><input id="q" type="search" placeholder="Cari acara, mis. ujian" aria-label="Cari acara" autocomplete="off"><button class="nbell" id="bn" type="button" aria-label="Aktifkan notifikasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg></button></div>
+<div class="seg" id="seg" role="tablist"></div>
+<div class="vw" id="vw"></div>
+<div class="chips" id="chips"></div>
+<div id="v"></div>
+<p class="src">Sumber: tabel Kalender Akademik UT 2026/2027 Program Sarjana di <a href="https://fkip.ut.ac.id/kalender-akademik/" target="_blank" rel="noopener noreferrer">fkip.ut.ac.id</a>. Jadwal dapat berubah, cek pembaruan di <a href="https://www.ut.ac.id/kalender-akademik" target="_blank" rel="noopener noreferrer">ut.ac.id/kalender-akademik</a>.</p>
+<div class="md" id="md" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="mh"><h2 id="mh">Tambah jadwal pribadi</h2>
+<label for="mt">Nama kegiatan</label><input id="mt" maxlength="80" placeholder="Mis. Kumpul tugas 3">
+<label for="ms">Tanggal mulai</label><input id="ms" type="date">
+<label for="me">Tanggal selesai (boleh dikosongkan)</label><input id="me" type="date">
+<div class="er" id="er" role="alert"></div>
+<div class="ma"><button type="button" id="mx">Batal</button><button type="button" class="ok" id="mk">Simpan</button></div></div></div>
+<div class="ts" id="ts" hidden role="status"></div>
+`;
+/* Sumber: tabel Kalender Akademik UT 2026/2027 Program Sarjana, https://fkip.ut.ac.id/kalender-akademik/
+   kolom: id, kategori, judul, mulai, selesai, semester (g=ganjil, n=genap), pengingat bawaan */
+var JD_E=[
+['g-reg','registrasi','Registrasi Mata Kuliah','2026-06-01','2026-08-05','g',0],
+['g-pmu','registrasi','Pendaftaran Mahasiswa Baru (Jalur Umum)','2026-05-04','2026-07-22','g',0],
+['g-pmr','registrasi','Pendaftaran Mahasiswa Baru (Jalur RPL/Alih Kredit)','2026-05-04','2026-06-24','g',0],
+['g-akt','tutorial','Aktivasi Tuton untuk Maba','2026-06-01','2026-08-24','g',0],
+['g-ttm','tutorial','Tutorial Tatap Muka (TTM)','2026-09-05','2026-11-22','g',1],
+['g-tut','tutorial','Tutorial Online (Tuton)','2026-09-14','2026-11-23','g',1],
+['g-tpb','taps','Bimbingan TAPS','2026-09-14','2026-12-08','g',1],
+['g-tpu','taps','Unggah TAPS','2026-09-28','2026-12-08','g',1],
+['g-uat','ujian','Ujian Akhir Semester (Tatap Muka)','2026-11-28','2026-11-29','g',1],
+['g-uao','ujian','Ujian Akhir Semester (Ujian Online)','2026-11-28','2026-12-13','g',1],
+['n-pmu','registrasi','Pendaftaran Mahasiswa Baru (Jalur Umum)','2026-10-05','2027-01-06','n',0],
+['n-pmr','registrasi','Pendaftaran Mahasiswa Baru (Jalur RPL/Alih Kredit)','2026-10-05','2026-12-08','n',0],
+['n-reg','registrasi','Registrasi Mata Kuliah','2026-10-05','2027-01-20','n',1],
+['n-akt','tutorial','Aktivasi Tuton untuk Maba','2026-10-05','2027-02-11','n',0],
+['n-ttm','tutorial','Tutorial Tatap Muka (TTM)','2027-02-20','2027-05-23','n',1],
+['n-tut','tutorial','Tutorial Online (Tuton)','2027-03-01','2027-05-24','n',1],
+['n-tpb','taps','Bimbingan TAPS','2027-03-01','2027-06-07','n',1],
+['n-tpu','taps','Unggah TAPS','2027-03-15','2027-06-07','n',1],
+['n-uat','ujian','Ujian Akhir Semester (Tatap Muka)','2027-05-29','2027-05-30','n',1],
+['n-uao','ujian','Ujian Akhir Semester (Ujian Online)','2027-05-29','2027-06-13','n',1]];
+
+function jdStatus(){
+ var T=new Date();T=new Date(T.getFullYear(),T.getMonth(),T.getDate());
+ var P=function(x){var a=x.split('-');return new Date(+a[0],+a[1]-1,+a[2])},D=function(a,b){return Math.round((b-a)/864e5)};
+ var M=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+ var sh=function(t){return t.replace('Ujian Akhir Semester (Ujian Online)','UAS Online').replace('Ujian Akhir Semester (Tatap Muka)','UAS Tatap Muka').replace('Tutorial Tatap Muka (TTM)','TTM').replace('Tutorial Online (Tuton)','Tuton')};
+ var best=null,nx=null;
+ JD_E.forEach(function(e){var st=P(e[3]),f=P(e[4]);
+  if(e[1]==='ujian'&&st<=T&&f>=T&&(!best||f<best.f))best={t:e[2],f:f};
+  if(st>T&&(!nx||st<nx.s))nx={t:e[2],s:st}});
+ if(best){var n=D(T,best.f);return sh(best.t)+' berlangsung \u00b7 '+(n?'sisa '+n+' hari':'berakhir hari ini')}
+ if(nx)return sh(nx.t)+' mulai '+nx.s.getDate()+' '+M[nx.s.getMonth()]+' \u00b7 H-'+D(T,nx.s);
+ return 'Jadwal registrasi, tutorial, dan UAS'}
+function updKal(){var e=document.getElementById('kalst');if(e)e.textContent=jdStatus()}
+function viewJadwal(w){
+var host=el('div'),R0=host.attachShadow({mode:'open'});w.append(host);
+function $(id){return R0.getElementById(id)}
+try{var m=getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)||[255,255,255];if((0.299*m[0]+0.587*m[1]+0.114*m[2])<128)host.setAttribute('data-dk','')}catch(e){}
+
+var MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],MONF=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function dy(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function P(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function df(a,b){return Math.round((b-a)/864e5)}
+var TODAY=dy(new Date());
+/* kategori: nama, ikon, warna terang [fg,bg], gelap [fg,bg] */
+var CAT={
+ujian:['Ujian','<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M4 20h6"/>',['#d93636','#fde8e8'],['#ff8f8f','#3a1c1f']],
+tutorial:['Tutorial','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',['#0566ff','#e6f0ff'],['#8fb8ff','#1b2a4a']],
+taps:['TAPS','<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5"/>',['#4338ca','#e8e9fb'],['#a5a8ff','#23264d']],
+registrasi:['Registrasi','<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6"/>',['#b7690a','#fdf0d9'],['#f5c451','#33290f']],
+pribadi:['Pribadi','<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',['#7c3aed','#efe7fd'],['#c4a5ff','#2a1d47']]};
+var CL='',CD='';for(var k in CAT){CL+='.k-'+k+'{--c:'+CAT[k][2][0]+';--cb:'+CAT[k][2][1]+'}';CD+=':host([data-dk]) .k-'+k+'{--c:'+CAT[k][3][0]+';--cb:'+CAT[k][3][1]+'}'}
+R0.innerHTML='<style>'+JDCSS+CL+CD+'</style>'+JDHTML;
+var E=JD_E;
+function ld(k,f){try{var v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var R=ld('jadwal_rem2',null),C=ld('jadwal_custom',[]),HID=ld('jadwal_hide2',[]);
+if(!R){R={};E.forEach(function(e){R[e[0]]=!!e[6]})}
+function items(){var a=E.map(function(e){return{id:e[0],k:e[1],t:e[2],s:P(e[3]),e:P(e[4]),sem:e[5]}});
+ return a.concat(C.map(function(c){return{id:c.id,k:'pribadi',t:c.t,s:P(c.s),e:P(c.e||c.s),sem:'p',own:1}}))}
+function st(x){return x.e<TODAY?'done':x.s<=TODAY?'on':'soon'}
+function near(x){var l=new Date(TODAY.getTime()+30*864e5);return x.s<=l&&x.e>=TODAY&&(x.e<=l||x.s>TODAY)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dm(d){return d.getDate()+' '+MON[d.getMonth()]}
+function dmy(d){return dm(d)+' '+d.getFullYear()}
+function rng(x){if(+x.s===+x.e)return dmy(x.s);return (x.s.getFullYear()===x.e.getFullYear()?dm(x.s):dmy(x.s))+' \u2013 '+dmy(x.e)}
+function ago(x){var d=df(x.e,TODAY);if(d<1)return 'hari ini';if(d<7)return d+' hari lalu';if(d<30)return Math.floor(d/7)+' minggu lalu';return Math.floor(d/30)+' bulan lalu'}
+var BELL='<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/>',BELLF='<path fill="currentColor" d="M12 3a6 6 0 0 0-6 6v4.5L4.5 16.5h15L18 13.5V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0z"/>';
+function svg(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+function card(x,cal){var s=st(x),c=CAT[x.k],h='',on=R[x.id],tot=df(x.s,x.e)+1,pg=s==='on'&&tot>1;
+ var tags='<span class="t">'+c[0]+'</span>';
+ if(s==='on')tags+='<span class="t s">Berlangsung</span>';
+ else if(s==='soon'){var n=df(TODAY,x.s);tags+='<span class="t h'+(n<=1?' r':n<=30?' a':'')+'">H-'+n+'</span>'}
+ else tags+='<span class="t h">'+ago(x)+'</span>';
+ var date=(s==='soon'?'mulai ':'')+rng(x);
+ var act=s==='done'?(cal?'':'<button class="bl" type="button" data-hide="'+x.id+'" aria-label="Hapus dari riwayat: '+esc(x.t)+'">'+svg('<path d="M6 6l12 12M18 6 6 18"/>')+'</button>')
+  :'<button class="bl'+(on?' on':'')+'" type="button" data-bell="'+x.id+'" aria-pressed="'+!!on+'" aria-label="Pengingat: '+esc(x.t)+'">'+svg(on?BELLF:BELL)+'</button>';
+ h+='<article class="ev k-'+x.k+(pg?' pg':'')+'"><div class="ico">'+svg(c[1])+'</div><div class="bd"><div class="tg">'+tags+'</div><h3>'+esc(x.t)+'</h3><p class="dt">'+date+'</p></div>'+act;
+ if(pg){var d=df(x.s,TODAY)+1;h+='<div class="pw"><div class="pb"><i style="width:'+Math.round(d/tot*100)+'%"></i></div><p class="pt">hari ke-'+d+' dari '+tot+' \u00b7 sisa '+(tot-d)+' hari</p></div>'}
+ return h+'</article>'}
+var tab='umum',flt='all',q='',vw='daftar',cy=TODAY.getFullYear(),cm=TODAY.getMonth();
+function z2(n){return (n<10?'0':'')+n}
+function isoD(d){return d.getFullYear()+'-'+z2(d.getMonth()+1)+'-'+z2(d.getDate())}
+var sel=isoD(TODAY),DAYF=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+function match(x){return !q||x.t.toLowerCase().indexOf(q)>-1}
+function summary(ic,big,small){return '<div class="sum"><div class="si">'+svg(ic)+'</div><div><b>'+big+'</b><span>'+small+'</span></div></div>'}
+var ICAL='<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>';
+function section(list,onlyHead){return list.map(card).join('')}
+function vUmum(){var all=items().filter(function(x){return !x.own&&st(x)!=='done'});
+ var L=all.filter(function(x){return(flt==='all'||x.k===flt)&&match(x)});
+ var h=flt==='all'&&!q?summary(ICAL,all.filter(near).length+' acara mendekat','dalam 30 hari ke depan'):summary(ICAL,L.length+' acara',q?'hasil pencarian':'kategori '+CAT[flt][0]);
+ if(!L.length)return h+'<div class="emp"><b>Tidak ada acara</b>Coba kategori lain atau ubah kata kunci.</div>';
+ var on=L.filter(function(x){return st(x)==='on'});
+ if(on.length)h+='<div class="gh on">Sedang berlangsung <em>'+on.length+'</em></div>'+section(on);
+ [['g','Semester 2026/2027 Ganjil'],['n','Semester 2026/2027 Genap']].forEach(function(g){var l=L.filter(function(x){return st(x)==='soon'&&x.sem===g[0]});if(l.length)h+='<div class="gh">'+g[1]+'</div>'+section(l)});
+ return h}
+function addBtn(){return '<button class="add" type="button" id="ad"><div class="ico">'+svg('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M12 12.5v5M9.5 15h5"/>')+'</div><div><b>Tambah jadwal pribadi</b><span>Ujian, tugas, atau pengingat sendiri</span></div></button>'}
+function vSaya(){var all=items().filter(function(x){return st(x)!=='done'&&R[x.id]&&match(x)});
+ var h=summary('<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4M4 5l1.5-1.5M20 5l-1.5-1.5"/>',all.length+' pengingat aktif',all.filter(near).length+' mendekat dalam 30 hari');
+ h+=addBtn();
+ var on=all.filter(function(x){return st(x)==='on'}),sn=all.filter(function(x){return st(x)==='soon'}).sort(function(a,b){return (b.own?1:0)-(a.own?1:0)||(a.own?a.s-b.s:0)});
+ if(!all.length)return h+'<div class="emp"><b>Belum ada pengingat</b>Ketuk ikon lonceng pada acara di tab Umum.</div>';
+ if(on.length)h+='<div class="gh on">Sedang berlangsung <em>'+on.length+'</em></div>'+section(on);
+ if(sn.length)h+='<div class="gh pl">Akan datang</div>'+section(sn);
+ return h}
+function vRiw(){var all=items().filter(function(x){return st(x)==='done'&&HID.indexOf(x.id)<0&&match(x)}).sort(function(a,b){return b.e-a.e||b.s-a.s});
+ var h=summary('<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4.5l3 1.5"/>',all.length+' riwayat','acara & pengingat yang telah berakhir');
+ if(!all.length)return h+'<div class="emp"><b>Riwayat kosong</b>Acara yang sudah lewat akan muncul di sini.</div>';
+ var last='';all.forEach(function(x){var m=MONF[x.e.getMonth()]+' '+x.e.getFullYear();if(m!==last){h+='<div class="gh">'+m+'</div>';last=m}h+=card(x)});return h}
+function vBulan(){
+ var pool=tab==='umum'?items().filter(function(x){return !x.own&&(flt==='all'||x.k===flt)&&match(x)}):items().filter(function(x){return R[x.id]&&match(x)});
+ var f=new Date(cy,cm,1),l=new Date(cy,cm+1,0),h=tab==='saya'?addBtn():'';
+ h+='<div class="mh"><button type="button" data-mv="-1" aria-label="Bulan sebelumnya">'+svg('<path d="M15 6l-6 6 6 6"/>')+'</button><b>'+MONF[cm]+' '+cy+'</b><button type="button" class="tdy" data-mv="0">Hari ini</button><button type="button" data-mv="1" aria-label="Bulan berikutnya">'+svg('<path d="M9 6l6 6-6 6"/>')+'</button></div>';
+ h+='<div class="wd">'+['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(function(n){return '<span>'+n+'</span>'}).join('')+'</div><div class="cal">';
+ for(var i=0;i<(f.getDay()+6)%7;i++)h+='<span class="dc x"></span>';
+ for(var d=1;d<=l.getDate();d++){var dt=new Date(cy,cm,d),ev=pool.filter(function(x){return x.s<=dt&&x.e>=dt}),ks=[];ev.forEach(function(x){if(ks.indexOf(x.k)<0)ks.push(x.k)});
+  var id=isoD(dt),lb=d+' '+MONF[cm]+' '+cy+(ev.length?', '+ev.length+' acara':', tidak ada acara');
+  h+='<button type="button" class="dc'+(+dt===+TODAY?' td':'')+(id===sel?' sl':'')+'" data-day="'+id+'" aria-label="'+lb+'" aria-pressed="'+(id===sel)+'">'+d+'<span class="dots">'+ks.slice(0,3).map(function(k){return '<i class="k-'+k+'"></i>'}).join('')+'</span></button>'}
+ h+='</div>';
+ var list,title;
+ if(sel&&sel.slice(0,7)===cy+'-'+z2(cm+1)){var dd=P(sel);list=pool.filter(function(x){return x.s<=dd&&x.e>=dd});title=DAYF[dd.getDay()]+', '+dmy(dd)}
+ else{list=pool.filter(function(x){return x.s<=l&&x.e>=f});title='Acara di '+MONF[cm]+' '+cy}
+ h+='<div class="gh pl">'+title+'</div>';
+ return h+(list.length?list.map(function(x){return card(x,1)}).join(''):'<div class="emp"><b>Tidak ada acara</b>Ketuk tanggal lain atau ganti bulan.</div>')}
+function paint(){
+ var seg=[['umum','Umum',ICAL],['saya','Jadwal Saya','<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/>'],['riwayat','Riwayat','<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4.5l3 1.5"/>']];
+ $('seg').innerHTML=seg.map(function(s){return '<button type="button" role="tab" data-tab="'+s[0]+'" aria-selected="'+(tab===s[0])+'" class="'+(tab===s[0]?'on':'')+'">'+svg(s[2])+s[1]+'</button>'}).join('');
+ var vwb=$('vw');vwb.hidden=tab==='riwayat';
+ vwb.innerHTML=[['daftar','Daftar','<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'],['bulan','Bulan',ICAL]].map(function(b){return '<button type="button" data-vw="'+b[0]+'" aria-pressed="'+(vw===b[0])+'" class="'+(vw===b[0]?'on':'')+'">'+svg(b[2])+b[1]+'</button>'}).join('');
+ var ch=$('chips');ch.hidden=tab!=='umum';
+ if(tab==='umum'){var base=items().filter(function(x){return !x.own&&st(x)!=='done'}),cnt={};base.forEach(function(x){cnt[x.k]=(cnt[x.k]||0)+1});
+  var keep=ch.scrollLeft;ch.innerHTML='<button type="button" class="chip'+(flt==='all'?' on':'')+'" data-f="all">Semua '+base.length+'</button>'+['ujian','tutorial','taps','registrasi'].filter(function(k){return cnt[k]}).map(function(k){return '<button type="button" class="chip'+(flt===k?' on':'')+'" data-f="'+k+'">'+svg(CAT[k][1])+CAT[k][0]+' '+cnt[k]+'</button>'}).join('');ch.scrollLeft=keep}
+ $('v').innerHTML=tab!=='riwayat'&&vw==='bulan'?vBulan():tab==='umum'?vUmum():tab==='saya'?vSaya():vRiw()}
+function toast(m){var t=$('ts');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},2600)}
+function remind(){if(!('Notification' in window)||Notification.permission!=='granted')return;var key='jadwal_notif_'+TODAY.getTime();if(ld(key,0))return;var n=[];
+ items().forEach(function(x){if(!R[x.id])return;var s=st(x),a=df(TODAY,x.s),b=df(TODAY,x.e);if(s==='soon'&&a<=1)n.push(x.t+(a?' mulai besok':' mulai hari ini'));else if(s==='on'&&b<=1&&x.s<x.e)n.push(x.t+(b?' berakhir besok':' berakhir hari ini'))});
+ if(n.length){sv(key,1);try{new Notification('Jadwal UT',{body:n.slice(0,4).join('\n')})}catch(e){}}}
+R0.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+ if(t.dataset.tab){tab=t.dataset.tab;paint();return}
+ if(t.dataset.f){flt=t.dataset.f;paint();return}
+ if(t.dataset.vw){vw=t.dataset.vw;paint();return}
+ if(t.dataset.mv!=null){if(t.dataset.mv==='0'){cy=TODAY.getFullYear();cm=TODAY.getMonth();sel=isoD(TODAY)}else{var nd=new Date(cy,cm+(+t.dataset.mv),1);cy=nd.getFullYear();cm=nd.getMonth();sel=null}paint();return}
+ if(t.dataset.day){var y0=sheet?sheet.scrollTop:0;sel=sel===t.dataset.day?null:t.dataset.day;paint();if(sheet)sheet.scrollTop=y0;return}
+ if(t.dataset.bell){var id=t.dataset.bell;R[id]=!R[id];sv('jadwal_rem2',R);var y=sheet?sheet.scrollTop:0;paint();if(sheet)sheet.scrollTop=y;toast(R[id]?'Pengingat dinyalakan':'Pengingat dimatikan');return}
+ if(t.dataset.hide){HID.push(t.dataset.hide);sv('jadwal_hide2',HID);paint();return}
+ if(t.id==='ad'){$('md').hidden=false;$('er').textContent='';$('mt').focus()}});
+$('q').oninput=function(){q=this.value.trim().toLowerCase();paint()};
+$('bn').onclick=function(){if(!('Notification' in window)){toast('Browser ini belum mendukung notifikasi');return}
+ Notification.requestPermission().then(function(p){toast(p==='granted'?'Notifikasi aktif. Pengingat muncul saat aplikasi dibuka.':'Izin notifikasi ditolak');remind()})};
+$('mx').onclick=function(){$('md').hidden=true};
+$('mk').onclick=function(){var t=$('mt').value.trim(),s=$('ms').value,e=$('me').value,er=$('er');
+ if(!t){er.textContent='Isi nama kegiatan.';return}if(!s){er.textContent='Pilih tanggal mulai.';return}if(e&&e<s){er.textContent='Tanggal selesai tidak boleh sebelum tanggal mulai.';return}
+ var id='c'+Date.now();C.push({id:id,t:t,s:s,e:e||s});R[id]=true;sv('jadwal_custom',C);sv('jadwal_rem2',R);
+ ['mt','ms','me'].forEach(function(i){$(i).value=''});$('md').hidden=true;paint();toast('Jadwal ditambahkan')};
+R0.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('md').hidden){$('md').hidden=true;e.stopPropagation()}});
+paint();remind();
+
+}
 function go(k){
-  if(k==='home'){closeSheet();setOn('home');if(typeof lpGo==='function')lpGo(null);else scrollTo({top:0,behavior:'smooth'});return}
-  setOn(k);
+  if(k==='home'){closeSheet();setOn('home');updKal();if(typeof lpGo==='function')lpGo(null);else scrollTo({top:0,behavior:'smooth'});return}
+  setOn(k==='jadwal'?'home':k);
+  if(k==='jadwal')openSheet('Jadwal UT','Kalender akademik Program Sarjana 2026/2027.',viewJadwal);
   if(k==='cari')openSheet('Cari soal','Cari kata kunci di soal, pilihan jawaban, dan pembahasan.',viewSearch);
   if(k==='koleksi')openSheet('Koleksi','Soal yang kamu tandai ragu.',viewKoleksi);
   if(k==='riwayat')openSheet('Riwayat nilai','Perkembangan nilai per mata kuliah.',viewRiwayat);
@@ -947,26 +1223,56 @@ function go(k){
 nav=el('nav','tabbar');nav.setAttribute('aria-label','Menu utama');
 var IC={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',cari:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',koleksi:'<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>',riwayat:'<path d="M5 20v-8"/><path d="M12 20V5"/><path d="M19 20v-6"/>',tentang:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/>'};[['home','Beranda'],['cari','Cari soal'],['koleksi','Koleksi'],['riwayat','Riwayat'],['tentang','Tentang']].forEach(function(x){var b=el('button','');b.type='button';var ti=el('span','ti');ti.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[x[0]]+'</svg>';b.append(ti,el('span','tl',x[1]));b.onclick=function(){go(x[0])};tabs[x[0]]=b;nav.append(b)});
 setOn('home');document.body.append(nav);window.mnGo=go;
+if(window.__kalQ){window.__kalQ=0;go('jadwal')}
+updKal();document.addEventListener('visibilitychange',function(){if(!document.hidden)updKal()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet)go('home')});
 })();
 </script>
 <script>
 (function(){
 var SEMS={5:['SPGK4411','SPGK4410','SPGK4202','SPGK4103','FSIK4102','FSIK4107']};
-var g=document.getElementById('semg'),q=document.getElementById('semq'),lc=document.getElementById('lcard'),tt=document.getElementById('lttl'),ln=document.getElementById('lnone'),lst=document.getElementById('lst'),cur=0;
+var g=document.getElementById('semg'),q=document.getElementById('semq'),lc=document.getElementById('lcard'),tt=document.getElementById('lttl'),ln=document.getElementById('lnone'),lg=lc.querySelector('.ld-lg'),lst=document.getElementById('lst'),cur=0;
 function codeOf(a){var c=a.querySelector('.sc');return c?c.textContent.trim():''}
 function mark(n){[].forEach.call(g.children,function(b,i){b.setAttribute('aria-pressed',String(i+1===n))})}
 function apply(){var t=q.value.trim().toLowerCase(),n=0,rows=[].slice.call(lst.querySelectorAll('a.sr'));
-  if(t.length>=2){lc.hidden=false;tt.textContent='Hasil pencarian';rows.forEach(function(a){var ok=(codeOf(a)+' '+a.textContent).toLowerCase().indexOf(t)>-1;a.hidden=!ok;if(ok)n++});ln.hidden=!!n;if(!n)ln.textContent='Mata kuliah tidak ditemukan. Cek lagi kode atau namanya, atau pilih lewat semester.';mark(0);return}
+  if(t.length>=2){lc.hidden=false;tt.textContent='Hasil pencarian';rows.forEach(function(a){var ok=(codeOf(a)+' '+a.textContent).toLowerCase().indexOf(t)>-1;a.hidden=!ok;if(ok)n++});ln.hidden=!!n;lg.hidden=!n;if(!n)ln.textContent='Mata kuliah tidak ditemukan. Cek lagi kode atau namanya, atau pilih lewat semester.';mark(0);return}
   if(!cur){lc.hidden=true;mark(0);return}
   lc.hidden=false;tt.textContent='Semester '+cur;var l=SEMS[cur]||[];rows.forEach(function(a){var ok=l.indexOf(codeOf(a))>-1;a.hidden=!ok;if(ok)n++});
-  ln.hidden=!!n;if(!n){ln.textContent='Soal semester '+cur+' belum tersedia. Sementara itu kamu bisa berlatih di semester 5, atau minta semester ini agar diprioritaskan.';var wa=document.createElement('a');wa.className='btn g ld-req';wa.target='_blank';wa.rel='noopener noreferrer';wa.href='https://wa.me/6285201197548?text='+encodeURIComponent('Halo, saya mau minta soal UAS semester '+cur+'.');wa.textContent='Minta semester '+cur;ln.append(wa)}mark(cur)}
+  ln.hidden=!!n;lg.hidden=!n;if(!n){ln.textContent='Soal semester '+cur+' belum tersedia. Sementara itu kamu bisa berlatih di semester 5, atau minta semester ini agar diprioritaskan.';var wa=document.createElement('a');wa.className='btn g ld-req';wa.target='_blank';wa.rel='noopener noreferrer';wa.href='https://wa.me/6285201197548?text='+encodeURIComponent('Halo, saya mau minta soal UAS semester '+cur+'.');wa.textContent='Minta semester '+cur;ln.append(wa)}mark(cur)}
 for(var i=1;i<=9;i++)(function(n){var ok=!!SEMS[n],b=document.createElement('button'),a=document.createElement('b'),t=document.createElement('span'),c=document.createElement('span');
   b.type='button';b.className='ld-sem'+(ok?'':' off');b.setAttribute('aria-pressed','false');a.textContent=n;t.className='t';t.textContent=ok?SEMS[n].length+' mata kuliah':'Semester';c.className='ld-chip '+(ok?'on':'off');c.textContent=ok?'Tersedia':'Segera hadir';
-  b.append(a,t,c);b.onclick=function(){cur=cur===n?0:n;q.value='';apply();if(cur)lc.scrollIntoView({behavior:'smooth',block:'nearest'})};g.append(b)})(i);
+  b.append(a,t,c);b.onclick=function(){cur=cur===n?0:n;q.value='';apply();if(cur){lc.style.scrollMarginTop='12px';lc.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}};g.append(b)})(i);
 q.addEventListener('input',apply);
 var d=window.lpDraw;if(d)window.lpDraw=function(){d();apply()};
 apply();
 })();
 </script>
+<script>(function(){var K='kuis_uas_date',box=document.getElementById('cd'),tm=0,T=0,nums=[];if(!box)return;
+function get(){try{var v=localStorage.getItem(K);return /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(v||'')?v:''}catch(e){return ''}}
+function put(v){try{if(v)localStorage.setItem(K,v);else localStorage.removeItem(K)}catch(e){}}
+function tmOf(v){return (v.split('T')[1]||'08:00')}
+function parse(v){var a=v.split('T'),p=a[0].split('-'),t=tmOf(v).split(':');return new Date(+p[0],+p[1]-1,+p[2],+t[0],+t[1])}
+function z(x){return String(x).padStart(2,'0')}
+function iso(d){return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(l,f){var b=el('button','cdbt',l);b.type='button';b.onclick=f;return b}
+function icon(){var w=el('span','cdi');w.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9 3h6M5 5.5 3.5 7M19 5.5 20.5 7"/></svg>';return w}
+function unit(l){var u=el('div','cdu'),b=el('b','00');u.append(b,el('span','',l));nums.push(b);return u}
+function parts(ms){return [Math.floor(ms/864e5),Math.floor(ms%864e5/36e5),Math.floor(ms%36e5/6e4),Math.floor(ms%6e4/1e3)]}
+function paint(){var ms=T-Date.now();if(ms<=0){render(false);return}var p=parts(ms);nums[0].textContent=String(p[0]);nums[1].textContent=z(p[1]);nums[2].textContent=z(p[2]);nums[3].textContent=z(p[3])}
+function render(edit){clearInterval(tm);nums=[];box.textContent='';var v=get();
+  if(edit){var f=el('div','cdb'),h=el('div','cdh');h.append(icon(),el('b','','Tanggal UAS'));var r=el('div','cdf'),i=el('input','cdin'),t=el('input','cdin');
+    i.type='date';i.value=v?v.split('T')[0]:'';i.min=iso(new Date());i.setAttribute('aria-label','Tanggal UAS');t.type='time';t.value=v?tmOf(v):'08:00';t.setAttribute('aria-label','Jam UAS');
+    r.append(i,t);var r2=el('div','cdf');r2.append(btn('Simpan',function(){if(i.value){put(i.value+'T'+(t.value||'08:00'));render(false)}}));if(v)r2.append(btn('Hapus',function(){put('');render(false)}));r2.append(btn('Batal',function(){render(false)}));f.append(h,r,r2);box.append(f);return}
+  if(!v){var a=el('button','cdadd','Atur hitung mundur UAS');a.type='button';a.onclick=function(){render(true)};box.append(a);return}
+  var d=parse(v);T=d.getTime();var ms=T-Date.now(),c=el('div','cdb'),h2=el('div','cdh');
+  var ds=d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+' \u00b7 '+tmOf(v).replace(':','.');
+  h2.append(icon(),el('b','','Menuju UAS'),btn(ms<=0&&iso(new Date())!==v.split('T')[0]?'Atur ulang':'Ubah',function(){render(true)}));c.append(h2);
+  if(ms>0){var row=el('div','cdr');row.setAttribute('role','timer');row.setAttribute('aria-live','off');row.setAttribute('aria-label','Menuju UAS: '+Math.ceil(ms/864e5)+' hari lagi');
+    row.append(unit('HARI'),el('i','cds',':'),unit('JAM'),el('i','cds',':'),unit('MNT'),el('i','cds',':'),unit('DTK'));
+    var cd=el('div','cdd');cd.append(el('span','','UAS'),el('b','',ds));row.append(cd);c.append(row);paint();tm=setInterval(paint,1000)}
+  else{var m=el('div','cdm');if(iso(new Date())===v.split('T')[0]){m.append(el('b','','UAS hari ini'),el('span','mu','Semoga lancar. '+ds))}else{m.append(el('b','','Tanggal UAS sudah lewat'),el('span','mu',ds))}c.append(m)}
+  box.append(c)}
+render(false);document.addEventListener('visibilitychange',function(){if(!document.hidden&&!box.querySelector('input'))render(false)});
+})();</script>
 </body></html>
