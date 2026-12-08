@@ -1300,7 +1300,7 @@ function viewNilai(w){
   if(sv.g==='tm')sv.g='wb';
   var S={g:KT.some(function(x){return x[0]===sv.g})?sv.g:'on',n:KNS.indexOf(+sv.n)<0?50:+sv.n,b:parseInt(sv.b,10)||0,t:kCl(kNum(sv.t==null?'':sv.t)||0,0,100),l:KLV[sv.l]?sv.l:'sedang',s:sv.s==null?'':String(sv.s)};
   S.b=kCl(S.b,0,S.n);
-  S.f=!!sv.f||S.b>0;S.e=!!sv.e;S.pg=sv.pg==null?70:sv.pg;S.es=sv.es||0;
+  S.b=0;S.t=0;S.s='';S.f=false;S.e=!!sv.e;S.pg=sv.pg==null?70:sv.pg;S.es=0;
   function uf(k){var u=k/S.n*100;return S.e?u*S.pg/100+S.es*(100-S.pg)/100:u}
   function num(lbl,val,fn){var l=el('label','kal-hint',lbl),i=el('input','kal-i');i.type='text';i.inputMode='decimal';i.value=val;i.addEventListener('input',function(){var v=kNum(i.value);fn(v===null||isNaN(v)?0:kCl(v,0,100))});l.append(i);return l}
   function mk(tag,cls,id){var e=el(tag,cls);if(id)e.id=id;return e}
@@ -1331,12 +1331,12 @@ function viewNilai(w){
   var pre=el('div','kal-pre'),bf=bt('mn-btn','Isi dari Riwayat');bf.style.marginTop='0';
   var note=el('div','mu');note.style.marginTop='6px';note.setAttribute('role','status');
   pre.append(selC,bf);rh.append(rs,pre,note);
-  wU.append(hd('Jumlah soal UAS'),chG,hd('Jawaban benar UAS'),hn('Isi berapa soal yang kamu jawab benar, bukan nilai 0\u2013100. Contoh: benar 38 dari 50 soal.'),stp,rgB,cv,rh);
+  wU.append(hd('Jumlah soal UAS'),chG,hd('Jawaban benar UAS'),hn('Isi berapa soal yang kamu jawab benar, bukan nilai 0\u2013100. Contoh: benar 38 dari 50 soal.'),stp,cv,rh);
   /* 3. tutorial */
   var wT=el('div',''),hT=hd('Nilai Tuton'),hnT=hn('Nilai tutorial ada di akun Tuton atau MyUT (skala 0\u2013100).');
   var trw=el('div','kal-tr'),rgT=mk('input','kal-rg','kal-rt'),inT=mk('input','kal-i','kal-t');
   rgT.type='range';rgT.min='0';rgT.max='100';rgT.step='1';inT.type='text';inT.inputMode='decimal';inT.autocomplete='off';
-  trw.append(rgT,inT);wT.append(hT,hnT,trw);
+  trw.append(inT);wT.append(hT,hnT,trw);
   inT.setAttribute('aria-label','Nilai tutorial atau praktik, 0 sampai 100');
   var km=el('details','kal-rh'),KP=[0,0,0];km.append(el('summary','','Hitung nilai Tuton dari komponennya'));
   ['Rata-rata diskusi sesi 1, 2, 4, 6, 8 (30%)','Rata-rata 3 tugas (50%)','Nilai partisipasi/kehadiran (20%)'].forEach(function(x,i){km.append(num(x,'',function(v){KP[i]=v;S.t=Math.round((KP[0]*.3+KP[1]*.5+KP[2]*.2)*10)/10;upd()}))});wT.append(km);
@@ -1385,8 +1385,8 @@ function viewNilai(w){
     Object.keys(sgB).forEach(function(k){var on=k===lv;sgB[k].className=on?'on':'';sgB[k].setAttribute('aria-pressed',on)});
     wU.hidden=noU;wT.hidden=noT;hT.textContent=p[5]||'Nilai tutorial';hnT.textContent=kdn==='p'||kdn==='r'?'Nilai praktik ada di MyUT atau dari penyelenggara praktik (skala 0\u2013100).':'Nilai tutorial ada di akun Tuton atau MyUT (skala 0\u2013100).';
     of.textContent='dari '+N+' soal';rgB.max=String(N);
-    if(src!==inB)inB.value=String(S.b);if(src!==rgB)rgB.value=String(S.b);
-    if(src!==inT)inT.value=S.t?String(S.t).replace('.',','):'0';if(src!==rgT)rgT.value=String(S.t);
+    inB.placeholder='0';if(src!==inB)inB.value=S.f?String(S.b):'';if(src!==rgB)rgB.value=String(S.b);
+    inT.placeholder='0';if(src!==inT)inT.value=S.t?String(S.t).replace('.',','):'';if(src!==rgT)rgT.value=String(S.t);
     pbi.style.width=(S.b/N*100)+'%';
     var u=uf(S.b),t=noT?0:S.t;
     cv.textContent=(S.e?'Nilai UAS (PG '+S.pg+'% + esai '+(100-S.pg)+'%) = ':'Nilai UAS kamu = '+S.b+' \u00f7 '+N+' \u00d7 100 = ')+kFmt(u)+(S.b===0?'  (isi jumlah soal yang benar di atas)':'');
@@ -1447,13 +1447,13 @@ function viewNilai(w){
     else{delete res.dataset.h;res.replaceChildren(el('div','kal-hint',noU?'Isi nilai praktik untuk melihat hasil.':'Isi jawaban benar UAS untuk melihat hasil.'));cc.hidden=lc.hidden=ic.hidden=true}
   }
   inB.addEventListener('input',function(){S.f=inB.value!=='';var v=parseInt(inB.value.replace(/\D/g,''),10);S.b=isNaN(v)?0:kCl(v,0,S.n);upd(inB)});
-  inB.addEventListener('blur',function(){inB.value=String(S.b)});
+  inB.addEventListener('blur',function(){inB.value=S.f?String(S.b):''});
   inB.addEventListener('focus',function(){try{inB.select()}catch(e){}});
   mn.onclick=function(){S.f=true;S.b=kCl(S.b-1,0,S.n);upd()};pl.onclick=function(){S.f=true;S.b=kCl(S.b+1,0,S.n);upd()};
   rgB.addEventListener('input',function(){S.f=true;S.b=+rgB.value;upd(rgB)});
   rgT.addEventListener('input',function(){S.t=+rgT.value;upd(rgT);inT.value=String(S.t)});
   inT.addEventListener('input',function(){var v=kNum(inT.value);S.t=(v===null||isNaN(v))?0:kCl(v,0,100);upd(inT)});
-  inT.addEventListener('blur',function(){inT.value=S.t?String(S.t).replace('.',','):'0'});
+  inT.addEventListener('blur',function(){inT.value=S.t?String(S.t).replace('.',','):''});
   inS.addEventListener('input',function(){S.s=inS.value;upd(inS)});
   inS.value=S.s;
   bf.onclick=function(){var a=[];if(typeof rdH==='function')SUBJ.forEach(function(s){if(s.code===selC.value)rdH(s).forEach(function(x){a.push(x)})});
