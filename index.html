@@ -488,7 +488,7 @@ mark.mn-hl{background:color-mix(in srgb,var(--ac) 22%,transparent);color:inherit
 .kal-h{font-weight:700;font-size:.95rem;margin:22px 0 8px}.kal-hint{color:var(--mu);font-size:.84rem;line-height:1.45;margin:-3px 0 10px}
 .kal-ty{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kal-ty button,.kal-ch button,.kal-sg button,.kal-sb{font:inherit;color:var(--tx);background:var(--card);border:1.5px solid var(--bd);border-radius:12px;min-height:46px;cursor:pointer;padding:8px 10px}
 .kal-ty button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:650;line-height:1.25}.kal-ty small{font-weight:500;font-size:.72rem;opacity:.75}
-.kal-ty button.on,.kal-ch button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}.kal-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kal-ch button{font-weight:650}
+.kal-ty button.on,.kal-ch button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}.kal-ch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kal-ch button{font-weight:650}
 .kal-st{display:flex;align-items:stretch;border:1.5px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card)}.kal-sb{border:0;border-radius:0;width:56px;font-size:1.6rem;font-weight:700;color:var(--ac);background:var(--anb);min-height:56px;padding:0}
 .kal-st input{width:76px;min-width:0;text-align:center;font:inherit;font-size:1.5rem;font-weight:800;color:var(--tx);background:transparent;border:0;outline:0}.kal-st:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
 .kal-of{display:flex;align-items:center;padding:0 14px;color:var(--mu);white-space:nowrap;flex:1;border-left:1px solid var(--bd)}
@@ -1298,28 +1298,25 @@ function kHuruf(v,lv){var a=KLV[lv];for(var i=0;i<a.length;i++)if(v>=a[i])return
 function viewNilai(w){
   var sv={};try{sv=JSON.parse(localStorage.getItem('kuis_kalk')||'{}')||{}}catch(e){}
   if(sv.g==='tm')sv.g='wb';
-  var S={g:KT.some(function(x){return x[0]===sv.g})?sv.g:'on',n:kCl(parseInt(sv.n,10)||50,1,150),b:parseInt(sv.b,10)||0,t:kCl(kNum(sv.t==null?'':sv.t)||0,0,100),l:KLV[sv.l]?sv.l:'sedang',s:sv.s==null?'':String(sv.s)};
+  var S={g:KT.some(function(x){return x[0]===sv.g})?sv.g:'on',n:KNS.indexOf(+sv.n)<0?50:+sv.n,b:parseInt(sv.b,10)||0,t:kCl(kNum(sv.t==null?'':sv.t)||0,0,100),l:KLV[sv.l]?sv.l:'sedang',s:sv.s==null?'':String(sv.s)};
   S.b=kCl(S.b,0,S.n);
   S.f=!!sv.f||S.b>0;S.e=!!sv.e;S.pg=sv.pg==null?70:sv.pg;S.es=sv.es||0;
   function uf(k){var u=k/S.n*100;return S.e?u*S.pg/100+S.es*(100-S.pg)/100:u}
   function num(lbl,val,fn){var l=el('label','kal-hint',lbl),i=el('input','kal-i');i.type='text';i.inputMode='decimal';i.value=val;i.addEventListener('input',function(){var v=kNum(i.value);fn(v===null||isNaN(v)?0:kCl(v,0,100))});l.append(i);return l}
-  var cu=KNS.indexOf(S.n)<0;
   function mk(tag,cls,id){var e=el(tag,cls);if(id)e.id=id;return e}
   function bt(cls,txt){var b=el('button',cls,txt);b.type='button';return b}
   function hd(txt){return el('div','kal-h',txt)}
   function hn(txt){return el('div','kal-hint',txt)}
   function ty(){return KT.filter(function(x){return x[0]===S.g})[0]}
   var c1=el('div','mn-card'),res=el('div','mn-card kal-stk');res.setAttribute('aria-live','polite');
-  var cc=el('div','mn-card'),lc=el('div','mn-card'),ic=el('div','mn-card');
+  var cc=el('div','mn-card'),lc=el('details','mn-card'),ic=el('div','mn-card');
   /* 1. jenis pembelajaran */
   var tyG=el('div','kal-ty'),tyB={};
   KT.forEach(function(x){var b=bt('',''),s1=el('span','',x[1]),s2=el('small','',x[2]);b.append(s1,s2);b.onclick=function(){S.g=x[0];upd()};tyB[x[0]]=b;tyG.append(b)});
   /* 2. UAS */
   var wU=el('div','');
   var chG=el('div','kal-ch'),chB={};
-  KNS.forEach(function(n){var b=bt('',String(n));b.onclick=function(){cu=false;S.n=n;upd()};chB[n]=b;chG.append(b)});
-  var chO=bt('','Lainnya');chO.onclick=function(){cu=true;upd();inN.focus()};chG.append(chO);
-  var inN=mk('input','kal-i','kal-n');inN.type='text';inN.inputMode='numeric';inN.placeholder='Jumlah soal UAS';inN.autocomplete='off';inN.setAttribute('aria-label','Jumlah soal UAS');inN.style.marginTop='8px';
+  KNS.forEach(function(n){var b=bt('',String(n));b.onclick=function(){S.n=n;upd()};chB[n]=b;chG.append(b)});
   var stp=el('div','kal-st'),mn=bt('kal-sb','\u2212'),pl=bt('kal-sb','+'),inB=mk('input','','kal-b'),of=el('div','kal-of','');
   mn.setAttribute('aria-label','Kurangi satu');pl.setAttribute('aria-label','Tambah satu');
   inB.type='text';inB.inputMode='numeric';inB.autocomplete='off';inB.setAttribute('aria-label','Jumlah jawaban benar UAS');
@@ -1334,7 +1331,7 @@ function viewNilai(w){
   var pre=el('div','kal-pre'),bf=bt('mn-btn','Isi dari Riwayat');bf.style.marginTop='0';
   var note=el('div','mu');note.style.marginTop='6px';note.setAttribute('role','status');
   pre.append(selC,bf);rh.append(rs,pre,note);
-  wU.append(hd('Jumlah soal UAS'),chG,inN,hd('Jawaban benar UAS'),hn('Isi berapa soal yang kamu jawab benar, bukan nilai 0\u2013100. Contoh: benar 38 dari 50 soal.'),stp,rgB,cv,rh);
+  wU.append(hd('Jumlah soal UAS'),chG,hd('Jawaban benar UAS'),hn('Isi berapa soal yang kamu jawab benar, bukan nilai 0\u2013100. Contoh: benar 38 dari 50 soal.'),stp,rgB,cv,rh);
   /* 3. tutorial */
   var wT=el('div',''),hT=hd('Nilai Tuton'),hnT=hn('Nilai tutorial ada di akun Tuton atau MyUT (skala 0\u2013100).');
   var trw=el('div','kal-tr'),rgT=mk('input','kal-rg','kal-rt'),inT=mk('input','kal-i','kal-t');
@@ -1352,7 +1349,7 @@ function viewNilai(w){
   var sh=el('div','kal-h');sh.append(el('span','','SKS mata kuliah'),el('span','mu',' \u2014 opsional, untuk lihat kontribusi IPK'));sh.querySelector('.mu').style.fontWeight='500';
   wS.append(sh,sr);
   /* 5. kesulitan */
-  var dl=el('details','kal-df');dl.open=true;dl.append(el('summary','','Tingkat kesulitan mata kuliah'));
+  var dl=el('details','kal-df');dl.append(el('summary','','Tingkat kesulitan mata kuliah'));
   var sg=el('div','kal-sg'),sgB={};[['mudah','Mudah'],['sedang','Sedang'],['sulit','Sulit']].forEach(function(x){var b=bt('',x[1]);b.onclick=function(){S.l=x[0];upd()};sgB[x[0]]=b;sg.append(b)});
   var kd=el('div','kal-hint','UT tidak memublikasikan klasifikasi ini, jadi biarkan di Sedang kalau ragu. Pilihan lain hanya untuk melihat skenario terbaik atau terburuk.');kd.style.marginTop='10px';
   dl.append(sg,kd);
@@ -1384,8 +1381,7 @@ function viewNilai(w){
     S.b=kCl(S.b,0,N);
     try{localStorage.setItem('kuis_kalk',JSON.stringify({g:S.g,n:S.n,b:S.b,t:S.t,l:S.l,s:S.s,f:S.f,e:S.e,pg:S.pg,es:S.es}))}catch(e){}
     Object.keys(tyB).forEach(function(k){var on=k===S.g;tyB[k].className=on?'on':'';tyB[k].setAttribute('aria-pressed',on)});
-    KNS.forEach(function(n){var on=!cu&&S.n===n;chB[n].className=on?'on':'';chB[n].setAttribute('aria-pressed',on)});
-    chO.className=cu?'on':'';chO.setAttribute('aria-pressed',cu);inN.hidden=!cu;if(src!==inN)inN.value=cu?String(N):'';
+    KNS.forEach(function(n){var on=S.n===n;chB[n].className=on?'on':'';chB[n].setAttribute('aria-pressed',on)});
     Object.keys(sgB).forEach(function(k){var on=k===lv;sgB[k].className=on?'on':'';sgB[k].setAttribute('aria-pressed',on)});
     wU.hidden=noU;wT.hidden=noT;hT.textContent=p[5]||'Nilai tutorial';hnT.textContent=kdn==='p'||kdn==='r'?'Nilai praktik ada di MyUT atau dari penyelenggara praktik (skala 0\u2013100).':'Nilai tutorial ada di akun Tuton atau MyUT (skala 0\u2013100).';
     of.textContent='dari '+N+' soal';rgB.max=String(N);
@@ -1411,11 +1407,11 @@ function viewNilai(w){
     var wy=el('div','mu',r.why+' Huruf '+hz+' (mata kuliah '+lv+').');wy.style.marginTop='6px';cc.append(wy);
     /* tabel benar minimal */
     if(noU){
-      lc.append(el('b','','Nilai praktik minimal tiap huruf'));
+      lc.append(el('summary','kal-h','Nilai praktik minimal tiap huruf'));
       var a0=KLV[lv];for(var i=0;i<7;i++){var row=el('div','kal-lr'+(i===hi?' cur':''));var pc=el('span','p',KPR[i]),nn=el('span','n',String(a0[i]));row.append(dot(i),el('span','g',KHL[i]),pc,nn);lc.append(row)}
     }else{
       var mB=[];for(var gi=0;gi<7;gi++){var f=null;for(var k=0;k<=N;k++){var q=kHit(uf(k),t,pp,kdn);if(KHL.indexOf(kHuruf(q.v,lv))<=gi){f=k;break}}mB.push(f)}
-      var h2=el('div','kal-h','Berapa benar untuk naik nilai?');h2.style.marginTop='0';lc.append(h2);
+      var h2=el('summary','kal-h','Berapa benar untuk naik nilai?');h2.style.margin='0';h2.style.cursor='pointer';lc.append(h2);
       lc.append(el('div','kal-hint','Dengan '+(noT?'':p[5].replace(/^N/,'n')+' = '+kFmt(t)+' dan ')+N+' soal ('+lv+'), ini minimal jawaban benar UAS untuk tiap nilai.'));
       var nx=null;for(var j=hi-1;j>=0;j--){if(mB[j]!==null){nx=j;break}}
       var bn=el('div','kal-nx');
@@ -1450,7 +1446,6 @@ function viewNilai(w){
     if(noU?S.t>0:S.f){res.dataset.h=hz;txt='Perkiraan nilai'+(nmI.value?' '+nmI.value:'')+': '+hz+' ('+r.v+'). '+sub+'. Bukan nilai resmi UT.'}
     else{delete res.dataset.h;res.replaceChildren(el('div','kal-hint',noU?'Isi nilai praktik untuk melihat hasil.':'Isi jawaban benar UAS untuk melihat hasil.'));cc.hidden=lc.hidden=ic.hidden=true}
   }
-  inN.addEventListener('input',function(){var v=parseInt(inN.value.replace(/\D/g,''),10);if(!v)return;S.n=kCl(v,1,150);upd(inN)});
   inB.addEventListener('input',function(){S.f=inB.value!=='';var v=parseInt(inB.value.replace(/\D/g,''),10);S.b=isNaN(v)?0:kCl(v,0,S.n);upd(inB)});
   inB.addEventListener('blur',function(){inB.value=String(S.b)});
   inB.addEventListener('focus',function(){try{inB.select()}catch(e){}});
