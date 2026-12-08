@@ -1299,6 +1299,9 @@ function viewNilai(w){
   if(sv.g==='tm')sv.g='wb';
   var S={g:KT.some(function(x){return x[0]===sv.g})?sv.g:'on',n:kCl(parseInt(sv.n,10)||50,1,150),b:parseInt(sv.b,10)||0,t:kCl(kNum(sv.t==null?'':sv.t)||0,0,100),l:KLV[sv.l]?sv.l:'sedang',s:sv.s==null?'':String(sv.s)};
   S.b=kCl(S.b,0,S.n);
+  S.f=!!sv.f||S.b>0;S.e=!!sv.e;S.pg=sv.pg==null?70:sv.pg;S.es=sv.es||0;
+  function uf(k){var u=k/S.n*100;return S.e?u*S.pg/100+S.es*(100-S.pg)/100:u}
+  function num(lbl,val,fn){var l=el('label','kal-hint',lbl),i=el('input','kal-i');i.type='text';i.inputMode='decimal';i.value=val;i.addEventListener('input',function(){var v=kNum(i.value);fn(v===null||isNaN(v)?0:kCl(v,0,100))});l.append(i);return l}
   var cu=KNS.indexOf(S.n)<0;
   function mk(tag,cls,id){var e=el(tag,cls);if(id)e.id=id;return e}
   function bt(cls,txt){var b=el('button',cls,txt);b.type='button';return b}
@@ -1336,6 +1339,11 @@ function viewNilai(w){
   var trw=el('div','kal-tr'),rgT=mk('input','kal-rg','kal-rt'),inT=mk('input','kal-i','kal-t');
   rgT.type='range';rgT.min='0';rgT.max='100';rgT.step='1';inT.type='text';inT.inputMode='decimal';inT.autocomplete='off';
   trw.append(rgT,inT);wT.append(hT,hnT,trw);
+  inT.setAttribute('aria-label','Nilai tutorial atau praktik, 0 sampai 100');
+  var km=el('details','kal-rh'),KP=[0,0,0];km.append(el('summary','','Hitung nilai Tuton dari komponennya'));
+  ['Rata-rata diskusi sesi 1, 2, 4, 6, 8 (30%)','Rata-rata 3 tugas (50%)','Nilai partisipasi/kehadiran (20%)'].forEach(function(x,i){km.append(num(x,'',function(v){KP[i]=v;S.t=Math.round((KP[0]*.3+KP[1]*.5+KP[2]*.2)*10)/10;upd()}))});wT.append(km);
+  var es=el('details','kal-rh'),ck=el('input'),cl=el('label','kal-hint',' UAS saya campuran pilihan ganda dan esai');es.open=S.e;es.append(el('summary','','Ada soal esai?'));ck.type='checkbox';ck.checked=S.e;ck.onchange=function(){S.e=ck.checked;upd()};cl.prepend(ck);
+  es.append(cl,num('Bobot pilihan ganda (%), lihat ketentuan soalmu',S.pg,function(v){S.pg=v;upd()}),num('Perkiraan nilai esai (0\u2013100)',S.es,function(v){S.es=v;upd()}));wU.append(es);
   /* 4. SKS */
   var wS=el('div',''),inS=mk('input','kal-i','kal-s'),sr=el('div','kal-sr'),smt=el('div','kal-mt','Mutu = bobot \u00d7 SKS');
   inS.type='text';inS.inputMode='decimal';inS.placeholder='\u2013';inS.autocomplete='off';inS.setAttribute('aria-label','SKS mata kuliah');
@@ -1351,16 +1359,23 @@ function viewNilai(w){
   c1.firstChild.style.marginTop='0';
   var dt=el('details','mn-card'),sm=el('summary','','Batas nilai huruf');sm.style.cursor='pointer';sm.style.fontWeight='650';dt.append(sm);
   var tb=el('div','');dt.append(tb);
-  var dc=el('div','mn-card');dc.append(el('b','','Perlu diingat'),el('div','mu','Ini perkiraan, bukan nilai resmi UT. Porsi nilai mengikuti ketentuan UT, dan untuk tutorial biasa nilai tutorial hanya ikut dihitung jika nilai UAS minimal 30. Batas nilai huruf per tingkat kesulitan dan bobot mutu belum terverifikasi dengan sumber resmi UT, jadi anggap sebagai gambaran. Nilai resmi ada di My UT.'));
+  var dc=el('div','mn-card');dc.append(el('b','','Perlu diingat'),el('div','mu','Ini perkiraan, bukan nilai resmi UT. Porsi nilai mengikuti ketentuan UT, dan untuk tutorial biasa nilai tutorial hanya ikut dihitung jika nilai UAS minimal 30. Bobot Tuton, TTM/Tuweb, TMK, dan komponen Tuton sesuai dokumen UT. Batas nilai huruf per tingkat kesulitan dan bobot mutu belum terverifikasi dengan sumber resmi UT, jadi anggap sebagai gambaran. Nilai resmi ada di My UT.'));
   dc.lastChild.style.marginTop='4px';
-  w.append(res,c1,cc,lc,ic,dt,dc);
+  var ex=el('div','mn-card'),nmI=el('input','kal-i'),add=el('button','mn-btn','Tambah ke daftar IPS'),shr=el('button','mn-btn','Bagikan hasil'),msg=el('div','mu'),ls=el('div',''),txt='';
+  var MK=[];try{MK=JSON.parse(localStorage.getItem('kuis_ips')||'[]')||[]}catch(e){}
+  nmI.placeholder='Nama mata kuliah';nmI.setAttribute('aria-label','Nama mata kuliah');add.type=shr.type='button';msg.setAttribute('role','status');
+  function ips(){try{localStorage.setItem('kuis_ips',JSON.stringify(MK))}catch(e){}ls.replaceChildren();var m=0,s=0;MK.forEach(function(x,i){m+=x.w*x.s;s+=x.s;var row=el('div','mn-row'),d=el('button','btn g sm','Hapus');d.type='button';d.setAttribute('aria-label','Hapus '+x.n);d.onclick=function(){MK.splice(i,1);ips()};row.append(el('span','',x.n+' \u00b7 '+x.h+' \u00b7 '+x.s+' SKS'),d);ls.append(row)});if(s)ls.append(el('b','','Perkiraan IPS: '+(m/s).toFixed(2).replace('.',',')+' ('+s+' SKS)'))}
+  add.onclick=function(){var s=kNum(S.s),hz=res.dataset.h;if(!hz){msg.textContent='Isi nilai dulu.';return}if(!(s>0&&s<=12)){msg.textContent='Isi SKS (1 sampai 12) dulu.';return}MK.push({n:nmI.value.trim()||'Mata kuliah '+(MK.length+1),h:hz,w:KBW[KHL.indexOf(hz)],s:s});nmI.value='';msg.textContent='Ditambahkan.';ips()};
+  shr.onclick=function(){if(!res.dataset.h){msg.textContent='Isi nilai dulu.';return}function cp(){navigator.clipboard.writeText(txt).then(function(){msg.textContent='Hasil disalin.'},function(){msg.textContent=txt})}if(navigator.share)navigator.share({text:txt}).catch(function(e){if(e.name!=='AbortError')cp()});else cp()};
+  ex.append(el('b','','Simpan dan bagikan'),nmI,add,shr,msg,ls);ips();
+  w.append(res,c1,cc,lc,ic,ex,dt,dc);
   function rng(lv){var a=KLV[lv],r=[];for(var i=0;i<a.length;i++)r.push([KHL[i],a[i]+'\u2013'+(i?a[i-1]-1:100)]);r.push(['E','0\u2013'+(a[6]-1)]);return r}
   function dot(i){var d=el('span','kal-dot');d.style.background=i<=3?'var(--ok)':i<=5?'var(--wn)':'var(--no)';return d}
   function stepRow(a,b){var r=el('div','mn-row');r.append(el('span','mu',a),el('b','',b));return r}
   function upd(src){
     var p=ty(),kdn=p[6],pp=[p[3],p[4]],lv=S.l,N=S.n,noU=kdn==='r',noT=kdn==='n';
     S.b=kCl(S.b,0,N);
-    try{localStorage.setItem('kuis_kalk',JSON.stringify({g:S.g,n:S.n,b:S.b,t:S.t,l:S.l,s:S.s}))}catch(e){}
+    try{localStorage.setItem('kuis_kalk',JSON.stringify({g:S.g,n:S.n,b:S.b,t:S.t,l:S.l,s:S.s,f:S.f,e:S.e,pg:S.pg,es:S.es}))}catch(e){}
     Object.keys(tyB).forEach(function(k){var on=k===S.g;tyB[k].className=on?'on':'';tyB[k].setAttribute('aria-pressed',on)});
     KNS.forEach(function(n){var on=!cu&&S.n===n;chB[n].className=on?'on':'';chB[n].setAttribute('aria-pressed',on)});
     chO.className=cu?'on':'';chO.setAttribute('aria-pressed',cu);inN.hidden=!cu;if(src!==inN)inN.value=cu?String(N):'';
@@ -1370,8 +1385,8 @@ function viewNilai(w){
     if(src!==inB)inB.value=String(S.b);if(src!==rgB)rgB.value=String(S.b);
     if(src!==inT)inT.value=S.t?String(S.t).replace('.',','):'0';if(src!==rgT)rgT.value=String(S.t);
     pbi.style.width=(S.b/N*100)+'%';
-    var u=S.b/N*100,t=noT?0:S.t;
-    cv.textContent='Nilai UAS kamu = '+S.b+' \u00f7 '+N+' \u00d7 100 = '+kFmt(u)+(S.b===0?'  (isi jumlah soal yang benar di atas)':'');
+    var u=uf(S.b),t=noT?0:S.t;
+    cv.textContent=(S.e?'Nilai UAS (PG '+S.pg+'% + esai '+(100-S.pg)+'%) = ':'Nilai UAS kamu = '+S.b+' \u00f7 '+N+' \u00d7 100 = ')+kFmt(u)+(S.b===0?'  (isi jumlah soal yang benar di atas)':'');
     tb.replaceChildren();rng(lv).forEach(function(r){var row=el('div','mn-row');row.append(el('span','',r[0]),el('b','',r[1]));tb.append(row)});
     sm.textContent='Batas nilai huruf (mata kuliah '+lv+', belum terverifikasi)';
     res.replaceChildren();cc.replaceChildren();lc.replaceChildren();ic.replaceChildren();cc.hidden=false;lc.hidden=false;ic.hidden=true;
@@ -1382,7 +1397,7 @@ function viewNilai(w){
     /* cara menghitung */
     cc.append(el('b','','Cara menghitungnya'));
     var stp1=[];
-    if(!noU)stp1.push(['1. Nilai UAS = benar \u00f7 total \u00d7 100',S.b+' \u00f7 '+N+' \u00d7 100 = '+kFmt(u)]);
+    if(!noU)stp1.push(S.e?['1. Nilai UAS (PG + esai)',kFmt(u)]:['1. Nilai UAS = benar \u00f7 total \u00d7 100',S.b+' \u00f7 '+N+' \u00d7 100 = '+kFmt(u)]);
     if(r.mix){stp1.push([(noU?'':'2. ')+'UAS '+kFmt(u)+' \u00d7 '+p[3]+'%',kFmt(u*p[3]/100)]);stp1.push(['3. '+(p[5])+' '+kFmt(t)+' \u00d7 '+p[4]+'%',kFmt(t*p[4]/100)]);stp1.push(['Jumlah (dibulatkan)',String(r.v)])}
     else stp1.push([noU?(p[5]+' = nilai akhir'):'Nilai akhir (dibulatkan)',String(r.v)]);
     stp1.forEach(function(x,i){var row=stepRow(x[0],x[1]);if(i===0)row.style.borderTop='0';cc.append(row)});
@@ -1392,7 +1407,7 @@ function viewNilai(w){
       lc.append(el('b','','Nilai praktik minimal tiap huruf'));
       var a0=KLV[lv];for(var i=0;i<7;i++){var row=el('div','kal-lr'+(i===hi?' cur':''));var pc=el('span','p',KPR[i]),nn=el('span','n',String(a0[i]));row.append(dot(i),el('span','g',KHL[i]),pc,nn);lc.append(row)}
     }else{
-      var mB=[];for(var gi=0;gi<7;gi++){var f=null;for(var k=0;k<=N;k++){var q=kHit(k/N*100,t,pp,kdn);if(KHL.indexOf(kHuruf(q.v,lv))<=gi){f=k;break}}mB.push(f)}
+      var mB=[];for(var gi=0;gi<7;gi++){var f=null;for(var k=0;k<=N;k++){var q=kHit(uf(k),t,pp,kdn);if(KHL.indexOf(kHuruf(q.v,lv))<=gi){f=k;break}}mB.push(f)}
       var h2=el('div','kal-h','Berapa benar untuk naik nilai?');h2.style.marginTop='0';lc.append(h2);
       lc.append(el('div','kal-hint','Dengan '+(noT?'':p[5].toLowerCase()+' = '+kFmt(t)+' dan ')+N+' soal ('+lv+'), ini minimal jawaban benar UAS untuk tiap nilai.'));
       var nx=null;for(var j=hi-1;j>=0;j--){if(mB[j]!==null){nx=j;break}}
@@ -1423,13 +1438,17 @@ function viewNilai(w){
           if(up!==null){var l2=el('div','mu','Kalau naik ke '+KHL[up]+', mutu jadi '+kFmt(KBW[up]*sk)+' (+'+kFmt(KBW[up]*sk-mu)+').');l2.style.marginTop='4px';ic.append(l2)}}
         var l3=el('div','mu','IPK = total mutu semua mata kuliah \u00f7 total SKS. Bobot di sini perkiraan.');l3.style.marginTop='4px';ic.append(l3)}
     }else smt.textContent='Mutu = bobot \u00d7 SKS';
+    km.hidden=S.g!=='on';
+    rgB.setAttribute('aria-valuetext',S.b+' benar dari '+N+' soal');rgT.setAttribute('aria-valuetext','Nilai '+kFmt(S.t));
+    if(noU?S.t>0:S.f){res.dataset.h=hz;txt='Perkiraan nilai'+(nmI.value?' '+nmI.value:'')+': '+hz+' ('+r.v+'). '+sub+'. Bukan nilai resmi UT.'}
+    else{delete res.dataset.h;res.replaceChildren(el('div','kal-hint',noU?'Isi nilai praktik untuk melihat hasil.':'Isi jawaban benar UAS untuk melihat hasil.'));cc.hidden=lc.hidden=ic.hidden=true}
   }
   inN.addEventListener('input',function(){var v=parseInt(inN.value.replace(/\D/g,''),10);if(!v)return;S.n=kCl(v,1,150);upd(inN)});
-  inB.addEventListener('input',function(){var v=parseInt(inB.value.replace(/\D/g,''),10);S.b=isNaN(v)?0:kCl(v,0,S.n);upd(inB)});
+  inB.addEventListener('input',function(){S.f=inB.value!=='';var v=parseInt(inB.value.replace(/\D/g,''),10);S.b=isNaN(v)?0:kCl(v,0,S.n);upd(inB)});
   inB.addEventListener('blur',function(){inB.value=String(S.b)});
   inB.addEventListener('focus',function(){try{inB.select()}catch(e){}});
-  mn.onclick=function(){S.b=kCl(S.b-1,0,S.n);upd()};pl.onclick=function(){S.b=kCl(S.b+1,0,S.n);upd()};
-  rgB.addEventListener('input',function(){S.b=+rgB.value;upd(rgB)});
+  mn.onclick=function(){S.f=true;S.b=kCl(S.b-1,0,S.n);upd()};pl.onclick=function(){S.f=true;S.b=kCl(S.b+1,0,S.n);upd()};
+  rgB.addEventListener('input',function(){S.f=true;S.b=+rgB.value;upd(rgB)});
   rgT.addEventListener('input',function(){S.t=+rgT.value;upd(rgT);inT.value=String(S.t)});
   inT.addEventListener('input',function(){var v=kNum(inT.value);S.t=(v===null||isNaN(v))?0:kCl(v,0,100);upd(inT)});
   inT.addEventListener('blur',function(){inT.value=S.t?String(S.t).replace('.',','):'0'});
@@ -1439,7 +1458,7 @@ function viewNilai(w){
     var e=a.filter(function(x){return x.m==='e'}),use=(e.length?e:a).slice().sort(function(x,y){return x.t-y.t}).slice(-5);
     if(!use.length){note.textContent='Belum ada riwayat untuk mata kuliah ini. Selesaikan satu sesi ujian atau latihan dulu.';return}
     var avg=use.reduce(function(s,x){return s+(x.n?x.ok/x.n:0)},0)/use.length;
-    S.b=kCl(Math.round(avg*S.n),0,S.n);note.textContent='Diisi dari rata-rata '+use.length+' '+(e.length?'ujian':'sesi latihan')+' terakhir di Riwayat ('+kFmt(avg*100)+'% soal benar, dihitung ke '+S.n+' soal). Ini bukan nilai UAS resmi. Ubah jika perlu.';upd()};
+    S.f=true;S.b=kCl(Math.round(avg*S.n),0,S.n);note.textContent='Diisi dari rata-rata '+use.length+' '+(e.length?'ujian':'sesi latihan')+' terakhir di Riwayat ('+kFmt(avg*100)+'% soal benar, dihitung ke '+S.n+' soal). Ini bukan nilai UAS resmi. Ubah jika perlu.';upd()};
   upd()}
 function go(k){
   if(k==='home'){leaveSheet(function(){closeSheet();setOn('home');updKal();if(typeof lpGo==='function')lpGo(null);else scrollTo({top:0,behavior:'smooth'})});return}
