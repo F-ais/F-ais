@@ -488,7 +488,7 @@ mark.mn-hl{background:color-mix(in srgb,var(--ac) 22%,transparent);color:inherit
 .kal-h{font-weight:700;font-size:.95rem;margin:22px 0 8px}.kal-hint{color:var(--mu);font-size:.84rem;line-height:1.45;margin:-3px 0 10px}
 .kal-ty{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kal-ty button,.kal-ch button,.kal-sg button,.kal-sb{font:inherit;color:var(--tx);background:var(--card);border:1.5px solid var(--bd);border-radius:12px;min-height:46px;cursor:pointer;padding:8px 10px}
 .kal-ty button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:650;line-height:1.25}.kal-ty small{font-weight:500;font-size:.72rem;opacity:.75}
-.kal-ty button.on,.kal-ch button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}.kal-ch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kal-ch button{font-weight:650}
+.kal-ty button.on,.kal-ch button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}.kal-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kal-ch button{font-weight:650}
 .kal-st{display:flex;align-items:stretch;border:1.5px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card)}.kal-sb{border:0;border-radius:0;width:56px;font-size:1.6rem;font-weight:700;color:var(--ac);background:var(--anb);min-height:56px;padding:0}
 .kal-st input{width:76px;min-width:0;text-align:center;font:inherit;font-size:1.5rem;font-weight:800;color:var(--tx);background:transparent;border:0;outline:0}.kal-st:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
 .kal-of{display:flex;align-items:center;padding:0 14px;color:var(--mu);white-space:nowrap;flex:1;border-left:1px solid var(--bd)}
@@ -498,6 +498,7 @@ mark.mn-hl{background:color-mix(in srgb,var(--ac) 22%,transparent);color:inherit
 .kal-sr{display:flex;gap:12px;align-items:center}.kal-sr .kal-i{width:84px;flex:none;text-align:center}.kal-mt{color:var(--mu);font-size:.92rem}
 .kal-df{margin-top:22px;border:1.5px solid var(--bd);border-radius:14px;padding:12px 14px}.kal-df summary{cursor:pointer;font-weight:700;font-size:.95rem}.kal-df .kal-sg{margin-top:10px}
 .kal-sg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--anb);border-radius:12px;padding:4px}.kal-sg button{border:0;background:none;color:var(--mu);font-weight:650}.kal-sg button.on{background:var(--card);color:var(--ac);box-shadow:var(--sh)}
+.mn-card.kal-mini{padding:8px 14px}.kal-mini .kal-res{gap:12px}.kal-mini .kal-big{min-width:40px;height:36px;border-radius:10px;font-size:1.15rem}.kal-mini .kal-num{margin:0;font-size:1.05rem}.kal-mini .kal-pr,.kal-mini .mu{display:none}
 .kal-pr{font-size:.9rem;font-weight:650;color:var(--ac)}.kal-nx{background:var(--anb);border-radius:12px;padding:10px 12px;font-weight:650;font-size:.92rem;line-height:1.4;margin-bottom:6px}
 .kal-lr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--bd) 35%,transparent);margin:6px 0}.kal-lr.cur{outline:2px solid var(--ac);background:var(--anb)}
 .kal-dot{width:10px;height:10px;border-radius:50%;flex:none}.kal-lr .g{font-weight:800;min-width:2.1em}.kal-lr .p{flex:1;color:var(--mu);font-size:.88rem}.kal-lr .p small{display:block;font-size:.74rem}.kal-lr.cur .p small{color:var(--ac);font-weight:650}
@@ -1333,7 +1334,7 @@ function viewNilai(w){
   var pre=el('div','kal-pre'),bf=bt('mn-btn','Isi dari Riwayat');bf.style.marginTop='0';
   var note=el('div','mu');note.style.marginTop='6px';note.setAttribute('role','status');
   pre.append(selC,bf);rh.append(rs,pre,note);
-  wU.append(hd('Jumlah soal UAS'),chG,inN,hd('Jawaban benar UAS'),hn('Isi berapa soal yang kamu jawab benar, bukan nilai 0\u2013100. Contoh: benar 38 dari 50 soal.'),stp,rgB,pb,cv,rh);
+  wU.append(hd('Jumlah soal UAS'),chG,inN,hd('Jawaban benar UAS'),hn('Isi berapa soal yang kamu jawab benar, bukan nilai 0\u2013100. Contoh: benar 38 dari 50 soal.'),stp,rgB,cv,rh);
   /* 3. tutorial */
   var wT=el('div',''),hT=hd('Nilai Tuton'),hnT=hn('Nilai tutorial ada di akun Tuton atau MyUT (skala 0\u2013100).');
   var trw=el('div','kal-tr'),rgT=mk('input','kal-rg','kal-rt'),inT=mk('input','kal-i','kal-t');
@@ -1369,6 +1370,12 @@ function viewNilai(w){
   shr.onclick=function(){if(!res.dataset.h){msg.textContent='Isi nilai dulu.';return}function cp(){navigator.clipboard.writeText(txt).then(function(){msg.textContent='Hasil disalin.'},function(){msg.textContent=txt})}if(navigator.share)navigator.share({text:txt}).catch(function(e){if(e.name!=='AbortError')cp()});else cp()};
   ex.append(el('b','','Simpan dan bagikan'),nmI,add,shr,msg,ls);ips();
   w.append(res,c1,cc,lc,ic,ex,dt,dc);
+  setTimeout(function(){var sc=res.closest('.mn-sheet');if(!sc)return;var bar=sc.querySelector('.mn-bar');
+    sc.addEventListener('scroll',function(){var top=bar?bar.offsetHeight:58;res.style.top=top+'px';
+      var stuck=!!res.dataset.h&&res.getBoundingClientRect().top<=sc.getBoundingClientRect().top+top+1;
+      if(stuck===res.classList.contains('kal-mini'))return;
+      if(stuck){var a=res.offsetHeight;res.classList.add('kal-mini');res.style.marginBottom=(12+a-res.offsetHeight)+'px'}
+      else{res.classList.remove('kal-mini');res.style.marginBottom=''}},{passive:true})},0);
   function rng(lv){var a=KLV[lv],r=[];for(var i=0;i<a.length;i++)r.push([KHL[i],a[i]+'\u2013'+(i?a[i-1]-1:100)]);r.push(['E','0\u2013'+(a[6]-1)]);return r}
   function dot(i){var d=el('span','kal-dot');d.style.background=i<=3?'var(--ok)':i<=5?'var(--wn)':'var(--no)';return d}
   function stepRow(a,b){var r=el('div','mn-row');r.append(el('span','mu',a),el('b','',b));return r}
@@ -1409,11 +1416,11 @@ function viewNilai(w){
     }else{
       var mB=[];for(var gi=0;gi<7;gi++){var f=null;for(var k=0;k<=N;k++){var q=kHit(uf(k),t,pp,kdn);if(KHL.indexOf(kHuruf(q.v,lv))<=gi){f=k;break}}mB.push(f)}
       var h2=el('div','kal-h','Berapa benar untuk naik nilai?');h2.style.marginTop='0';lc.append(h2);
-      lc.append(el('div','kal-hint','Dengan '+(noT?'':p[5].toLowerCase()+' = '+kFmt(t)+' dan ')+N+' soal ('+lv+'), ini minimal jawaban benar UAS untuk tiap nilai.'));
+      lc.append(el('div','kal-hint','Dengan '+(noT?'':p[5].replace(/^N/,'n')+' = '+kFmt(t)+' dan ')+N+' soal ('+lv+'), ini minimal jawaban benar UAS untuk tiap nilai.'));
       var nx=null;for(var j=hi-1;j>=0;j--){if(mB[j]!==null){nx=j;break}}
       var bn=el('div','kal-nx');
       if(hi===0)bn.textContent='Kamu sudah di nilai tertinggi (A). Pertahankan!';
-      else if(nx===null)bn.textContent='Dengan '+p[5].toLowerCase()+' ini, nilai di atas '+hz+' tidak bisa dicapai lewat UAS.';
+      else if(nx===null)bn.textContent='Dengan '+p[5].replace(/^N/,'n')+' ini, nilai di atas '+hz+' tidak bisa dicapai lewat UAS.';
       else{var kur=mB[nx]-S.b;bn.textContent='Tambah '+kur+' soal benar lagi (jadi '+mB[nx]+' dari '+N+') untuk naik ke '+KHL[nx]+'.'}
       lc.append(bn);
       for(var i2=0;i2<7;i2++){
