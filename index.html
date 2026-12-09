@@ -507,7 +507,13 @@ mark.mn-hl{background:color-mix(in srgb,var(--ac) 22%,transparent);color:inherit
 .kal-steps{counter-reset:ks}.kal-steps div.kal-h{counter-increment:ks;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.02rem;border-top:1px solid var(--bd);padding-top:18px}
 .kal-steps div.kal-h::before{content:counter(ks);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--anb);color:var(--ac);font-size:.85rem;font-weight:800;flex:none}
 .kal-steps>div.kal-h:first-child{border-top:0;padding-top:0;margin-top:0}
-.kal-empty{display:flex;align-items:center;gap:14px}.kal-empty i{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;border:2px dashed var(--ac);color:var(--ac);font:800 1.5rem/1 inherit;font-style:normal;flex:none}.kal-empty b{display:block}
+.mn-card.kal-stk,.mn-card.kal-steps,.kal-steps~.mn-card{padding:18px;border-radius:18px;margin-bottom:14px}
+.mn-card.kal-mini{padding:8px 14px}
+.kal-steps~details.mn-card>summary{margin:0!important;padding:0;line-height:1.4;font-size:.95rem;cursor:pointer}
+.kal-steps~details.mn-card[open]>summary{margin-bottom:12px!important}
+.kal-steps~.mn-card .kal-i,.kal-steps~.mn-card .mn-btn{margin-top:10px}
+.kal-steps .kal-hint{margin:0 0 12px}.kal-steps div.kal-h{margin:20px 0 12px}
+.kal-empty{display:flex;align-items:center;gap:14px}.kal-empty i{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;border:2px dashed var(--ac);color:var(--ac);font-size:1.6rem;font-weight:800;font-style:normal;flex:none}.kal-empty b{display:block}
 </style></head><body><div id="lp"><main>
 <div class="hdl"><div class="tg"><b>Latihan Soal UAS</b><div class="mu">PGSD &middot; Universitas Terbuka</div></div></div>
 <div id="cd"></div><div id="rsm"></div>
@@ -1335,9 +1341,9 @@ function viewNilai(w){
   var pre=el('div','kal-pre'),bf=bt('mn-btn','Isi dari Riwayat');bf.style.marginTop='0';
   var note=el('div','mu');note.style.marginTop='6px';note.setAttribute('role','status');
   pre.append(selC,bf);rh.append(rs,pre,note);
-  wU.append(hd('Jumlah soal UAS'),chG,hd('Jawaban benar UAS'),hn('Isi berapa soal yang kamu jawab benar, bukan nilai 0\u2013100. Ketik angkanya atau pakai tombol \u2212 dan +.'),stp,cv,rh);
+  wU.append(hd('Jumlah soal UAS'),chG,hd('Jawaban benar UAS'),hn('Isi jumlah soal yang benar, bukan nilai 0\u2013100.'),stp,cv,rh);
   /* 3. tutorial */
-  var wT=el('div',''),hT=hd('Nilai Tuton'),hnT=hn('Nilai tutorial ada di akun Tuton atau MyUT (skala 0\u2013100).');
+  var wT=el('div',''),hT=hd('Nilai Tuton'),hnT=hn('Lihat di akun Tuton atau MyUT (0\u2013100).');
   var trw=el('div','kal-tr'),rgT=mk('input','kal-rg','kal-rt'),inT=mk('input','kal-i','kal-t');
   rgT.type='range';rgT.min='0';rgT.max='100';rgT.step='1';inT.type='text';inT.inputMode='decimal';inT.autocomplete='off';
   trw.append(inT);wT.append(hT,hnT,trw);
@@ -1350,7 +1356,7 @@ function viewNilai(w){
   var wS=el('div',''),inS=mk('input','kal-i','kal-s'),sr=el('div','kal-sr'),smt=el('div','kal-mt','Mutu = bobot \u00d7 SKS');
   inS.type='text';inS.inputMode='decimal';inS.placeholder='\u2013';inS.autocomplete='off';inS.setAttribute('aria-label','SKS mata kuliah');
   sr.append(inS,smt);
-  var sh=el('div','kal-h');sh.append(el('span','','SKS mata kuliah'),el('span','mu',' \u2014 opsional, untuk lihat kontribusi IPK'));sh.querySelector('.mu').style.fontWeight='500';
+  var sh=el('div','kal-h');sh.append(el('span','','SKS mata kuliah'),el('span','mu','(opsional, untuk IPK)'));sh.querySelector('.mu').style.fontWeight='500';
   wS.append(sh,sr);
   /* 5. kesulitan */
   var dl=el('details','kal-df');dl.append(el('summary','','Tingkat kesulitan mata kuliah'));
@@ -1387,7 +1393,7 @@ function viewNilai(w){
     Object.keys(tyB).forEach(function(k){var on=k===S.g;tyB[k].className=on?'on':'';tyB[k].setAttribute('aria-pressed',on)});
     KNS.forEach(function(n){var on=S.n===n;chB[n].className=on?'on':'';chB[n].setAttribute('aria-pressed',on)});
     Object.keys(sgB).forEach(function(k){var on=k===lv;sgB[k].className=on?'on':'';sgB[k].setAttribute('aria-pressed',on)});
-    wU.hidden=noU;wT.hidden=noT;hT.textContent=p[5]||'Nilai tutorial';hnT.textContent=kdn==='p'||kdn==='r'?'Nilai praktik ada di MyUT atau dari penyelenggara praktik (skala 0\u2013100).':'Nilai tutorial ada di akun Tuton atau MyUT (skala 0\u2013100).';
+    wU.hidden=noU;wT.hidden=noT;hT.textContent=p[5]||'Nilai tutorial';hnT.textContent=kdn==='p'||kdn==='r'?'Nilai praktik ada di MyUT atau dari penyelenggara praktik (skala 0\u2013100).':'Lihat di akun Tuton atau MyUT (0\u2013100).';
     of.textContent='dari '+N+' soal';rgB.max=String(N);
     inB.placeholder='0';if(src!==inB)inB.value=S.f?String(S.b):'';if(src!==rgB)rgB.value=String(S.b);
     inT.placeholder='0';if(src!==inT)inT.value=S.t?String(S.t).replace('.',','):'';if(src!==rgT)rgT.value=String(S.t);
