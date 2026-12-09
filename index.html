@@ -947,9 +947,9 @@ var s=document.createElement('div');s.className='mu';s.textContent=(best.k==='ba
 tx.append(b,s);var bt=document.createElement('button');bt.type='button';bt.className='btn';bt.textContent='Lanjutkan';
 bt.onclick=function(){window.lpGo(best.x.id);var sj=SUBJ.find(function(z){return z.id===best.x.id});if(sj)ensureData(sj).then(function(){try{var sv=load();if(sv){S=sv;show()}}catch(e){}}).catch(function(){})};
 w.append(tx,bt);c.append(lb,w);R.append(c)}
-function draw(){rsm();L.textContent='';D.baru.forEach(function(b,i){var l=D.lama[i],a=document.createElement('a');a.className='sr';a.href='#'+b.id.replace(/_/g,'-');
+function draw(){rsm();L.textContent='';D.baru.forEach(function(b,i){var l=D.lama.filter(function(z){return z.c===b.c})[0],a=document.createElement('a');a.className='sr';a.href='#'+b.id.replace(/_/g,'-');
 var c=document.createElement('span');c.className='sc';c.textContent=b.c;var n=document.createElement('span');n.className='sn';n.textContent=b.t;
-var cn=document.createElement('span');cn.className='scn';var cb=document.createElement('b');cb.textContent=b.n+' baru';cn.append(cb,' \u00b7 '+l.n+' lama');n.append(cn);var g=document.createElement('span');g.className='spg';var tr=document.createElement('span');tr.className='spt';var f=document.createElement('i');var k=m(b.id)+m(l.id),t=b.n+l.n;f.style.width=Math.min(100,Math.round(k/t*100))+'%';tr.append(f);
+var cn=document.createElement('span');cn.className='scn';var cb=document.createElement('b');cb.textContent=b.n+' baru';cn.append(cb,l?' \u00b7 '+l.n+' lama':'');n.append(cn);var g=document.createElement('span');g.className='spg';var tr=document.createElement('span');tr.className='spt';var f=document.createElement('i');var k=m(b.id)+(l?m(l.id):0),t=b.n+(l?l.n:0);f.style.width=Math.min(100,Math.round(k/t*100))+'%';tr.append(f);
 var x=document.createElement('span');x.className='spn';x.textContent=k+'/'+t;g.append(tr,x);n.append(g);a.append(c,n);
 a.addEventListener('click',function(ev){ev.preventDefault();window.lpAsk(b,l)});L.append(a)})}
 window.lpDraw=draw;draw();
@@ -963,8 +963,8 @@ rw.append(yb,no);bx.append(h,inf,q,rw);M.append(bx);document.getElementById('lp'
 var B=null,Lm=null,opener=null;
 function close(){M.hidden=true;B=Lm=null;if(opener&&opener.focus)opener.focus()}
 /* Versi yang dibuka: yang progresnya paling baru; jika belum ada progres, Soal Baru (kecuali Soal Lama lebih banyak yang sudah benar) */
-function pickVer(b,l){var best=b,bt=0;[b,l].forEach(function(x){try{var d=JSON.parse(localStorage.getItem('kuis_'+x.id+'_v2')||'null');var t=d&&d.list&&d.list.length?(d.t||1):0;if(t>bt){bt=t;best=x}}catch(e){}});if(!bt&&m(l.id)>m(b.id))best=l;return best}
-window.lpAsk=function(b,l){B=b;Lm=l;opener=document.activeElement;h.textContent=b.t;inf.textContent=b.c+' \u00b7 '+b.n+' soal baru \u00b7 '+l.n+' soal lama';M.hidden=false;yb.focus()};
+function pickVer(b,l){var best=b,bt=0;[b,l].filter(Boolean).forEach(function(x){try{var d=JSON.parse(localStorage.getItem('kuis_'+x.id+'_v2')||'null');var t=d&&d.list&&d.list.length?(d.t||1):0;if(t>bt){bt=t;best=x}}catch(e){}});if(!bt&&l&&m(l.id)>m(b.id))best=l;return best}
+window.lpAsk=function(b,l){B=b;Lm=l;opener=document.activeElement;h.textContent=b.t;inf.textContent=b.c+' \u00b7 '+b.n+' soal baru'+(l?' \u00b7 '+l.n+' soal lama':'');M.hidden=false;yb.focus()};
 yb.onclick=function(){var x=B&&pickVer(B,Lm);M.hidden=true;B=Lm=null;if(x)window.lpGo(x.id)};no.onclick=close;M.addEventListener('click',function(e){if(e.target===M)close()});
 document.addEventListener('keydown',function(e){if(M.hidden)return;if(e.key==='Escape')close();else if(e.key==='Tab'){e.preventDefault();var o=[yb,no],k=o.indexOf(document.activeElement);o[(k+1)%2].focus()}});
 
