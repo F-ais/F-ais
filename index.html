@@ -1366,7 +1366,7 @@ function viewNilai(w){
   c1.classList.add('kal-steps');c1.append(hd('Jenis pembelajaran'),tyG,wU,wT,wS,dl);
   c1.firstChild.style.marginTop='0';
   var dt=el('details','mn-card'),sm=el('summary','','Batas nilai huruf');sm.style.cursor='pointer';sm.style.fontWeight='650';dt.append(sm);
-  var tb=el('div','');dt.append(tb);
+  var tb=el('div','');dt.append(el('div','mu','Angka di bawah adalah rentang nilai akhir (0\u2013100) untuk tiap huruf, bukan jumlah soal yang benar. Rentangnya berubah sesuai Tingkat kesulitan mata kuliah yang kamu pilih; kalau ragu, pakai Sedang. Batas ini belum terverifikasi dari sumber resmi UT, jadi cocokkan dengan nilai di MyUT atau tanyakan ke tutor/UPBJJ.'),tb);
   var dc=el('details','mn-card');dc.append(el('summary','kal-h','Perlu diingat: ini hanya perkiraan'),el('div','mu','Ini perkiraan, bukan nilai resmi UT. Porsi nilai mengikuti ketentuan UT, dan untuk tutorial biasa nilai tutorial hanya ikut dihitung jika nilai UAS minimal 30. Bobot Tuton, TTM/Tuweb, TMK, dan komponen Tuton sesuai dokumen UT. Batas nilai huruf per tingkat kesulitan dan bobot mutu belum terverifikasi dengan sumber resmi UT, jadi anggap sebagai gambaran. Nilai resmi ada di My UT.'));
   dc.lastChild.style.marginTop='4px';
   var ex=el('div','mn-card'),nmI=el('input','kal-i'),add=el('button','mn-btn','Tambah ke daftar IPS'),shr=el('button','mn-btn','Bagikan hasil'),msg=el('div','mu'),ls=el('div',''),txt='';
