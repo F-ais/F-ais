@@ -504,6 +504,10 @@ mark.mn-hl{background:color-mix(in srgb,var(--ac) 22%,transparent);color:inherit
 .kal-dot{width:10px;height:10px;border-radius:50%;flex:none}.kal-lr .g{font-weight:800;min-width:2.1em}.kal-lr .p{flex:1;color:var(--mu);font-size:.88rem}.kal-lr .p small{display:block;font-size:.74rem}.kal-lr.cur .p small{color:var(--ac);font-weight:650}
 .kal-lr .n{text-align:right;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}.kal-lr .n small{display:block;font-weight:500;color:var(--mu);font-size:.7rem}
 .kal-i[hidden],div[hidden]{display:none}
+.kal-steps{counter-reset:ks}.kal-steps div.kal-h{counter-increment:ks;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.02rem;border-top:1px solid var(--bd);padding-top:18px}
+.kal-steps div.kal-h::before{content:counter(ks);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--anb);color:var(--ac);font-size:.85rem;font-weight:800;flex:none}
+.kal-steps>div.kal-h:first-child{border-top:0;padding-top:0;margin-top:0}
+.kal-empty{display:flex;align-items:center;gap:14px}.kal-empty i{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;border:2px dashed var(--ac);color:var(--ac);font:800 1.5rem/1 inherit;font-style:normal;flex:none}.kal-empty b{display:block}
 </style></head><body><div id="lp"><main>
 <div class="hdl"><div class="tg"><b>Latihan Soal UAS</b><div class="mu">PGSD &middot; Universitas Terbuka</div></div></div>
 <div id="cd"></div><div id="rsm"></div>
@@ -1331,7 +1335,7 @@ function viewNilai(w){
   var pre=el('div','kal-pre'),bf=bt('mn-btn','Isi dari Riwayat');bf.style.marginTop='0';
   var note=el('div','mu');note.style.marginTop='6px';note.setAttribute('role','status');
   pre.append(selC,bf);rh.append(rs,pre,note);
-  wU.append(hd('Jumlah soal UAS'),chG,hd('Jawaban benar UAS'),hn('Isi berapa soal yang kamu jawab benar, bukan nilai 0\u2013100. Contoh: benar 38 dari 50 soal.'),stp,cv,rh);
+  wU.append(hd('Jumlah soal UAS'),chG,hd('Jawaban benar UAS'),hn('Isi berapa soal yang kamu jawab benar, bukan nilai 0\u2013100. Ketik angkanya atau pakai tombol \u2212 dan +.'),stp,cv,rh);
   /* 3. tutorial */
   var wT=el('div',''),hT=hd('Nilai Tuton'),hnT=hn('Nilai tutorial ada di akun Tuton atau MyUT (skala 0\u2013100).');
   var trw=el('div','kal-tr'),rgT=mk('input','kal-rg','kal-rt'),inT=mk('input','kal-i','kal-t');
@@ -1353,11 +1357,11 @@ function viewNilai(w){
   var sg=el('div','kal-sg'),sgB={};[['mudah','Mudah'],['sedang','Sedang'],['sulit','Sulit']].forEach(function(x){var b=bt('',x[1]);b.onclick=function(){S.l=x[0];upd()};sgB[x[0]]=b;sg.append(b)});
   var kd=el('div','kal-hint','UT tidak memublikasikan klasifikasi ini, jadi biarkan di Sedang kalau ragu. Pilihan lain hanya untuk melihat skenario terbaik atau terburuk.');kd.style.marginTop='10px';
   dl.append(sg,kd);
-  c1.append(hd('Jenis pembelajaran'),tyG,wU,wT,wS,dl);
+  c1.classList.add('kal-steps');c1.append(hd('Jenis pembelajaran'),tyG,wU,wT,wS,dl);
   c1.firstChild.style.marginTop='0';
   var dt=el('details','mn-card'),sm=el('summary','','Batas nilai huruf');sm.style.cursor='pointer';sm.style.fontWeight='650';dt.append(sm);
   var tb=el('div','');dt.append(tb);
-  var dc=el('div','mn-card');dc.append(el('b','','Perlu diingat'),el('div','mu','Ini perkiraan, bukan nilai resmi UT. Porsi nilai mengikuti ketentuan UT, dan untuk tutorial biasa nilai tutorial hanya ikut dihitung jika nilai UAS minimal 30. Bobot Tuton, TTM/Tuweb, TMK, dan komponen Tuton sesuai dokumen UT. Batas nilai huruf per tingkat kesulitan dan bobot mutu belum terverifikasi dengan sumber resmi UT, jadi anggap sebagai gambaran. Nilai resmi ada di My UT.'));
+  var dc=el('details','mn-card');dc.append(el('summary','kal-h','Perlu diingat: ini hanya perkiraan'),el('div','mu','Ini perkiraan, bukan nilai resmi UT. Porsi nilai mengikuti ketentuan UT, dan untuk tutorial biasa nilai tutorial hanya ikut dihitung jika nilai UAS minimal 30. Bobot Tuton, TTM/Tuweb, TMK, dan komponen Tuton sesuai dokumen UT. Batas nilai huruf per tingkat kesulitan dan bobot mutu belum terverifikasi dengan sumber resmi UT, jadi anggap sebagai gambaran. Nilai resmi ada di My UT.'));
   dc.lastChild.style.marginTop='4px';
   var ex=el('div','mn-card'),nmI=el('input','kal-i'),add=el('button','mn-btn','Tambah ke daftar IPS'),shr=el('button','mn-btn','Bagikan hasil'),msg=el('div','mu'),ls=el('div',''),txt='';
   var MK=[];try{MK=JSON.parse(localStorage.getItem('kuis_ips')||'[]')||[]}catch(e){}
@@ -1443,8 +1447,9 @@ function viewNilai(w){
     }else smt.textContent='Mutu = bobot \u00d7 SKS';
     km.hidden=S.g!=='on';
     rgB.setAttribute('aria-valuetext',S.b+' benar dari '+N+' soal');rgT.setAttribute('aria-valuetext','Nilai '+kFmt(S.t));
+    cv.hidden=!S.f;
     if(noU?S.t>0:S.f){res.dataset.h=hz;txt='Perkiraan nilai'+(nmI.value?' '+nmI.value:'')+': '+hz+' ('+r.v+'). '+sub+'. Bukan nilai resmi UT.'}
-    else{delete res.dataset.h;res.replaceChildren(el('div','kal-hint',noU?'Isi nilai praktik untuk melihat hasil.':'Isi jawaban benar UAS untuk melihat hasil.'));cc.hidden=lc.hidden=ic.hidden=true}
+    else{delete res.dataset.h;var em=el('div','kal-empty'),tx=el('div','');tx.append(el('b','','Hasil nilaimu muncul di sini'),el('div','mu',noU?'Isi nilai praktik di bawah.':'Isi jawaban benar UAS di langkah 3.'));em.append(el('i','','?'),tx);res.replaceChildren(em);cc.hidden=lc.hidden=ic.hidden=true}
   }
   inB.addEventListener('input',function(){S.f=inB.value!=='';var v=parseInt(inB.value.replace(/\D/g,''),10);S.b=isNaN(v)?0:kCl(v,0,S.n);upd(inB)});
   inB.addEventListener('blur',function(){inB.value=S.f?String(S.b):''});
