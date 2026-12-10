@@ -54,7 +54,7 @@
   {
    "id": "fsik4102",
    "code": "FSIK4102",
-   "title": "Komunikasi Personal Bermedia",
+   "title": "Komunikasi Personal Bermedia (Soal Baru, UAS 2026.2)",
    "ver": "baru",
    "n": 92,
    "v": 1,
@@ -158,7 +158,7 @@
   {
    "id": "fsik4107",
    "code": "FSIK4107",
-   "title": "Psikologi Komunikasi",
+   "title": "Psikologi Komunikasi (Soal Baru, UAS 2026.2)",
    "ver": "baru",
    "n": 98,
    "v": 1,
@@ -269,7 +269,7 @@
   {
    "id": "spgk4411_baru",
    "code": "SPGK4411",
-   "title": "Pembelajaran Tematik Terintegrasi di SD",
+   "title": "Pembelajaran Tematik Terintegrasi di SD (Soal Baru, UAS 2026.2)",
    "ver": "baru",
    "n": 107,
    "v": 1,
@@ -279,7 +279,7 @@
   {
    "id": "spgk4410_baru",
    "code": "SPGK4410",
-   "title": "Strategi Pembelajaran Kontemporer di SD",
+   "title": "Strategi Pembelajaran Kontemporer di SD (Soal Baru, UAS 2026.2)",
    "ver": "baru",
    "n": 103,
    "v": 1,
@@ -289,7 +289,7 @@
   {
    "id": "spgk4202_baru",
    "code": "SPGK4202",
-   "title": "Konsep Dasar IPA di SD",
+   "title": "Konsep Dasar IPA di SD (Soal Baru, UAS 2026.2)",
    "ver": "baru",
    "n": 89,
    "v": 1,
@@ -299,7 +299,7 @@
   {
    "id": "spgk4103",
    "code": "SPGK4103",
-   "title": "Geometri & Pengukuran Dasar di SD",
+   "title": "Geometri & Pengukuran Dasar di SD (Soal Baru, UAS 2026.2)",
    "ver": "baru",
    "n": 84,
    "v": 1,
@@ -309,7 +309,7 @@
   {
    "id": "spbo4323_baru",
    "code": "SPBO4323",
-   "title": "Pendidikan Lingkungan Hidup",
+   "title": "Pendidikan Lingkungan Hidup (Soal Baru, UAS 2026.2)",
    "ver": "baru",
    "n": 112,
    "v": 2,
@@ -433,7 +433,7 @@
   {
    "id": "fsik4107_lama",
    "code": "FSIK4107",
-   "title": "Psikologi Komunikasi (Soal Lama)",
+   "title": "Psikologi Komunikasi (Soal Lama, UAS 2026.1)",
    "ver": "lama",
    "n": 90,
    "v": 1,
@@ -535,7 +535,7 @@
   {
    "id": "spgk4411_lama",
    "code": "SPGK4411",
-   "title": "Pembelajaran Tematik Terintegrasi di SD (Soal Lama)",
+   "title": "Pembelajaran Tematik Terintegrasi di SD (Soal Lama, UAS 2026.1)",
    "ver": "lama",
    "n": 103,
    "v": 1,
@@ -545,7 +545,7 @@
   {
    "id": "spgk4410_lama",
    "code": "SPGK4410",
-   "title": "Strategi Pembelajaran Kontemporer di SD (Soal Lama)",
+   "title": "Strategi Pembelajaran Kontemporer di SD (Soal Lama, UAS 2026.1)",
    "ver": "lama",
    "n": 115,
    "v": 1,
@@ -555,7 +555,7 @@
   {
    "id": "spgk4202_lama",
    "code": "SPGK4202",
-   "title": "Konsep Dasar IPA di SD (Soal Lama)",
+   "title": "Konsep Dasar IPA di SD (Soal Lama, UAS 2026.1)",
    "ver": "lama",
    "n": 106,
    "v": 1,
@@ -673,7 +673,7 @@
   {
    "id": "spgk4103_lama",
    "code": "SPGK4103",
-   "title": "Geometri & Pengukuran Dasar di SD (Soal Lama)",
+   "title": "Geometri & Pengukuran Dasar di SD (Soal Lama, UAS 2026.1)",
    "ver": "lama",
    "n": 94,
    "v": 1,
@@ -683,7 +683,7 @@
   {
    "id": "fsik4102_lama",
    "code": "FSIK4102",
-   "title": "Komunikasi Personal Bermedia (Soal Lama)",
+   "title": "Komunikasi Personal Bermedia (Soal Lama, UAS 2026.1)",
    "ver": "lama",
    "n": 43,
    "v": 1,
@@ -693,7 +693,7 @@
   {
    "id": "spbo4323_lama",
    "code": "SPBO4323",
-   "title": "Pendidikan Lingkungan Hidup (Soal Lama)",
+   "title": "Pendidikan Lingkungan Hidup (Soal Lama, UAS 2026.1)",
    "ver": "lama",
    "n": 77,
    "v": 2,
@@ -782,7 +782,7 @@
   {
    "id": "spgk4203_baru",
    "code": "SPGK4203",
-   "title": "Pendidikan Kewarganegaraan SD",
+   "title": "Pendidikan Kewarganegaraan SD (Soal Baru, UAS 2026.2)",
    "ver": "baru",
    "n": 106,
    "v": 1,
@@ -900,7 +900,7 @@
   {
    "id": "spgk4203_lama",
    "code": "SPGK4203",
-   "title": "Pendidikan Kewarganegaraan SD (Soal Lama)",
+   "title": "Pendidikan Kewarganegaraan SD (Soal Lama, UAS 2026.1)",
    "ver": "lama",
    "n": 114,
    "v": 1,
