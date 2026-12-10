@@ -896,6 +896,16 @@
     148,
     149
    ]
+  },
+  {
+   "id": "spgk4203_lama",
+   "code": "SPGK4203",
+   "title": "Pendidikan Kewarganegaraan SD (Soal Lama)",
+   "ver": "lama",
+   "n": 114,
+   "v": 1,
+   "updated": "2026-12-10",
+   "file": "data/spgk4203_lama.json"
   }
  ]
 }
