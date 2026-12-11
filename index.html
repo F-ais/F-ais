@@ -1503,11 +1503,13 @@ try{var sv=parseInt(localStorage.getItem('kuis_sem'),10);if(sv>=1&&sv<=9){cur=sv
 function saveSem(){try{if(open)localStorage.setItem('kuis_sem',String(cur));else localStorage.removeItem('kuis_sem')}catch(e){}}
 function codeOf(a){var c=a.querySelector('.sc');return c?c.textContent.trim():''}
 function mark(n){[].forEach.call(g.children,function(b,i){b.setAttribute('aria-pressed',String(i+1===n))})}
+var gr=document.createElement('a');gr.className='btn g ld-req';gr.target='_blank';gr.rel='noopener noreferrer';gr.style.display='none';lc.append(gr);
+function grp(show){var u=show&&((window.__CAT||{}).groups||{})[cur];if(typeof u==='string'&&/^https:\/\/(chat\.whatsapp\.com|t\.me)\//.test(u)){gr.href=u;gr.textContent=(u.indexOf('t.me')>-1?'Gabung grup Telegram':'Gabung grup WhatsApp')+' Semester '+cur;gr.style.display='flex'}else gr.style.display='none'}
 function apply(){var t=q.value.trim().toLowerCase(),n=0,rows=[].slice.call(lst.querySelectorAll('a.sr'));
-  if(t.length>=2){lc.hidden=false;tt.textContent='Hasil pencarian';rows.forEach(function(a){var ok=(codeOf(a)+' '+a.textContent).toLowerCase().indexOf(t)>-1;a.hidden=!ok;if(ok)n++});ln.hidden=!!n;lg.hidden=!n;if(!n)ln.textContent='Mata kuliah tidak ditemukan. Cek lagi kode atau namanya, atau pilih lewat semester.';mark(0);return}
-  if(!cur||!open){lc.hidden=true;mark(0);return}
+  if(t.length>=2){lc.hidden=false;tt.textContent='Hasil pencarian';rows.forEach(function(a){var ok=(codeOf(a)+' '+a.textContent).toLowerCase().indexOf(t)>-1;a.hidden=!ok;if(ok)n++});ln.hidden=!!n;lg.hidden=!n;if(!n)ln.textContent='Mata kuliah tidak ditemukan. Cek lagi kode atau namanya, atau pilih lewat semester.';mark(0);grp(false);return}
+  if(!cur||!open){lc.hidden=true;mark(0);grp(false);return}
   lc.hidden=false;tt.textContent='Semester '+cur;var l=SEMS[cur]||[];rows.forEach(function(a){var ok=l.indexOf(codeOf(a))>-1;a.hidden=!ok;if(ok)n++});
-  ln.hidden=!!n;lg.hidden=!n;if(!n){ln.textContent='Soal semester '+cur+' belum tersedia. Sementara itu Anda bisa berlatih di semester 5, atau minta semester ini agar diprioritaskan.';var wa=document.createElement('a');wa.className='btn g ld-req';wa.target='_blank';wa.rel='noopener noreferrer';wa.href='https://wa.me/6285201197548?text='+encodeURIComponent('Halo, saya mau minta soal UAS semester '+cur+'.');wa.textContent='Minta semester '+cur;ln.append(wa)}mark(cur)}
+  ln.hidden=!!n;lg.hidden=!n;if(!n){ln.textContent='Soal semester '+cur+' belum tersedia. Sementara itu Anda bisa berlatih di semester 5, atau minta semester ini agar diprioritaskan.';var wa=document.createElement('a');wa.className='btn g ld-req';wa.target='_blank';wa.rel='noopener noreferrer';wa.href='https://wa.me/6285201197548?text='+encodeURIComponent('Halo, saya mau minta soal UAS semester '+cur+'.');wa.textContent='Minta semester '+cur;ln.append(wa)}mark(cur);grp(true)}
 for(var i=1;i<=9;i++)(function(n){var ok=!!SEMS[n],b=document.createElement('button'),a=document.createElement('b');
   b.type='button';b.className='ld-sem '+(ok?'ok':'off');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Semester '+n+(ok?', tersedia':', segera hadir'));a.textContent=n;
   b.append(a);b.onclick=function(){if(open&&cur===n&&q.value.trim().length<2)open=false;else{cur=n;open=true}q.value='';saveSem();apply()};g.append(b)})(i);
