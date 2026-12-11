@@ -317,6 +317,11 @@ h1{letter-spacing:-.02em}
 .ld-chip.on{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}.ld-chip.off{background:var(--bd);color:var(--mu)}
 .ld-sem.off{opacity:.45;background:transparent;border-style:dashed}.ld-sem.off[aria-pressed=true]{opacity:1}
 .ld-req{display:flex;justify-content:center;margin-top:12px;text-decoration:none}
+.ld-grp{display:none;align-items:center;gap:12px;margin-top:20px;padding:12px 14px;min-height:60px;border:1.5px solid color-mix(in srgb,var(--ok) 40%,var(--bd));background:color-mix(in srgb,var(--ok) 8%,var(--card));border-radius:14px;color:var(--tx);text-decoration:none;text-align:left;transition:border-color .12s,box-shadow .12s,transform .08s}
+.ld-grp .gi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ok);color:var(--bg)}.ld-grp .gi svg{width:22px;height:22px}
+.ld-grp .gt{flex:1;min-width:0;line-height:1.3}.ld-grp .gt b{display:block;font-size:.95rem;font-weight:700}.ld-grp .gt span{display:block;font-size:.8rem;color:var(--mu);margin-top:1px}
+.ld-grp .ga{flex:none;color:var(--ok)}.ld-grp .ga svg{width:18px;height:18px;display:block}
+.ld-grp:hover{border-color:var(--ok);box-shadow:0 6px 16px -10px color-mix(in srgb,var(--ok) 70%,transparent)}.ld-grp:active{transform:scale(.99)}
 .ld-q{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1.5px solid var(--bd);border-radius:12px;padding:12px 14px;min-height:46px}
 .ld-q:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
 /* === v12 === */
@@ -1503,8 +1508,10 @@ try{var sv=parseInt(localStorage.getItem('kuis_sem'),10);if(sv>=1&&sv<=9){cur=sv
 function saveSem(){try{if(open)localStorage.setItem('kuis_sem',String(cur));else localStorage.removeItem('kuis_sem')}catch(e){}}
 function codeOf(a){var c=a.querySelector('.sc');return c?c.textContent.trim():''}
 function mark(n){[].forEach.call(g.children,function(b,i){b.setAttribute('aria-pressed',String(i+1===n))})}
-var gr=document.createElement('a');gr.className='btn g ld-req';gr.target='_blank';gr.rel='noopener noreferrer';gr.style.display='none';lc.append(gr);
-function grp(show){var u=show&&((window.__CAT||{}).groups||{})[cur];if(typeof u==='string'&&/^https:\/\/(chat\.whatsapp\.com|t\.me)\//.test(u)){gr.href=u;gr.textContent=(u.indexOf('t.me')>-1?'Gabung grup Telegram':'Gabung grup WhatsApp')+' Semester '+cur;gr.style.display='flex'}else gr.style.display='none'}
+var gr=document.createElement('a');gr.className='ld-grp';gr.target='_blank';gr.rel='noopener noreferrer';gr.style.display='none';
+gr.innerHTML='<span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 8.8c.3 3 2.6 5.5 6 6.4l1.1-1.6-2-1-.9.8c-.9-.4-1.8-1.2-2.3-2.2l.8-.9-1-2L9 8.8Z"/></svg></span><span class="gt"><b></b><span>Diskusi soal dan info UAS bersama teman</span></span><span class="ga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></span>';
+var grt=gr.querySelector('.gt b');lc.append(gr);
+function grp(show){var u=show&&((window.__CAT||{}).groups||{})[cur];if(typeof u==='string'&&/^https:\/\/(chat\.whatsapp\.com|t\.me)\//.test(u)){gr.href=u;grt.textContent=(u.indexOf('t.me')>-1?'Gabung grup Telegram':'Gabung grup WhatsApp')+' Semester '+cur;gr.setAttribute('aria-label',grt.textContent+'. Membuka tautan di tab baru.');gr.style.display='flex'}else gr.style.display='none'}
 function apply(){var t=q.value.trim().toLowerCase(),n=0,rows=[].slice.call(lst.querySelectorAll('a.sr'));
   if(t.length>=2){lc.hidden=false;tt.textContent='Hasil pencarian';rows.forEach(function(a){var ok=(codeOf(a)+' '+a.textContent).toLowerCase().indexOf(t)>-1;a.hidden=!ok;if(ok)n++});ln.hidden=!!n;lg.hidden=!n;if(!n)ln.textContent='Mata kuliah tidak ditemukan. Cek lagi kode atau namanya, atau pilih lewat semester.';mark(0);grp(false);return}
   if(!cur||!open){lc.hidden=true;mark(0);grp(false);return}
