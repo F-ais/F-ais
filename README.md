@@ -1,56 +1,60 @@
-# Latihan Soal UAS
+# Latihan Soal UAS: catatan format data
 
-Sarana belajar mandiri untuk mahasiswa PGSD Universitas Terbuka. Berisi soal pilihan ganda (soal baru dan soal lama) per mata kuliah, lengkap dengan pembahasan. Saat ini tersedia semester 5.
+Situs ini terdiri dari `index.html` (kode), tiga berkas data, dan folder `data/` (soal).
+Mengganti periode atau tahun akademik **tidak perlu mengubah `index.html`**.
 
-> Ini bukan situs resmi Universitas Terbuka. Bila ada perbedaan, cocokkan dengan modul dan kunci resmi dari dosen.
+## catalog.json
 
-**Tautan aplikasi:** _isi dengan alamat GitHub Pages setelah diaktifkan (lihat bagian "Untuk pengelola")._
+| Field | Arti |
+|---|---|
+| `updated` | Tanggal pembaruan terakhir (`YYYY-MM-DD`). Bulan dan tahunnya tampil di halaman Tentang. |
+| `versi` | Nomor versi yang tampil di halaman Tentang. |
+| `periods` | `baru` dan `lama`: kode periode UAS, misalnya `2026.2`. Dipakai untuk semua label "UAS ...". |
+| `courses` | Daftar mata kuliah: `code`, `title` (nama lengkap, yang ditampilkan), `short`, `sem` (semester). |
+| `subjects` | Satu entri per paket soal (satu mata kuliah, satu versi). |
+| `groups` | Tautan grup WhatsApp per semester. Tulis tanpa parameter di belakang tanda `?`. |
 
-## Cara memakai di HP
+Isi tiap entri di `subjects`:
 
-1. Buka tautan aplikasi di Chrome (Android) atau Safari (iPhone).
-2. Pasang ke layar utama agar terbuka seperti aplikasi dan bisa dipakai tanpa internet:
-   - **Chrome:** menu titik tiga, lalu **Tambahkan ke layar utama** (atau **Instal aplikasi**).
-   - **Safari:** tombol bagikan, lalu **Tambah ke Layar Utama**.
-3. Pilih semester atau cari mata kuliah, lalu mulai latihan atau ujian.
+| Field | Arti |
+|---|---|
+| `id` | Pengenal unik. **Jangan diganti** setelah dipakai: progres pengguna tersimpan per `id`. |
+| `code` | Kode mata kuliah, harus ada di `courses`. |
+| `title` | Nama cadangan. Yang tampil memakai `title` dari `courses`. |
+| `ver` | `baru` (periode terbaru) atau `lama` (periode sebelumnya). Inilah yang menentukan label. |
+| `n` | Jumlah soal. Harus sama dengan isi berkas data. |
+| `v` | Versi isi berkas data. **Naikkan setiap kali isi soal diubah**, supaya browser pengguna memuat ulang. |
+| `updated` | Tanggal terakhir isi soal diubah. |
+| `file` | Lokasi berkas soal, `data/<id>.json`. |
+| `ns` | Opsional. Daftar nomor soal yang dipakai, bila sebagian nomor asli dibuang. Bila tidak ada, dianggap 1 sampai `n`. |
+| `old` | Opsional. Kunci penyimpanan lama, dipakai untuk memindahkan progres dari `id` sebelumnya. |
 
-## Simpan cadangan progres
+## jadwal.json
 
-Progres, tanda ragu, dan catatan hanya tersimpan di browser perangkat. Data bisa hilang jika data situs dihapus atau HP diganti.
+`tahun` (misalnya `2026/2027`), `sumber`, dan `items`. Tiap item punya 7 kolom:
+`id`, `kategori`, `judul`, `mulai`, `selesai`, `semester` (`g` ganjil, `n` genap), `pengingat bawaan` (`0` atau `1`).
+Kategori yang dikenal: pendaftaran, registrasi, tutorial, taps, ujian, nilai, pribadi.
+Judul yang diawali "Ujian Akhir Semester" dipakai untuk hitung mundur UAS di beranda.
+Pergantian tahun akademik cukup dengan mengganti isi berkas ini.
 
-Buka halaman mata kuliah, cari bagian **Cadangan progres**, lalu pilih **Simpan cadangan**. File yang tersimpan bisa dipulihkan lewat **Pulihkan dari file**, termasuk di perangkat lain.
+## Berkas soal (data/*.json)
 
-## Untuk pengelola
+Bentuk: `{"id": ..., "MN": {...}, "data": [ soal, soal, ... ]}`. Tiap soal punya:
 
-### Mengaktifkan GitHub Pages
+- `n` (nomor), `kind` (`l` pilihan tunggal, `s` pernyataan 1, 2, 3 yang dikonversi aplikasi), `mod` (modul), `pem` (pembahasan), `key` (kunci, daftar huruf).
+- Teks soal: `stem` (teks biasa) **atau** `parts`, yaitu daftar bagian: `["t", "teks"]` untuk teks dan `["c", "img/xxx.webp"]` untuk gambar. Soal bergambar boleh memiliki `stem` kosong.
+- `opts`: daftar `["A", "teks"]`. Opsi bergambar ditulis `["A", "", "img/xxx.webp", "c"]`.
+- Opsional: `warn` (soal yang kuncinya perlu dicocokkan), `alt`, `img`, `top`, `stem2`.
 
-1. Unggah semua file di folder ini ke repo (langsung di folder utama, bukan di dalam subfolder).
-2. Buka **Settings**, lalu **Pages**.
-3. Pada **Build and deployment**, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu **Save**.
-4. Tunggu satu sampai dua menit. Alamat situs akan muncul di halaman yang sama, biasanya berbentuk `https://NAMA-PENGGUNA.github.io/NAMA-REPO/`.
-5. Tempel alamat itu di bagian "Tautan aplikasi" di atas.
+Gambar disimpan di folder `img/` di folder utama situs.
 
-### Isi repo
+## Pergantian periode UAS
 
-| File | Fungsi |
-| --- | --- |
-| `index.html` | Seluruh aplikasi (soal, pembahasan, tampilan) |
-| `manifest.webmanifest` | Nama dan ikon saat dipasang ke layar utama |
-| `sw.js` | Mode offline dan pemberitahuan pembaruan |
-| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | Ikon aplikasi |
+1. Siapkan `data/<kode>_<tahun>_<n>.json`, misalnya `data/spgk4411_2027_1.json`.
+2. Jalankan `python3 ganti_periode.py 2027.1 --dry-run`, lalu tanpa `--dry-run`.
+3. Jalankan `python3 periksa_katalog.py` dan perbaiki semua ERROR.
+4. Naikkan nomor versi cache di `sw.js`, lalu unggah.
 
-Semua file harus berada di folder yang sama.
+## Pergantian tahun akademik
 
-### Merilis pembaruan
-
-Setiap kali `index.html` diubah (misalnya memperbaiki kunci atau menambah soal):
-
-1. Naikkan `VERSION` di bagian atas `sw.js` (misalnya `v1.0` menjadi `v1.1`).
-2. Ubah teks "Versi 1.0 · Desember 2026" di `index.html` (cari kata `Versi 1.0`) agar sama.
-3. Unggah ulang kedua file.
-
-Pengguna akan melihat banner "Versi baru tersedia" dan progres mereka tetap aman. Tanpa langkah 1, HP yang sudah memasang aplikasi bisa tetap memakai versi lama.
-
-### Laporan soal
-
-Tombol **Laporkan soal ini** di bawah tiap pembahasan membuka WhatsApp dengan pesan terisi (nomor soal, mata kuliah, versi, dan awal kalimat soal). Nomor tujuannya ada di `index.html` (cari `wa.me`).
+Ganti isi `jadwal.json` (tahun dan daftar kegiatan), jalankan `periksa_katalog.py`, lalu unggah.

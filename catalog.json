@@ -1,5 +1,6 @@
 {
  "updated": "2026-12-12",
+ "versi": "1.11",
  "periods": {
   "baru": "2026.2",
   "lama": "2026.1"
@@ -225,6 +226,6 @@
   }
  ],
  "groups": {
-  "5": "https://chat.whatsapp.com/CUWB4juBebKFiagMobbiQb?s=cl&p=a&iam=2"
+  "5": "https://chat.whatsapp.com/CUWB4juBebKFiagMobbiQb"
  }
 }

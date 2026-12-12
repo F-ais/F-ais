@@ -1084,39 +1084,11 @@ function viewTentang(w){
   sc.append(sb,ss);
   var n=card('Perlu diperhatikan',[el('div','','Ini bukan situs resmi Universitas Terbuka. Pembahasan membantu belajar, tetapi bila ada perbedaan, cocokkan dengan modul dan kunci resmi dari dosen. Soal bertanda peringatan berarti soal aslinya tidak lengkap atau kuncinya perlu dicocokkan.')]);
   var sa=el('div','mu','Ada saran atau menemukan kesalahan soal? ');sa.style.marginTop='8px';var a=el('a','wa','Kirim lewat WhatsApp');a.href='https://wa.me/6285201197548';a.target='_blank';a.rel='noopener noreferrer';sa.append(a,'.');n.append(sa);
-  var cr=el('div','mu','Dibuat oleh Al Faiz.');cr.style.marginTop='8px';n.append(cr);var vr=el('div','mu','Versi 1.11 \u00b7 Desember 2026');vr.style.marginTop='8px';n.append(vr)}
+  var cr=el('div','mu','Dibuat oleh Al Faiz.');cr.style.marginTop='8px';n.append(cr);var vr=el('div','mu',((window.__CAT.versi?'Versi '+window.__CAT.versi+' \u00b7 ':'')+(function(u){var m=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],p=(u||'').split('-');return p.length===3?m[+p[1]-1]+' '+p[0]:''})(window.__CAT.updated)));vr.style.marginTop='8px';n.append(vr)}
 /* === Kalender akademik UT: memakai kelas gaya yang sama dengan menu lain (tanpa Shadow DOM) === */
-/* Sumber: Kalender Akademik UT Program Sarjana 2026/2027 (fkip.ut.ac.id/kalender-akademik dan situs fakultas UT lain)
-   kolom: id, kategori, judul, mulai, selesai, semester (g=ganjil, n=genap), pengingat bawaan */
-var JD_E=[
-['g-pmu','pendaftaran','Pendaftaran Mahasiswa Baru (Jalur Umum)','2026-05-04','2026-07-22','g',0],
-['g-pmr','pendaftaran','Pendaftaran Mahasiswa Baru (Jalur RPL/Alih Kredit)','2026-05-04','2026-06-24','g',0],
-['g-reg','registrasi','Registrasi Mata Kuliah','2026-06-01','2026-08-05','g',0],
-['g-rtm','registrasi','Registrasi TTM Atas Permintaan Mahasiswa','2026-06-01','2026-08-12','g',0],
-['g-ptm','registrasi','Pembayaran TTM Atas Permintaan Mahasiswa','2026-06-01','2026-08-14','g',0],
-['g-akt','tutorial','Aktivasi Tuton untuk Mahasiswa Baru','2026-06-01','2026-08-24','g',0],
-['g-ttm','tutorial','Tutorial Tatap Muka (TTM)','2026-09-05','2026-11-22','g',1],
-['g-tut','tutorial','Tutorial Online (Tuton)','2026-09-14','2026-11-23','g',1],
-['g-tpb','taps','Bimbingan TAPS','2026-09-14','2026-12-08','g',1],
-['g-tpu','taps','Unggah TAPS','2026-09-28','2026-12-08','g',1],
-['g-uat','ujian','Ujian Akhir Semester (Tatap Muka)','2026-11-28','2026-11-29','g',1],
-['g-uao','ujian','Ujian Akhir Semester (Ujian Online)','2026-11-28','2026-12-13','g',1],
-['g-rem','ujian','Ujian Remedial Online','2026-12-07','2026-12-15','g',1],
-['g-nil','nilai','Pengumuman Nilai Akhir Mata Kuliah','2027-01-06','2027-01-06','g',1],
-['n-pmu','pendaftaran','Pendaftaran Mahasiswa Baru (Jalur Umum)','2026-10-05','2027-01-06','n',0],
-['n-pmr','pendaftaran','Pendaftaran Mahasiswa Baru (Jalur RPL/Alih Kredit)','2026-10-05','2026-12-08','n',0],
-['n-reg','registrasi','Registrasi Mata Kuliah','2026-10-05','2027-01-20','n',1],
-['n-rtm','registrasi','Registrasi TTM Atas Permintaan Mahasiswa','2026-10-05','2027-01-29','n',0],
-['n-ptm','registrasi','Pembayaran TTM Atas Permintaan Mahasiswa','2026-10-05','2027-02-01','n',0],
-['n-akt','tutorial','Aktivasi Tuton untuk Mahasiswa Baru','2026-10-05','2027-02-11','n',0],
-['n-ttm','tutorial','Tutorial Tatap Muka (TTM)','2027-02-20','2027-05-23','n',1],
-['n-tut','tutorial','Tutorial Online (Tuton)','2027-03-01','2027-05-24','n',1],
-['n-tpb','taps','Bimbingan TAPS','2027-03-01','2027-06-07','n',1],
-['n-tpu','taps','Unggah TAPS','2027-03-15','2027-06-07','n',1],
-['n-uat','ujian','Ujian Akhir Semester (Tatap Muka)','2027-05-29','2027-05-30','n',1],
-['n-uao','ujian','Ujian Akhir Semester (Ujian Online)','2027-05-29','2027-06-13','n',1],
-['n-rem','ujian','Ujian Remedial Online','2027-05-31','2027-06-15','n',1],
-['n-nil','nilai','Pengumuman Nilai Akhir Mata Kuliah','2027-07-05','2027-07-05','n',1]];
+/* Data jadwal dimuat dari jadwal.json (window.__JD): tahun akademik dan daftar kegiatan.
+   kolom item: id, kategori, judul, mulai, selesai, semester (g=ganjil, n=genap), pengingat bawaan */
+var JD_E=window.__JD.items;
 /* kategori: nama, ikon */
 var JD_CAT={
 pendaftaran:['Pendaftaran','<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M18 8v6M15 11h6"/>'],
@@ -1183,7 +1155,7 @@ var host=el('div','kj'),heroBox=el('div'),stk=el('div','kj-sticky'),row=el('div'
 tabBox.setAttribute('role','tablist');tabBox.setAttribute('aria-label','Pilih semester');
 inp.type='search';inp.placeholder='Cari kegiatan, mis. UAS atau TAPS';inp.setAttribute('aria-label','Cari kegiatan');inp.autocomplete='off';
 ts.hidden=true;ts.setAttribute('role','status');
-note.style.marginTop='20px';note.append('Sumber: Kalender Akademik UT Program Sarjana 2026/2027 di ');
+note.style.marginTop='20px';note.append('Sumber: Kalender Akademik UT Program Sarjana'+(window.__JD.tahun?' '+window.__JD.tahun:'')+' di ');
 var a1=el('a','wa','fkip.ut.ac.id');a1.href='https://fkip.ut.ac.id/kalender-akademik/';a1.target='_blank';a1.rel='noopener noreferrer';
 var a2=el('a','wa','ut.ac.id/kalender-akademik');a2.href='https://www.ut.ac.id/kalender-akademik';a2.target='_blank';a2.rel='noopener noreferrer';
 note.append(a1,'. Jadwal dapat berubah, cek pembaruan di ',a2,'.');
@@ -1214,7 +1186,7 @@ function head(t,n){var h=el('h3','',t);if(n!=null)h.append(el('span','mu',' \u00
 function drawHero(){
  heroBox.replaceChildren();var A=window.uasAuto&&window.uasAuto(),c=el('div','mn-card kj-hero');
  if(A){c.append(el('div','kj-big',(A.on?A.t+' berlangsung':'Menuju '+A.t)+' \u00b7 '+(A.on?(A.n?'sisa '+A.n+' hari':'berakhir hari ini'):'H-'+A.n)),el('div','mu',(A.on?dm(A.s)+' \u2013 '+dmy(A.f):'Mulai '+dmy(A.s)+(A.f>A.s?', selesai '+dmy(A.f):''))))}
- else c.append(el('div','kj-big','Tidak ada UAS terjadwal'),el('div','mu','Semua UAS tahun akademik 2026/2027 sudah lewat.'));
+ else c.append(el('div','kj-big','Tidak ada UAS terjadwal'),el('div','mu',window.__JD.items.length?'Semua UAS tahun akademik '+window.__JD.tahun+' sudah lewat.':'Jadwal belum bisa dimuat. Periksa koneksi internet.'));
  heroBox.append(c)}
 /* daftar */
 function sec(l){var on=l.filter(function(x){return st(x)==='on'}).sort(function(a,b){return a.e-b.e||a.s-b.s}),
@@ -1498,7 +1470,7 @@ function viewNilai(w){
 function go(k){
   if(k==='home'){leaveSheet(function(){closeSheet();setOn('home');updKal();if(typeof lpGo==='function')lpGo(null);else scrollTo({top:0,behavior:'smooth'})});return}
   setOn(k);
-  if(k==='jadwal')openSheet('Kalender akademik','Program Sarjana UT \u00b7 Tahun Akademik 2026/2027.',viewJadwal);
+  if(k==='jadwal')openSheet('Kalender akademik','Program Sarjana UT'+(window.__JD.tahun?' \u00b7 Tahun Akademik '+window.__JD.tahun:'')+'.',viewJadwal);
   if(k==='cari')openSheet('Cari soal','Cari kata kunci di soal, pilihan jawaban, dan pembahasan.',viewSearch);
   if(k==='koleksi')openSheet('Koleksi','Soal yang Anda tandai ragu.',viewKoleksi);
   if(k==='riwayat')openSheet('Riwayat nilai','Perkembangan nilai per mata kuliah.',viewRiwayat);
@@ -1553,7 +1525,7 @@ function paint(){var now=Date.now(),mn=1/0;for(var i=0;i<its.length;i++){var it=
 function render(){clearInterval(tm);its=[];qb=null;box.textContent='';
   var L=window.uasAll?window.uasAll():[],MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],f2=function(d){return d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear()};
   var c=el('div','cdb');
-  if(!L.length){var h=el('div','cdh');h.append(icon(),el('b','','UAS & Remedial'));c.append(h);var m0=el('div','cdm');m0.append(el('b','','Tidak ada UAS atau remedial terjadwal'),el('span','mu','Semua jadwal tahun akademik 2026/2027 sudah lewat.'));c.append(m0);box.append(c);return}
+  if(!L.length){var h=el('div','cdh');h.append(icon(),el('b','','UAS & Remedial'));c.append(h);var m0=el('div','cdm');m0.append(el('b','','Tidak ada UAS atau remedial terjadwal'),el('span','mu',window.__JD.items.length?'Semua jadwal tahun akademik '+window.__JD.tahun+' sudah lewat.':'Jadwal belum bisa dimuat. Periksa koneksi internet.'));c.append(m0);box.append(c);return}
   L.forEach(function(A){var x=el('div','cdx'),t=el('div','cdt'),bd=el('span','',A.on?'Berlangsung':'Akan mulai');t.append(icon('i'),el('b','',A.t),bd);
     var T=A.on?new Date(A.f.getFullYear(),A.f.getMonth(),A.f.getDate(),23,59,59,999).getTime():A.s.getTime(),nums=[];
     var g=el('div','tg');g.setAttribute('role','timer');g.setAttribute('aria-live','off');g.setAttribute('aria-label',A.t+(A.on?' berakhir dalam ':' dimulai dalam ')+Math.ceil((T-Date.now())/864e5)+' hari');
@@ -1568,7 +1540,9 @@ render();document.addEventListener('visibilitychange',function(){if(!document.hi
 <script>
 (function(){
 function fail(msg){var d=document.createElement('div');d.className='card';d.style.cssText='max-width:560px;margin:24px auto';var b=document.createElement('b');b.textContent='Aplikasi gagal dimuat';var p=document.createElement('p');p.textContent=msg;var r=document.createElement('button');r.className='btn';r.type='button';r.textContent='Muat ulang';r.onclick=function(){location.reload()};d.append(b,p,r);document.body.prepend(d)}
-fetch('catalog.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(cat){
+var jdP=fetch('jadwal.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(e){console.warn('jadwal.json tidak dimuat',e);return null});
+Promise.all([fetch('catalog.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}),jdP]).then(function(res){
+  var cat=res[0],jj=res[1];window.__JD=(jj&&Array.isArray(jj.items))?jj:{tahun:'',items:[]};
   var by={};cat.courses.forEach(function(c){by[c.code]=c});
   cat.D={baru:[],lama:[]};
   cat.courses.forEach(function(c){cat.subjects.forEach(function(s){if(s.code===c.code)cat.D[s.ver].push({c:s.code,t:c.title,id:s.id,n:s.n})})});
