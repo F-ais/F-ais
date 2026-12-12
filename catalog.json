@@ -40,7 +40,8 @@
    "code": "FSIK4107",
    "title": "Psikologi Komunikasi",
    "short": "Psikologi",
-   "sem": 5
+   "sem": 5,
+   "ringkasan": true
   },
   {
    "code": "SPBO4323",

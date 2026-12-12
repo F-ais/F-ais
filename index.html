@@ -709,11 +709,20 @@ function home(){if(!CUR.data){const aw=document.getElementById('appw');if(aw&&aw
     app.append(rc,c);
   }else app.append(c);
   {const _h=histCard();if(_h)app.append(_h)}
-  {const mc=$('div','card');mc.append($('div','v','Modul mata kuliah ini'));
-    const opt=(ttl,txt,lbl,href)=>{const o=$('div','mdo'),a=$('a','btn g mdb',lbl);a.href=href;a.target='_blank';a.rel='noopener noreferrer';o.append($('b','',ttl),$('div','mu',txt),a);mc.append(o)};
+  {const mc=$('div','card');const md=document.createElement('details');md.className='advd bkd';const ms=document.createElement('summary');ms.append($('b','','Modul mata kuliah ini'),$('span','mu','Baca gratis di perpustakaan UT atau tanya versi PDF'));md.append(ms);
+    const opt=(ttl,txt,lbl,href)=>{const o=$('div','mdo'),a=$('a','btn g mdb',lbl);a.href=href;a.target='_blank';a.rel='noopener noreferrer';o.append($('b','',ttl),$('div','mu',txt),a);md.append(o)};
     opt('Gratis, lewat perpustakaan UT','Cari \u201c'+CUR.code+'\u201d di Ruang Baca Virtual. Butuh akun UT dan internet.','Buka Ruang Baca Virtual','https://pustaka.ut.ac.id/lib/ruangbaca');
     opt('Versi PDF, bisa dibaca offline','Tanya admin lewat WhatsApp untuk ketersediaan dan caranya.','Tanya admin','https://wa.me/6285201197548?text='+encodeURIComponent('Halo admin, saya mau tanya tentang PDF modul untuk mata kuliah '+CUR.code+' ('+(FULL[CUR.code]||CUR.title)+'). Modul yang saya butuhkan: '));
-    app.append(mc)}
+    
+    if((CAT.courses.find(c=>c.code===CUR.code)||{}).ringkasan){const code=CUR.code,o=$('div','mdo'),btn=$('button','btn g mdb','Baca ringkasan'),box=$('div');btn.type='button';box.hidden=true;box.setAttribute('aria-live','polite');let ok=false,busy=false;
+      o.append($('b','','Ringkasan per modul'),$('div','mu','Rangkuman buatan sendiri, bukan modul resmi UT.'),btn,box);md.append(o);
+      btn.onclick=()=>{if(busy)return;if(ok){box.hidden=!box.hidden;btn.textContent=box.hidden?'Baca ringkasan':'Tutup ringkasan';return}
+        busy=true;box.hidden=false;box.replaceChildren($('div','mu','Memuat\u2026'));
+        fetch('ringkasan/'+code+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const f=document.createDocumentFragment();if(d.catatan)f.append($('p','mu',d.catatan));
+          d.modul.forEach(m=>{const x=document.createElement('details');x.className='advd';const h=document.createElement('summary');h.append($('b','','Modul '+m.m+' \u2013 '+m.judul));x.append(h,$('p','',m.inti));
+            (m.istilah||[]).forEach(t=>x.append($('p','',t[0]+': '+t[1])));if(m.contoh)x.append($('p','','Contoh: '+m.contoh));(m.cek||[]).forEach(q=>x.append($('p','','Cek pemahaman: '+q)));f.append(x)});
+          box.replaceChildren(f);ok=true;btn.textContent='Tutup ringkasan'}).catch(()=>box.replaceChildren($('div','mu','Ringkasan belum bisa dimuat. Periksa internet, lalu coba lagi.'))).finally(()=>busy=false)}}
+    mc.append(md);app.append(mc)}
   {const bc=$('div','card');const bd=document.createElement('details');bd.className='advd bkd';const bs=document.createElement('summary');bs.append($('b','','Cadangan progres'),$('span','mu','Simpan atau pulihkan progres dari file'));bd.append(bs,$('div','mu','Simpan semua progres, soal salah, tanda ragu, dan catatan ke satu file. Pulihkan di perangkat lain atau setelah data browser terhapus.'));
     const br=$('div','row'),eb=$('button','btn g','Simpan cadangan'),ib=$('button','btn g','Pulihkan dari file'),fi=document.createElement('input'),st=$('div','mu','');st.style.marginTop='8px';st.setAttribute('role','status');
     fi.type='file';fi.accept='.json,application/json';fi.hidden=true;
