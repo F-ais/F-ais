@@ -53,6 +53,12 @@
    "title": "Pendidikan Kewarganegaraan SD",
    "short": "PKn SD",
    "sem": 4
+  },
+  {
+   "code": "MKDI4202",
+   "title": "Belajar di Era Digital",
+   "short": "Era Digital",
+   "sem": 4
   }
  ],
  "subjects": [
@@ -223,6 +229,27 @@
    "v": 1,
    "updated": "2026-12-10",
    "file": "data/spgk4203_lama.json"
+  },
+  {
+   "id": "mkdi4202_baru",
+   "code": "MKDI4202",
+   "title": "Belajar di Era Digital",
+   "ver": "baru",
+   "n": 105,
+   "v": 1,
+   "updated": "2026-12-12",
+   "file": "data/mkdi4202_baru.json",
+   "ns": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,55,56,58,59,61,65,66,67,68,72,73,74,75,76,77,78,79,80,81,83,85,86,89,91,92,93,95,96,97,98,99,101,103,104,108,110,112,120,123,124,126,128,129,130,131,132,133,134,135,138,139,142,145]
+  },
+  {
+   "id": "mkdi4202_lama",
+   "code": "MKDI4202",
+   "title": "Belajar di Era Digital",
+   "ver": "lama",
+   "n": 69,
+   "v": 1,
+   "updated": "2026-12-12",
+   "file": "data/mkdi4202_lama.json"
   }
  ],
  "groups": {
