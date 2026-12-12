@@ -184,14 +184,14 @@ body.qz .act .btn:not(.pv){padding-left:12px;padding-right:12px}
 .advd summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;padding:12px 24px 12px 0;position:relative}
 .advd summary::-webkit-details-marker{display:none}
 .advd summary::after{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;border:solid var(--mu);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
-.advd[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.advd[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
 .advd summary .mu{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.advd[open] summary{border-bottom:1px solid var(--bd);margin-bottom:12px}
+.advd[open]>summary{border-bottom:1px solid var(--bd);margin-bottom:12px}
 .advd .row{margin:0 0 12px}
 
 .bkd{border:0;padding:0;margin:0}
-.bkd summary{padding:0 24px 0 0}.bkd summary b{font-size:1.1rem}
-.bkd[open] summary{border-bottom:0;margin-bottom:6px}
+.bkd>summary{padding:0 24px 0 0}.bkd>summary b{font-size:1.1rem}
+.bkd[open]>summary{border-bottom:0;margin-bottom:6px}
 .bkd .row{margin:12px 0 0}
 .hbars{display:flex;align-items:flex-end;gap:4px;height:84px;margin:10px 0 6px;border-bottom:1.5px solid var(--bd)}.hbars i{flex:1;min-width:6px;max-width:34px;background:var(--ac);border-radius:4px 4px 0 0;min-height:3px;opacity:.5}.hbars i.e{opacity:1}
 .hrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--bd);font-size:.9rem}.hrow b{font-variant-numeric:tabular-nums}
