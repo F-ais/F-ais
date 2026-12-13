@@ -626,6 +626,8 @@ body{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 6%,var(--bg))
 .a11y-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}
 .a11y-row[aria-checked="true"] .a11y-sw{background:var(--ac)}
 .a11y-row[aria-checked="true"] .a11y-sw::after{transform:translateX(18px)}
+div.a11y-row{cursor:default}
+.mn-sec{margin:24px 4px 0;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
 </style></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
 <style>@keyframes spl{from{transform:translateX(-100%)}to{transform:translateX(230%)}}#splb.ind{width:45%!important;transition:none!important;animation:spl 1.1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#spl,#splb{transition:none!important;animation:none!important}}</style>
 <script>(()=>{const o=document.getElementById('spl'),t=document.getElementById('splt'),b=document.getElementById('splb'),MIN=3000,MAX=5000;
@@ -844,14 +846,6 @@ function home(){updSub();if(!CUR.data){const aw=document.getElementById('appw');
     const ft=$('p','mu','Modul lengkap: ');const a=(l,u)=>{const e=$('a','',l);e.href=u;e.target='_blank';e.rel='noopener noreferrer';e.style.color='inherit';return e};
     ft.style.marginTop='12px';ft.append(a('Ruang Baca Virtual UT','https://pustaka.ut.ac.id/lib/ruangbaca'),' \u00b7 ',a('Tanya PDF ke admin','https://wa.me/6285201197548?text='+encodeURIComponent('Halo admin, saya mau tanya tentang PDF modul untuk mata kuliah '+CUR.code+' ('+(FULL[CUR.code]||CUR.title)+'). Modul yang saya butuhkan: ')));
     md.append(ft);mc.append(md);app.append(mc)}
-  {const bc=$('div','card');const bd=document.createElement('details');bd.className='advd bkd';const bs=document.createElement('summary');bs.append($('b','','Cadangan progres'),$('span','mu','Simpan atau pulihkan progres dari file'));bd.append(bs,$('div','mu','Simpan semua progres, soal salah, tanda ragu, dan catatan ke satu file. Pulihkan di perangkat lain atau setelah data browser terhapus.'));
-    const br=$('div','row'),eb=$('button','btn g','Simpan cadangan'),ib=$('button','btn g','Pulihkan dari file'),fi=document.createElement('input'),st=$('div','mu','');st.style.marginTop='8px';st.setAttribute('role','status');
-    fi.type='file';fi.accept='.json,application/json';fi.hidden=true;
-    eb.onclick=()=>{const n=expProg();if(n)LS.set('bkrem_last',String(Date.now()));st.textContent=n?'Cadangan disimpan ('+n+' data). Cek folder Unduhan.':'Belum ada progres untuk dicadangkan.'};
-    ib.onclick=()=>fi.click();
-    fi.onchange=()=>{const f=fi.files&&fi.files[0];if(!f)return;if(!confirm('Pulihkan dari "'+f.name+'"? Progres di perangkat ini akan ditimpa untuk data yang ada di file.')){fi.value='';return}
-      impProg(f,(n,err)=>{if(err){st.textContent=err;fi.value='';return}st.textContent='Berhasil memulihkan '+n+' data. Memuat ulang...';setTimeout(()=>location.reload(),600)})};
-    br.append(eb,ib,fi);bd.append(br,st);bc.append(bd);app.append(bc)}
   app.append(edl());
 }
 function start(list,mode,mins){try{const hs=history.state;if(hs&&hs.lp&&hs.d!==2)history.pushState({lp:1,d:2},'',location.href)}catch(e){}S={mode,mins:mins||0,list,orig:list.slice(),i:0,max:0,st:{},ans:{},fl:{},done:false,end:mins?Date.now()+mins*60000:0,sid:Date.now()};show()}
@@ -1203,6 +1197,9 @@ function viewTentang(w){
   card('Fitur utama',[list('ul',[['Mode latihan.','pembahasan langsung muncul setelah menjawab.'],['Mode ujian.','memakai timer, tanpa pembahasan, nilai dan tinjauan di akhir.'],['Latihan cepat.','10 soal acak yang belum pernah Anda jawab benar, satu ketukan dari halaman mata kuliah.'],['Hitung mundur UAS.','isi tanggal UAS di Beranda, tersimpan di perangkat ini.'],['Koleksi.','kumpulan soal yang Anda tandai ragu.'],['Riwayat.','nilai tiap percobaan dan perkembangannya.'],['Kalkulator nilai.','perkiraan nilai akhir dari nilai ujian, nilai tutorial, dan tingkat kesulitan mata kuliah.'],['Jadwal UT.','kalender akademik Program Sarjana, pengingat, dan jadwal pribadi.'],['Cari soal.','temukan soal lewat kata kunci di soal, pilihan jawaban, atau pembahasan.']])]);
   card('Cara memakai',[list('ol',['Di Beranda, pilih semester atau cari mata kuliah, lalu pilih mata kuliahnya.','Pilih versi soal (baru atau lama), lalu mode latihan atau ujian.','Ketuk Tandai ragu pada soal yang ingin diulang. Soal itu masuk ke menu Koleksi.','Pantau nilai di menu Riwayat.'])]);
   var ax=card('Tampilan dan aksesibilitas',[el('div','mu','Pengaturan ini tersimpan di perangkat ini.')]);
+  function srow(t,d,ctl){var r=el('div','a11y-row');var tt=el('span','a11y-t');tt.append(el('b','',t),el('span','mu',d));r.append(tt,ctl);ax.append(r)}
+  if(typeof fsb==='function'){var fgp=el('div','fsg');fgp.setAttribute('role','group');fgp.setAttribute('aria-label','Ukuran teks');[['A\u2212',-1,'Perkecil teks'],['A+',1,'Perbesar teks']].forEach(function(a){var b=fsb(a[0],a[1]);b.className='';b.type='button';b.title=a[2];b.setAttribute('aria-label',a[2]);fgp.append(b)});srow('Ukuran teks','Perkecil atau perbesar teks soal.',fgp)}
+  if(typeof mkTB==='function')srow('Tema','Beralih antara mode terang dan gelap.',mkTB());
   function axRd(){try{return JSON.parse(localStorage.getItem('kuis_a11y')||'{}')||{}}catch(e){return {}}}
   function axWr(o){try{localStorage.setItem('kuis_a11y',JSON.stringify(o))}catch(e){}}
   [['hc','Kontras tinggi','Teks lebih gelap, garis dan batas lebih tegas.'],['sp','Teks lega','Jarak huruf, kata, dan baris lebih longgar. Membantu pembaca disleksia.'],['rm','Kurangi animasi','Matikan transisi dan gerakan di aplikasi.']].forEach(function(x){
@@ -1212,7 +1209,19 @@ function viewTentang(w){
     function paint(){b.setAttribute('aria-checked',axRd()[x[0]]?'true':'false')}
     b.onclick=function(){var o=axRd();if(o[x[0]])delete o[x[0]];else o[x[0]]=1;axWr(o);if(o[x[0]])document.documentElement.setAttribute('data-'+x[0],'1');else document.documentElement.removeAttribute('data-'+x[0]);paint()};
     paint();ax.append(b)});
-  card('Data dan cadangan',[el('div','','Progres, tanda ragu, dan catatan tersimpan di browser perangkat ini saja. Data bisa hilang jika data situs dihapus atau HP diganti.'),el('div','mu','Simpan cadangan lewat bagian "Cadangan progres" di halaman tiap mata kuliah, lalu pulihkan dari file itu di perangkat mana pun.')]);
+  var dc=card('Data dan cadangan',[el('div','','Progres, tanda ragu, dan catatan tersimpan di browser perangkat ini saja. Data bisa hilang jika data situs dihapus atau HP diganti.'),el('div','mu','Satu file cadangan berisi progres semua mata kuliah. Simpan secara berkala, lalu pulihkan di perangkat mana pun.')]);
+  var dcl=el('div','mu','');dcl.style.marginTop='8px';
+  function dcInfo(){var t=0;try{t=+localStorage.getItem('bkrem_last')||0}catch(e){}var d=Math.floor((Date.now()-t)/864e5);dcl.textContent=t?('Terakhir dicadangkan: '+(d<1?'hari ini':d+' hari lalu')+'.'):'Belum pernah dicadangkan di perangkat ini.'}
+  dcInfo();
+  var dcs=el('div','mu','');dcs.style.marginTop='8px';dcs.setAttribute('role','status');
+  var dcr=el('div','');dcr.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+  var dcb=el('button','mn-btn','Simpan cadangan'),dci=el('button','mn-btn','Pulihkan dari file'),dcf=document.createElement('input');
+  dcb.type='button';dci.type='button';[dcb,dci].forEach(function(b){b.style.flex='1 1 200px';b.style.width='auto';b.style.whiteSpace='nowrap'});
+  dcf.type='file';dcf.accept='.json,application/json';dcf.hidden=true;
+  dcb.onclick=function(){if(typeof expProg!=='function'){dcs.textContent='Fitur cadangan belum siap. Muat ulang halaman, lalu coba lagi.';return}var n=expProg();if(n){try{localStorage.setItem('bkrem_last',String(Date.now()))}catch(e){}dcInfo()}dcs.textContent=n?'Cadangan disimpan ('+n+' data). Cek folder Unduhan.':'Belum ada progres untuk dicadangkan.'};
+  dci.onclick=function(){dcf.click()};
+  dcf.onchange=function(){var f=dcf.files&&dcf.files[0];if(!f)return;if(typeof impProg!=='function'){dcs.textContent='Fitur pemulihan belum siap. Muat ulang halaman, lalu coba lagi.';dcf.value='';return}if(!confirm('Pulihkan dari "'+f.name+'"? Progres di perangkat ini akan ditimpa untuk data yang ada di file.')){dcf.value='';dcs.textContent='';return}impProg(f,function(n,err){if(err){dcs.textContent=err;dcf.value='';return}dcs.textContent='Berhasil memulihkan '+n+' data. Memuat ulang...';setTimeout(function(){location.reload()},600)})};
+  dcr.append(dcb,dci,dcf);dc.append(dcl,dcr,dcs);
   var srcs=[['Ruang Baca Virtual','Modul (BMP) lengkap. Butuh akun UT.','https://pustaka.ut.ac.id/lib/ruangbaca'],['Perpustakaan Digital UT','Portal koleksi, e-book, dan e-journal.','https://pustaka.ut.ac.id/'],['Katalog online (OPAC)','Cari buku dan koleksi berdasarkan judul atau subjek.','https://opac.ut.ac.id/'],['Repository UT','Karya ilmiah UT yang terbuka untuk umum.','https://repository.ut.ac.id/'],['SUAKA-UT','Materi pembelajaran terbuka gratis.','https://pustaka.ut.ac.id/lib/oer/'],['Situs resmi UT','Informasi akademik dan layanan mahasiswa.','https://www.ut.ac.id/']];
   var sk=card('Sumber belajar resmi',[el('div','mu','Cocokkan pembahasan dengan modul dan sumber resmi Universitas Terbuka. Tautan membuka situs luar dan butuh internet.')]);
   srcs.forEach(function(x){var a=el('a','srl');a.href=x[2];a.target='_blank';a.rel='noopener noreferrer';a.append(el('b','',x[0]),el('span','mu',x[1]));sk.append(a)});
@@ -1224,7 +1233,10 @@ function viewTentang(w){
   sc.append(sb,ss);
   var n=card('Perlu diperhatikan',[el('div','','Ini bukan situs resmi Universitas Terbuka. Pembahasan membantu belajar, tetapi bila ada perbedaan, cocokkan dengan modul dan kunci resmi dari dosen. Soal bertanda peringatan berarti soal aslinya tidak lengkap atau kuncinya perlu dicocokkan.')]);
   var sa=el('div','mu','Ada saran atau menemukan kesalahan soal? ');sa.style.marginTop='8px';var a=el('a','wa','Kirim lewat WhatsApp');a.href='https://wa.me/6285201197548';a.target='_blank';a.rel='noopener noreferrer';sa.append(a,'.');n.append(sa);
-  var cr=el('div','mu','Dibuat oleh Al Faiz.');cr.style.marginTop='8px';n.append(cr);var vr=el('div','mu',((window.__CAT.versi?'Versi '+window.__CAT.versi+' \u00b7 ':'')+(function(u){var m=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],p=(u||'').split('-');return p.length===3?m[+p[1]-1]+' '+p[0]:''})(window.__CAT.updated)));vr.style.marginTop='8px';n.append(vr)}
+  var cr=el('div','mu','Dibuat oleh Al Faiz.');cr.style.marginTop='8px';n.append(cr);var vr=el('div','mu',((window.__CAT.versi?'Versi '+window.__CAT.versi+' \u00b7 ':'')+(function(u){var m=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],p=(u||'').split('-');return p.length===3?m[+p[1]-1]+' '+p[0]:''})(window.__CAT.updated)));vr.style.marginTop='8px';n.append(vr);
+  var topT=['Tampilan dan aksesibilitas','Data dan cadangan','Bagikan ke teman'],gA=[],gB=[];
+  [].slice.call(w.children).forEach(function(c){var b=c.querySelector&&c.querySelector('b'),i=b?topT.indexOf(b.textContent):-1;if(i>-1)gA[i]=c;else gB.push(c)});
+  gA=gA.filter(Boolean);w.append.apply(w,gA);w.append(el('div','mn-sec','Tentang aplikasi'));w.append.apply(w,gB)}
 /* === Kalender akademik UT: memakai kelas gaya yang sama dengan menu lain (tanpa Shadow DOM) === */
 /* Data jadwal dimuat dari jadwal.json (window.__JD): tahun akademik dan daftar kegiatan.
    kolom item: id, kategori, judul, mulai, selesai, semester (g=ganjil, n=genap), pengingat bawaan */
@@ -1615,9 +1627,9 @@ function go(k){
   if(k==='koleksi')openSheet('Koleksi','Soal yang Anda tandai ragu.',viewKoleksi);
   if(k==='riwayat')openSheet('Riwayat nilai','Perkembangan nilai per mata kuliah.',viewRiwayat);
   if(k==='nilai')openSheet('Kalkulator nilai','Perkiraan nilai akhir dari nilai ujian dan tutorial.',viewNilai);
-  if(k==='tentang')openSheet('Tentang','Info dan cara memakai aplikasi.',viewTentang)}
+  if(k==='tentang')openSheet('Pengaturan','Tampilan, data, dan info aplikasi.',viewTentang)}
 nav=el('nav','tabbar');nav.setAttribute('aria-label','Menu utama');
-var IC={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',cari:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',koleksi:'<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>',tentang:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/>',riwayat:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>'};[['home','Beranda'],['cari','Cari soal'],['koleksi','Koleksi'],['riwayat','Riwayat'],['tentang','Tentang']].forEach(function(x){var b=el('button','');b.type='button';var ti=el('span','ti');ti.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[x[0]]+'</svg>';b.append(ti,el('span','tl',x[1]));b.onclick=function(){go(x[0])};tabs[x[0]]=b;nav.append(b)});
+var IC={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',cari:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',koleksi:'<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>',tentang:'<path d="M4 8h9"/><path d="M17 8h3"/><circle cx="15" cy="8" r="2"/><path d="M4 16h3"/><path d="M11 16h9"/><circle cx="9" cy="16" r="2"/>',riwayat:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>'};[['home','Beranda'],['cari','Cari soal'],['koleksi','Koleksi'],['riwayat','Riwayat'],['tentang','Pengaturan']].forEach(function(x){var b=el('button','');b.type='button';var ti=el('span','ti');ti.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[x[0]]+'</svg>';b.append(ti,el('span','tl',x[1]));b.onclick=function(){go(x[0])};tabs[x[0]]=b;nav.append(b)});
 setOn('home');document.body.append(nav);window.mnGo=go;
 if(window.__kalQ){var _q=window.__kalQ;window.__kalQ=0;go(_q===1?'jadwal':_q)}
 addEventListener('popstate',function(){if(pushed){pushed=false;closeSheet();setOn('home');updKal()}});
