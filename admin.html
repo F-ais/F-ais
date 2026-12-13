@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin PGSD Learning Hub</title>
+<style>
+:root{--bg:#f2f5fa;--card:#fff;--tx:#172033;--mu:#5b6478;--bd:#d9dfe8;--ac:#0b5cc7;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#171b22;--tx:#e9edf4;--mu:#98a2b5;--bd:#2b323d;--ac:#8ab8ff;--on:#0e1116;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.45 system-ui,sans-serif}main{max-width:520px;margin:auto;padding:16px}
+h1{font-size:1.35rem}.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:10px;overflow-wrap:anywhere}.mu{color:var(--mu);font-size:.85rem}
+button,input{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px}
+input{width:100%;box-sizing:border-box}.r{display:flex;gap:8px;margin-top:10px}.r button{flex:1}.p{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Kelola pengguna</h1>
+<p id="info" class="mu" role="status">Memuat…</p>
+<button id="masuk" class="p" hidden>Masuk dengan Google</button>
+<div id="panel" hidden>
+  <div class="r" id="tab"></div>
+  <p><input id="cari" type="search" placeholder="Cari nama atau email" aria-label="Cari nama atau email"></p>
+  <div id="daftar"></div>
+  <div class="r"><button id="keluar">Keluar</button></div>
+</div>
+</main>
+<script type="module">
+import { ADMIN, auth, db, masuk, keluar } from './login.js';
+import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
+import { collection, onSnapshot, doc, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+let data = [], tab = false, stop;
+const gagal = e => { $('info').textContent = e.code === 'permission-denied' ? 'Ditolak database. Perbarui aturan (Rules) di Firestore.' : 'Gagal: ' + (e.code || e.message); };
+function gambar() {
+  const menunggu = data.filter(u => u.disetujui !== true).length;
+  $('tab').replaceChildren(...[[false, 'Menunggu (' + menunggu + ')'], [true, 'Disetujui (' + (data.length - menunggu) + ')']].map(([v, t]) => {
+    const b = el('button', v === tab ? 'p' : '', t); b.setAttribute('aria-pressed', v === tab); b.onclick = () => { tab = v; gambar(); }; return b; }));
+  const q = $('cari').value.trim().toLowerCase();
+  const list = data.filter(u => (u.disetujui === true) === tab && ((u.nama || '') + ' ' + u.email).toLowerCase().includes(q))
+    .sort((a, b) => (b.daftar?.seconds || 0) - (a.daftar?.seconds || 0));
+  $('daftar').replaceChildren(...(list.length ? list.map(u => {
+    const c = el('div', 'c'), r = el('div', 'r'), ref = doc(db, 'users', u.id);
+    const tombol = (t, k, f) => { const b = el('button', k, t); b.onclick = () => { b.disabled = true; f().catch(gagal).finally(() => b.disabled = false); }; r.append(b); };
+    if (tab) tombol('Cabut akses', '', async () => { if (confirm('Cabut akses ' + u.email + '?')) await updateDoc(ref, { disetujui: false }); });
+    else {
+      tombol('Setujui', 'p', () => updateDoc(ref, { disetujui: true }));
+      tombol('Tolak', '', async () => { if (confirm('Hapus pendaftaran ' + u.email + '?')) await deleteDoc(ref); });
+    }
+    const tgl = u.daftar?.seconds ? new Date(u.daftar.seconds * 1000).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+    c.append(el('b', '', u.nama || '(tanpa nama)'), el('div', '', u.email), el('div', 'mu', tgl && 'Daftar ' + tgl), r); return c;
+  }) : [el('p', 'mu', 'Tidak ada pengguna di daftar ini.')]));
+}
+$('cari').oninput = gambar;
+$('masuk').onclick = () => masuk().catch(e => $('info').textContent = 'Login gagal: ' + e.code);
+$('keluar').onclick = keluar;
+onAuthStateChanged(auth, u => {
+  const ok = u?.email === ADMIN;
+  $('masuk').hidden = !!u; $('panel').hidden = !u; $('tab').hidden = $('daftar').hidden = $('cari').hidden = !ok;
+  $('info').textContent = !u ? 'Khusus admin.' : ok ? 'Masuk sebagai ' + u.email : u.email + ' bukan admin. Tekan Keluar.';
+  if (ok && !stop) stop = onSnapshot(collection(db, 'users'), s => { data = s.docs.map(d => ({ id: d.id, ...d.data() })); gambar(); }, gagal);
+});
+</script></body></html>
