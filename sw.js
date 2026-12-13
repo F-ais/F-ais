@@ -4,10 +4,10 @@
      jadi isi baru otomatis diambil saat versi di catalog.json dinaikkan.
    - Naikkan VERSION hanya jika sw.js atau kerangka aplikasi berubah dan kamu ingin
      banner "Versi baru tersedia" muncul di pengguna. */
-const VERSION = 'v1';
+const VERSION = 'v3';
 const CACHE = 'soal-uas-' + VERSION;
 const SCOPE = self.registration.scope;
-const SHELL = ['index.html', 'catalog.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const SHELL = ['index.html', 'catalog.json', 'jadwal.json', 'manifest.webmanifest', 'pgsd-logo-simbol.png', 'pgsd-icon-192.png', 'pgsd-icon-512.png', 'pgsd-apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -86,7 +86,7 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin || !u.href.startsWith(SCOPE)) return;
   const rel = u.href.slice(SCOPE.length).split('?')[0];
   if (req.mode === 'navigate') { e.respondWith(networkFirst(SCOPE + 'index.html')); return; }
-  if (rel === 'index.html' || rel === 'catalog.json' || rel === 'manifest.webmanifest') { e.respondWith(networkFirst(SCOPE + rel)); return; }
+  if (rel === 'index.html' || rel === 'catalog.json' || rel === 'jadwal.json' || rel === 'manifest.webmanifest') { e.respondWith(networkFirst(SCOPE + rel)); return; }
   if (rel === 'sw.js') return;
   e.respondWith(cacheFirst(req));
 });
