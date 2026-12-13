@@ -59,7 +59,10 @@ export function gerbang() {
           ['Masuk dengan Google', p => masuk().catch(e => { p.textContent = 'Login belum berhasil (' + e.code + '). Izinkan pop-up lalu coba lagi.'; }), true]]);
         return;
       }
-      layar('Memeriksa akun', 'Mohon tunggu…', []);
+      // Layar tunggu hanya muncul bila pemeriksaan lama, agar tidak berkedip seperti diminta login ulang
+      const cek = () => layar('Memeriksa akun', 'Mohon tunggu…', []);
+      const tunggu = box ? (cek(), 0) : setTimeout(cek, 1500);
+      navigator.storage?.persist?.().catch(() => {});
       const ulang = ['Cek lagi', () => location.reload(), true], ganti = ['Ganti akun', keluar];
       try {
         let boleh = user.email === ADMIN;
@@ -68,12 +71,14 @@ export function gerbang() {
           if (!s.exists()) await setDoc(ref, { nama: user.displayName || '', email: user.email, daftar: serverTimestamp(), disetujui: false });
           else boleh = s.data().disetujui === true;
         }
+        clearTimeout(tunggu);
         if (boleh) { stop(); if (box) box.remove(); lanjut(user); return; }
         layar('Menunggu persetujuan', 'Akun ' + user.email + ' sudah terdaftar. Soal bisa dibuka setelah disetujui admin.', [
           ulang,
           ['Hubungi admin', 'https://wa.me/6285201197548?text=' + encodeURIComponent('Halo admin, mohon setujui akun saya: ' + user.email)],
           ganti]);
       } catch (e) {
+        clearTimeout(tunggu);
         console.error(e);
         layar('Akun belum bisa diperiksa', 'Periksa koneksi internet, lalu coba lagi.', [ulang, ganti]);
       }
