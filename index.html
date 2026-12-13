@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
+<script>try{var __a=JSON.parse(localStorage.getItem('kuis_a11y')||'{}'),__h=document.documentElement;['hc','sp','rm'].forEach(function(k){if(__a&&__a[k])__h.setAttribute('data-'+k,'1')})}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PGSD Hub">
 <title>PGSD Learning Hub - Latihan Soal UAS</title>
@@ -607,6 +608,24 @@ body{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 6%,var(--bg))
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 4%,var(--bg)) 0,var(--bg) 340px) no-repeat,var(--bg)}}
 :root[data-theme="dark"] body{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 4%,var(--bg)) 0,var(--bg) 340px) no-repeat,var(--bg)}
 .eyb::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--gd,#e8a400);margin-right:8px;vertical-align:middle}
+
+/* === Aksesibilitas: kontras tinggi, teks lega, kurangi animasi === */
+:root[data-hc]{--tx:#000;--mu:#273043;--bd:#6b7488;--ac:#0845a0;--ok:#0b5d2c;--no:#8f1010;--wn:#7a3d00}
+@media (prefers-color-scheme:dark){:root[data-hc]:not([data-theme="light"]){--tx:#fff;--mu:#d5dbe6;--bd:#8b96ab;--ac:#9ccbff;--ok:#7be0a3;--no:#ffa5a5;--wn:#ffd470}}
+:root[data-hc][data-theme="dark"]{--tx:#fff;--mu:#d5dbe6;--bd:#8b96ab;--ac:#9ccbff;--ok:#7be0a3;--no:#ffa5a5;--wn:#ffd470}
+:root[data-hc] .card,:root[data-hc] .mn-card,:root[data-hc] .sgb,:root[data-hc] .btn.g{border-width:2px}
+:root[data-hc] .tabbar{border-top-width:2px}
+:root[data-hc] .tl,:root[data-hc] .mu{font-weight:600}
+:root[data-sp] body{letter-spacing:.03em;word-spacing:.12em}
+:root[data-sp] main,:root[data-sp] .stem,:root[data-sp] .opt{line-height:1.8}
+:root[data-rm] *,:root[data-rm] *::before,:root[data-rm] *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.a11y-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin:0;padding:12px 0;background:none;border:0;border-top:1px solid var(--bd);color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:56px}
+.a11y-row:first-of-type{margin-top:8px}
+.a11y-t{display:flex;flex-direction:column;gap:2px;min-width:0}.a11y-t b{font-weight:700}.a11y-t .mu{font-size:.82rem;line-height:1.35}
+.a11y-sw{flex:none;position:relative;width:46px;height:28px;border-radius:14px;background:var(--bd);transition:background .15s}
+.a11y-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}
+.a11y-row[aria-checked="true"] .a11y-sw{background:var(--ac)}
+.a11y-row[aria-checked="true"] .a11y-sw::after{transform:translateX(18px)}
 </style></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
 <style>@keyframes spl{from{transform:translateX(-100%)}to{transform:translateX(230%)}}#splb.ind{width:45%!important;transition:none!important;animation:spl 1.1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#spl,#splb{transition:none!important;animation:none!important}}</style>
 <script>(()=>{const o=document.getElementById('spl'),t=document.getElementById('splt'),b=document.getElementById('splb'),MIN=3000,MAX=5000;
@@ -1183,6 +1202,16 @@ function viewTentang(w){
   card('Latihan Soal UAS',[el('div','mu','Sarana belajar mandiri mahasiswa PGSD \u00b7 Universitas Terbuka'),el('div','','Berlatih soal pilihan ganda (soal baru dan soal lama) per mata kuliah, lengkap dengan pembahasan. Saat ini tersedia '+Object.keys(codes).length+' mata kuliah (semester 4 dan 5) dengan '+nq.toLocaleString('id-ID')+' soal.')]);
   card('Fitur utama',[list('ul',[['Mode latihan.','pembahasan langsung muncul setelah menjawab.'],['Mode ujian.','memakai timer, tanpa pembahasan, nilai dan tinjauan di akhir.'],['Latihan cepat.','10 soal acak yang belum pernah Anda jawab benar, satu ketukan dari halaman mata kuliah.'],['Hitung mundur UAS.','isi tanggal UAS di Beranda, tersimpan di perangkat ini.'],['Koleksi.','kumpulan soal yang Anda tandai ragu.'],['Riwayat.','nilai tiap percobaan dan perkembangannya.'],['Kalkulator nilai.','perkiraan nilai akhir dari nilai ujian, nilai tutorial, dan tingkat kesulitan mata kuliah.'],['Jadwal UT.','kalender akademik Program Sarjana, pengingat, dan jadwal pribadi.'],['Cari soal.','temukan soal lewat kata kunci di soal, pilihan jawaban, atau pembahasan.']])]);
   card('Cara memakai',[list('ol',['Di Beranda, pilih semester atau cari mata kuliah, lalu pilih mata kuliahnya.','Pilih versi soal (baru atau lama), lalu mode latihan atau ujian.','Ketuk Tandai ragu pada soal yang ingin diulang. Soal itu masuk ke menu Koleksi.','Pantau nilai di menu Riwayat.'])]);
+  var ax=card('Tampilan dan aksesibilitas',[el('div','mu','Pengaturan ini tersimpan di perangkat ini.')]);
+  function axRd(){try{return JSON.parse(localStorage.getItem('kuis_a11y')||'{}')||{}}catch(e){return {}}}
+  function axWr(o){try{localStorage.setItem('kuis_a11y',JSON.stringify(o))}catch(e){}}
+  [['hc','Kontras tinggi','Teks lebih gelap, garis dan batas lebih tegas.'],['sp','Teks lega','Jarak huruf, kata, dan baris lebih longgar. Membantu pembaca disleksia.'],['rm','Kurangi animasi','Matikan transisi dan gerakan di aplikasi.']].forEach(function(x){
+    var b=el('button','a11y-row');b.type='button';b.setAttribute('role','switch');
+    var t=el('span','a11y-t');t.append(el('b','',x[1]),el('span','mu',x[2]));
+    var sw=el('span','a11y-sw');sw.setAttribute('aria-hidden','true');b.append(t,sw);
+    function paint(){b.setAttribute('aria-checked',axRd()[x[0]]?'true':'false')}
+    b.onclick=function(){var o=axRd();if(o[x[0]])delete o[x[0]];else o[x[0]]=1;axWr(o);if(o[x[0]])document.documentElement.setAttribute('data-'+x[0],'1');else document.documentElement.removeAttribute('data-'+x[0]);paint()};
+    paint();ax.append(b)});
   card('Data dan cadangan',[el('div','','Progres, tanda ragu, dan catatan tersimpan di browser perangkat ini saja. Data bisa hilang jika data situs dihapus atau HP diganti.'),el('div','mu','Simpan cadangan lewat bagian "Cadangan progres" di halaman tiap mata kuliah, lalu pulihkan dari file itu di perangkat mana pun.')]);
   var srcs=[['Ruang Baca Virtual','Modul (BMP) lengkap. Butuh akun UT.','https://pustaka.ut.ac.id/lib/ruangbaca'],['Perpustakaan Digital UT','Portal koleksi, e-book, dan e-journal.','https://pustaka.ut.ac.id/'],['Katalog online (OPAC)','Cari buku dan koleksi berdasarkan judul atau subjek.','https://opac.ut.ac.id/'],['Repository UT','Karya ilmiah UT yang terbuka untuk umum.','https://repository.ut.ac.id/'],['SUAKA-UT','Materi pembelajaran terbuka gratis.','https://pustaka.ut.ac.id/lib/oer/'],['Situs resmi UT','Informasi akademik dan layanan mahasiswa.','https://www.ut.ac.id/']];
   var sk=card('Sumber belajar resmi',[el('div','mu','Cocokkan pembahasan dengan modul dan sumber resmi Universitas Terbuka. Tautan membuka situs luar dan butuh internet.')]);
