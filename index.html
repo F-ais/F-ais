@@ -542,7 +542,7 @@ body:not(.qz) main{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 :root[data-theme="dark"]{--gd:#f5c451}:root[data-theme="dark"] #spl{background:#0e1116;color:#e9edf4}:root[data-theme="dark"] #spl .sl-l{display:none}:root[data-theme="dark"] #spl .sl-d{display:block}:root[data-theme="dark"] #spl .sbar{background:rgba(106,169,255,.22)}:root[data-theme="dark"] #splb{background:#6aa9ff}:root[data-theme="dark"] #spl .sby b{color:#6aa9ff}:root[data-theme="dark"] #splt{color:#98a2b5}:root[data-theme="dark"] .mk{background:#eef3fb}
 </style></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
 <style>@keyframes spl{from{transform:translateX(-100%)}to{transform:translateX(230%)}}#splb.ind{width:45%!important;transition:none!important;animation:spl 1.1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#spl,#splb{transition:none!important;animation:none!important}}</style>
-<script>(()=>{const o=document.getElementById('spl'),t=document.getElementById('splt'),b=document.getElementById('splb'),MIN=1200,MAX=5000;
+<script>(()=>{const o=document.getElementById('spl'),t=document.getElementById('splt'),b=document.getElementById('splb'),MIN=3000,MAX=5000;
 let id,fd,tk,lock=false,fin=false,ready=false,minOk=false,p=0;
 const setP=v=>{p=Math.max(p,Math.min(100,v));b.style.width=p+'%'};
 const hide=()=>{clearTimeout(id);clearTimeout(fd);clearInterval(tk);lock=false;o.style.opacity='0';o.style.pointerEvents='none';fd=setTimeout(()=>{o.style.display='none';b.classList.remove('ind')},400)};
@@ -551,7 +551,7 @@ window.splStage=window.splReady=window.splFail=()=>{};
 let seen=0;try{seen=sessionStorage.getItem('splSeen')}catch(e){}
 if(seen){o.style.display='none'}else{
  lock=true;try{sessionStorage.setItem('splSeen','1')}catch(e){}
- setP(8);tk=setInterval(()=>setP(p+(85-p)*.05),120);
+ setP(8);tk=setInterval(()=>setP(p+(85-p)*.08),120);
  const finish=()=>{if(!lock||fin)return;fin=true;clearInterval(tk);setP(100);setTimeout(hide,250)};
  setTimeout(()=>{minOk=true;if(ready)finish()},MIN);
  id=setTimeout(finish,MAX);
@@ -562,6 +562,7 @@ addEventListener('pageshow',e=>{if(e.persisted)hide()});addEventListener('focus'
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!lock)hide()});
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||a.hasAttribute('download'))return;if(/^https?:$/.test(a.protocol)&&a.host!==location.host)show('Membuka\u2026',2500)});
 o.addEventListener('click',()=>{if(!lock)hide()})})();</script>
+
 <div id="lp"><main>
 <div class="hdl"><img class="mk" src="logo-simbol.png" alt="PGSD Learning Hub" width="50" height="46"><div class="tg"><b>PGSD Learning Hub</b><div class="mu">Latihan Soal UAS &middot; Universitas Terbuka</div></div></div>
 <div id="cd"></div><div id="rsm"></div>
