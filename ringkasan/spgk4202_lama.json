@@ -1,0 +1,81 @@
+{
+ "1": [
+  "**Abiogenesis:** makhluk hidup dari benda tak hidup.",
+  "**Spallanzani dan Pasteur:** membantahnya dengan percobaan kaldu.",
+  "**Ribosom:** tempat pembuatan protein.",
+  "**Meristem:** jaringan yang terus membelah."
+ ],
+ "2": [
+  "**Otot lurik:** berinti banyak; otot polos menyusun organ dalam.",
+  "**Monokotil:** bagian bunga kelipatan tiga.",
+  "**Mesokarp:** daging buah, misalnya mangga.",
+  "**Modifikasi batang:** rizoma dan umbi lapis."
+ ],
+ "3": [
+  "**Respirasi sel:** membebaskan energi, berlangsung di mitokondria.",
+  "**Lidah:** mengecap asam, pahit, manis, asin.",
+  "**Kulit:** epidermis, dermis, hipodermis.",
+  "**Lup:** lensa cembung tunggal; teleskop untuk benda jauh."
+ ],
+ "4": [
+  "**Tumbuhan rendah:** isogami, anisogami, konjugasi.",
+  "**Pembuahan luar:** ikan dan amfibi.",
+  "**Pemuliaan:** hibridisasi, radiasi, rekayasa genetik."
+ ],
+ "5": [
+  "**Komunitas:** kumpulan populasi berbeda spesies.",
+  "**Komensalisme:** satu untung, yang lain tidak terpengaruh.",
+  "**Predasi:** hubungan makan-dimakan.",
+  "**Pencemaran:** tingkat tinggi menimbulkan sakit hingga kematian."
+ ],
+ "6": [
+  "**Energi:** sumber utama karbohidrat.",
+  "**Goitrogen:** pada kubis dan lobak, menghambat yodium.",
+  "**Scabies:** disebabkan Sarcoptes scabiei.",
+  "**Tetanus:** Clostridium tetani masuk lewat luka."
+ ],
+ "7": [
+  "**Berat:** w = m × g.",
+  "**Bidang miring:** keuntungan mekanis = panjang : tinggi.",
+  "**Tuas:** golongan 1 penumpu di tengah; golongan 3 kuasa di tengah.",
+  "**Anomali air:** menyusut dari 0 sampai 4 °C."
+ ],
+ "8": [
+  "**Konveksi:** panas berpindah bersama gerak molekul.",
+  "**Joule:** kerja setara panas, 4,186 J per kalori."
+ ],
+ "9": [
+  "**Rumus:** v = f × λ.",
+  "**Warna bunyi:** ditentukan susunan nada atas.",
+  "**Cepat rambat bunyi:** bergantung medium dan naik bersama suhu."
+ ],
+ "10": [
+  "**Snell:** n1 sin i = n2 sin r.",
+  "**Difraksi:** pembelokan saat melewati tepi atau celah.",
+  "**Dispersi:** cahaya putih terurai menjadi warna."
+ ],
+ "11": [
+  "**Daya:** P = V × I.",
+  "**Medan listrik:** menjauhi muatan positif.",
+  "**PLTU:** uap memutar turbin dan generator."
+ ],
+ "12": [
+  "**Abrasi:** pengikisan pantai oleh gelombang.",
+  "**Urutan planet:** Merkurius, Venus, Bumi, Mars, Jupiter, dan seterusnya.",
+  "**Planet dalam:** berada di dalam lintasan asteroid."
+ ],
+ "judul": {
+  "1": "Asal usul dan sel",
+  "2": "Struktur hewan dan tumbuhan",
+  "3": "Fungsi organ dan alat optik",
+  "4": "Perkembangbiakan dan pemuliaan",
+  "5": "Ekologi",
+  "6": "Gizi dan penyakit",
+  "7": "Mekanika dan pemuaian",
+  "8": "Kalor",
+  "9": "Gelombang dan bunyi",
+  "10": "Cahaya",
+  "11": "Listrik, magnet, energi",
+  "12": "Bumi dan tata surya"
+ }
+}

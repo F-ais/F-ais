@@ -1,0 +1,59 @@
+{
+ "1": [
+  "**Urutan:** dari konkret ke abstrak.",
+  "**Konsep dasar:** garis, ruas garis, sinar garis, lalu sudut."
+ ],
+ "2": [
+  "**Jajargenjang:** K = 2 × (a + b).",
+  "**Belah ketupat:** L = ½ × d1 × d2.",
+  "**Trapesium:** L = ½ × jumlah sisi sejajar × tinggi."
+ ],
+ "3": [
+  "**Prisma segitiga:** 9 rusuk.",
+  "**Kubus:** jaringnya 6 persegi tanpa tumpang tindih.",
+  "**Media:** model, kerangka, dan jaring-jaring."
+ ],
+ "4": [
+  "**Kubus:** s³.",
+  "**Kerucut:** ⅓ πr²t.",
+  "**Bola:** volume sebanding dengan r³.",
+  "**Satuan:** 1 ml = 1 cc."
+ ],
+ "5": [
+  "**Segi-n beraturan:** memiliki n sumbu simetri lipat.",
+  "**Jajargenjang:** punya simetri putar 180°.",
+  "**Cermin sumbu Y:** (x, y) menjadi (−x, y).",
+  "**Banyak ubin:** luas lantai : luas ubin, satuan disamakan."
+ ],
+ "6": [
+  "**Panjang:** 1 foot = 30,48 cm; 1 yard = 91,44 cm.",
+  "**Sudut jam:** jarum panjang 6° per menit."
+ ],
+ "7": [
+  "**Berat:** 1 ton = 10 kuintal; 1 pound ≈ 453,59 g.",
+  "**Debit:** volume : waktu.",
+  "**Jarak:** kecepatan × waktu."
+ ],
+ "8": [
+  "**Bunga bank:** setahun dihitung 360 hari.",
+  "**Kurs saham:** nilai jual : nominal × 100%.",
+  "**Deposito:** ditarik setelah jangka waktu tertentu.",
+  "**Inkaso:** kuasa kepada bank untuk menagih."
+ ],
+ "9": [
+  "**Rata-rata:** jumlah : banyak data.",
+  "**Median:** nilai tengah data terurut.",
+  "**Diagram lingkaran:** bagian = sudut : 360° × total."
+ ],
+ "judul": {
+  "1": "Pembelajaran geometri",
+  "2": "Keliling dan luas",
+  "3": "Bangun ruang",
+  "4": "Volume",
+  "5": "Simetri, transformasi, pengubinan",
+  "6": "Pengukuran",
+  "7": "Berat, debit, kecepatan",
+  "8": "Uang dan bank",
+  "9": "Statistika"
+ }
+}

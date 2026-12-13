@@ -1,0 +1,62 @@
+{
+ "1": [
+  "**Sudut:** gabungan dua sinar garis yang berpangkal di satu titik.",
+  "**Garis:** dapat diperpanjang tanpa batas ke dua arah.",
+  "**Segibanyak:** kurva tertutup sederhana yang sisinya ruas garis."
+ ],
+ "2": [
+  "**Trapesium:** L = ½ × jumlah sisi sejajar × tinggi.",
+  "**Jajargenjang:** L = alas × tinggi.",
+  "**Lingkaran:** K = 2πr, L = πr².",
+  "**Bangun gabungan:** pecah menjadi bangun sederhana."
+ ],
+ "3": [
+  "**Sisi dan rusuk:** sisi adalah daerah pembatas; rusuk pertemuan dua sisi.",
+  "**Limas segitiga:** 4 sisi dan 6 rusuk.",
+  "**Jaring silinder:** satu persegipanjang dan dua lingkaran."
+ ],
+ "4": [
+  "**Balok:** p × l × t.",
+  "**Silinder:** πr²t.",
+  "**Limas:** ⅓ × luas alas × tinggi.",
+  "**Bola:** 4/3 πr³; perbandingan volume = perbandingan r³.",
+  "**Satuan:** 1 liter = 1 dm³ = 1.000 cm³."
+ ],
+ "5": [
+  "**Simetri lipat:** dilipat pada garis sehingga kedua bagian berimpit.",
+  "**Simetri putar:** menempati tempat semula setelah diputar.",
+  "**Cermin sumbu Y:** (x, y) menjadi (−x, y).",
+  "**Banyak ubin:** luas lantai : luas satu ubin."
+ ],
+ "6": [
+  "**Luas:** 1 are = 100 m²; 1 ha = 10.000 m².",
+  "**Sudut jam:** jarak antarangka 30°.",
+  "**Panjang:** 1 yard = 91,44 cm."
+ ],
+ "7": [
+  "**Berat:** 1 ton = 1.000 kg; 1 kuintal = 100 kg.",
+  "**Debit:** volume : waktu.",
+  "**Kecepatan:** jarak : waktu."
+ ],
+ "8": [
+  "**Rugi:** harga beli − harga jual; persen dihitung dari harga beli.",
+  "**Saham:** nilai jual = kurs × nominal; kurs 100% disebut pari.",
+  "**L/C:** jasa bank untuk memperlancar arus barang."
+ ],
+ "9": [
+  "**Data:** keterangan atau fakta.",
+  "**Rata-rata:** jumlah data : banyak data.",
+  "**Pembulatan:** angka dibuang kurang dari 5, bulatkan ke bawah."
+ ],
+ "judul": {
+  "1": "Unsur dan bangun datar",
+  "2": "Keliling dan luas",
+  "3": "Bangun ruang",
+  "4": "Volume",
+  "5": "Simetri, transformasi, pengubinan",
+  "6": "Pengukuran panjang, luas, waktu",
+  "7": "Berat, debit, kecepatan",
+  "8": "Uang, bank, dan jual beli",
+  "9": "Statistika"
+ }
+}
