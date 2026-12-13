@@ -533,9 +533,9 @@ body:not(.qz) main{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 .wnx .wnh{display:flex;align-items:center;gap:8px;font-size:.92rem;margin-bottom:6px}.wnx .wnh svg{flex:none;width:18px;height:18px}
 .wnx p{margin:0}.wnx p+p{margin-top:4px}
 #spl{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#172033;font-family:system-ui,sans-serif;transition:opacity .4s ease}
-#spl .sl-l{width:min(78vw,340px);height:auto}#spl .sl-d{display:none;border-radius:30px}#spl .sbar{width:132px;height:4px;margin-top:28px;border-radius:4px;background:rgba(11,92,199,.18);overflow:hidden}
+@keyframes splin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}#spl .sl-l{width:min(82vw,380px);height:auto;animation:splin .7s ease-out both}#spl .sl-d{display:none;width:132px;height:132px;filter:drop-shadow(0 10px 28px rgba(0,0,0,.5));animation:splin .7s ease-out both}@media (prefers-reduced-motion:reduce){#spl img{animation:none!important}}#spl .sbar{width:120px;height:3px;margin-top:40px;border-radius:4px;background:rgba(11,92,199,.18);overflow:hidden}
 #splb{width:8%;height:100%;border-radius:4px;background:#0b5cc7;transition:width .35s ease}#splt{margin-top:14px;font-size:14px;min-height:1.3em;color:#586277}
-#spl .sby{position:absolute;bottom:calc(48px + env(safe-area-inset-bottom,0px));text-align:center}#spl .sby i{display:block;font-style:normal;font-size:12px;letter-spacing:.2em;opacity:.7}#spl .sby b{font-size:22px;letter-spacing:.08em;color:#0b5cc7}
+#spl .sby{position:absolute;bottom:calc(48px + env(safe-area-inset-bottom,0px));text-align:center}#spl .sby i{display:block;font-style:normal;font-size:12px;letter-spacing:.2em;opacity:.7}#spl .sby b{font-size:15px;letter-spacing:.16em;font-weight:600;color:#586277}
 :root{--gd:#e8a400}.stag{border-left-color:var(--gd)!important}
 .mk{flex:none;height:46px;width:auto;padding:4px 5px;border-radius:12px}#hd .ttl{display:flex;align-items:center;gap:10px}#hd .tw{min-width:0}@media (max-width:520px){#hd .mk{height:40px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gd:#f5c451}:root:not([data-theme="light"]) #spl{background:#0e1116;color:#e9edf4}:root:not([data-theme="light"]) #spl .sl-l{display:none}:root:not([data-theme="light"]) #spl .sl-d{display:block}:root:not([data-theme="light"]) #spl .sbar{background:rgba(106,169,255,.22)}:root:not([data-theme="light"]) #splb{background:#6aa9ff}:root:not([data-theme="light"]) #spl .sby b{color:#6aa9ff}:root:not([data-theme="light"]) #splt{color:#98a2b5}:root:not([data-theme="light"]) .mk{background:#eef3fb}}
@@ -551,7 +551,7 @@ window.splStage=window.splReady=window.splFail=()=>{};
 let seen=0;try{seen=sessionStorage.getItem('splSeen')}catch(e){}
 if(seen){o.style.display='none'}else{
  lock=true;try{sessionStorage.setItem('splSeen','1')}catch(e){}
- t.textContent='Memuat\u2026';setP(8);tk=setInterval(()=>setP(p+(85-p)*.05),120);
+ setP(8);tk=setInterval(()=>setP(p+(85-p)*.05),120);
  const finish=()=>{if(!lock||fin)return;fin=true;clearInterval(tk);setP(100);setTimeout(hide,250)};
  setTimeout(()=>{minOk=true;if(ready)finish()},MIN);
  id=setTimeout(finish,MAX);
