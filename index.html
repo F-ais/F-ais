@@ -648,6 +648,7 @@ div.a11y-row{cursor:default}
 .cdb .cdw{margin-top:7px;padding:6px 9px;font-size:.75rem}
 #kal,#knl{border-color:color-mix(in srgb,var(--ac) 22%,var(--bd))}
 .wn.wnx{padding:14px 16px}.wnx p{text-align:justify;hyphens:auto;line-height:1.55}.wnx p+p{margin-top:8px}
+.set-sec>.set-card{border:0;box-shadow:none;margin:0;padding-top:4px;background:transparent}
 </style></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
 <style>@keyframes spl{from{transform:translateX(-100%)}to{transform:translateX(230%)}}#splb.ind{width:45%!important;transition:none!important;animation:spl 1.1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#spl,#splb{transition:none!important;animation:none!important}}</style>
 <script>(()=>{const o=document.getElementById('spl'),t=document.getElementById('splt'),b=document.getElementById('splb'),MIN=3000,MAX=5000;
@@ -1259,9 +1260,12 @@ function viewTentang(w){
   var sa=el('div','mu','Ada saran atau menemukan kesalahan soal? ');sa.style.marginTop='8px';var a=el('a','wa','Kirim lewat WhatsApp');a.href='https://wa.me/6285201197548';a.target='_blank';a.rel='noopener noreferrer';sa.append(a,'.');n.append(sa);
   var cr=el('div','mu','Dibuat oleh Al Faiz.');cr.style.marginTop='8px';n.append(cr);var vr=el('div','mu',((window.__CAT.versi?'Versi '+window.__CAT.versi+' \u00b7 ':'')+(function(u){var m=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],p=(u||'').split('-');return p.length===3?m[+p[1]-1]+' '+p[0]:''})(window.__CAT.updated)));vr.style.marginTop='8px';n.append(vr);
   var about=el('details','advd'),sm=el('summary');sm.append(el('b','','Tentang aplikasi'),el('span','mu','Info, fitur, cara memakai, dan catatan'));about.append(sm);
-  var ak=card('',[el('div','mu','Masuk sebagai '+window.LOGIN.auth.currentUser.email)]),kl=el('button','mn-btn','Keluar dari akun');kl.type='button';kl.onclick=function(){window.LOGIN.keluar()};ak.append(kl);
+  var ak=card('',[el('div','mu','Masuk sebagai '+window.LOGIN.auth.currentUser.email)]),kl=el('button','mn-btn','Keluar dari akun');kl.type='button';kl.onclick=function(){window.LOGIN.keluar()};
+  if(window.LOGIN.auth.currentUser.email===window.LOGIN.ADMIN){var kp=el('button','mn-btn pri','Kelola pengguna');kp.type='button';kp.onclick=function(){window.LOGIN.kelolaPengguna()};ak.append(kp)}
+  ak.append(kl);
   var shown=[ax,dc,sc,sk,ak];[].slice.call(w.children).forEach(function(c){if(c.classList.contains('mn-card')&&shown.indexOf(c)<0)about.append(c)});
-  [['Tampilan',ax],['Data dan cadangan',dc],['Bagikan',sc],['Sumber belajar resmi',sk],['Akun',ak]].forEach(function(x){x[1].classList.add('set-card');w.append(el('h3','mn-sec',x[0]),x[1])});w.append(about)}
+  [['Akun',ak,'Masuk, keluar, dan pengguna'],['Tampilan',ax,'Ukuran teks, mode gelap, kontras'],['Data dan cadangan',dc,'Simpan atau pulihkan progres'],['Bagikan',sc,'Kirim tautan aplikasi'],['Sumber belajar resmi',sk,'Modul dan perpustakaan UT']].forEach(function(x){var d=el('details','advd set-sec'),m=el('summary');m.append(el('b','',x[0]),el('span','mu',x[2]));x[1].classList.add('set-card');d.append(m,x[1]);w.append(d)});
+  w.append(about)}
 /* === Kalender akademik UT: memakai kelas gaya yang sama dengan menu lain (tanpa Shadow DOM) === */
 /* Data jadwal dimuat dari jadwal.json (window.__JD): tahun akademik dan daftar kegiatan.
    kolom item: id, kategori, judul, mulai, selesai, semester (g=ganjil, n=genap), pengingat bawaan */

@@ -1,7 +1,7 @@
 // Login Google + persetujuan admin + pengambilan soal dari Firestore
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, getDocFromCache, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, getDocFromCache, setDoc, serverTimestamp, collection, onSnapshot, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
 
 export const ADMIN = '1970carim@gmail.com';
 const app = initializeApp({
@@ -79,4 +79,43 @@ export function gerbang() {
       }
     });
   });
+}
+
+// Daftar pengguna untuk admin (akses tetap dibatasi oleh aturan Firestore)
+export function kelolaPengguna() {
+  if (auth.currentUser?.email !== ADMIN) return;
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const tombol = (t, utama, f) => { const b = el('button', 'btn' + (utama ? '' : ' g'), t); b.type = 'button'; b.style.flex = '1'; b.onclick = f; return b; };
+  const baris = () => { const r = el('div'); r.style.cssText = 'display:flex;gap:8px;margin-top:10px'; return r; };
+  const layer = el('div'), isi = el('div'), info = el('p', 'mu', 'Memuat…'), tabs = baris(), cari = el('input'), daftar = el('div');
+  layer.style.cssText = 'position:fixed;inset:0;z-index:10000;background:var(--bg);color:var(--tx);overflow:auto;padding:16px';
+  layer.setAttribute('role', 'dialog'); layer.setAttribute('aria-label', 'Kelola pengguna');
+  isi.style.cssText = 'max-width:520px;margin:auto';
+  cari.type = 'search'; cari.placeholder = 'Cari nama atau email'; cari.setAttribute('aria-label', cari.placeholder);
+  cari.style.cssText = 'width:100%;box-sizing:border-box;margin:10px 0;padding:11px;font:inherit;border-radius:10px;border:1px solid var(--bd);background:transparent;color:inherit';
+  let data = [], disetujui = false, stop = () => {};
+  const atas = baris(); atas.style.alignItems = 'center';
+  const judul = el('h2', '', 'Kelola pengguna'); judul.style.cssText = 'flex:1;margin:0';
+  const tutup = tombol('Tutup', false, () => { stop(); layer.remove(); }); tutup.style.flex = 'none';
+  atas.append(judul, tutup); isi.append(atas, info, tabs, cari, daftar); layer.append(isi); document.body.append(layer);
+  const gagal = e => { info.textContent = e.code === 'permission-denied' ? 'Ditolak database. Periksa Rules di Firestore.' : 'Gagal: ' + (e.code || e.message); };
+  const gambar = () => {
+    const n = data.filter(u => u.disetujui !== true).length;
+    info.textContent = data.length + ' pendaftar';
+    tabs.replaceChildren(...[[false, 'Menunggu (' + n + ')'], [true, 'Disetujui (' + (data.length - n) + ')']].map(([v, t]) => tombol(t, v === disetujui, () => { disetujui = v; gambar(); })));
+    const q = cari.value.trim().toLowerCase();
+    const list = data.filter(u => (u.disetujui === true) === disetujui && ((u.nama || '') + ' ' + u.email).toLowerCase().includes(q))
+      .sort((a, b) => (b.daftar?.seconds || 0) - (a.daftar?.seconds || 0));
+    daftar.replaceChildren(...(list.length ? list.map(u => {
+      const c = el('div', 'card'), r = baris(), ref = doc(db, 'users', u.id);
+      c.style.cssText = 'margin-top:10px;overflow-wrap:anywhere';
+      if (disetujui) r.append(tombol('Cabut akses', false, () => { if (confirm('Cabut akses ' + u.email + '?')) updateDoc(ref, { disetujui: false }).catch(gagal); }));
+      else r.append(tombol('Setujui', true, () => updateDoc(ref, { disetujui: true }).catch(gagal)),
+        tombol('Tolak', false, () => { if (confirm('Hapus pendaftaran ' + u.email + '?')) deleteDoc(ref).catch(gagal); }));
+      c.append(el('b', '', u.nama || '(tanpa nama)'), el('div', 'mu', u.email), r);
+      return c;
+    }) : [el('p', 'mu', 'Tidak ada pengguna di daftar ini.')]));
+  };
+  cari.oninput = gambar;
+  stop = onSnapshot(collection(db, 'users'), s => { data = s.docs.map(d => ({ id: d.id, ...d.data() })); gambar(); }, gagal);
 }
