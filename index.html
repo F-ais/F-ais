@@ -566,7 +566,18 @@ body:not(.qz) #hd .fsg{margin-left:auto}
 #hd .tbx .fsg button+button{border-left:1.5px solid var(--bd)}
 #hd .tbx .stg{border-left:1.5px solid var(--bd)}
 @media (hover:hover){#hd .tbx .fsg button:hover,#hd .tbx .stg:hover:not(:disabled){background:var(--anb);filter:none}}
-@media (max-width:520px){body:not(.qz) #hd .tbx{order:2;margin-left:auto}}
+@media (max-width:520px){
+body:not(.qz) #hd{flex-wrap:nowrap;align-items:center;gap:8px}
+body:not(.qz) #hd .ttl{flex:1 1 0;min-width:0;order:1}
+body:not(.qz) #hd .tbx{order:2;margin-left:0;border-radius:12px}
+body:not(.qz) #hd .tbx .fsg button,body:not(.qz) #hd .tbx .stg{width:36px;min-width:36px;height:38px;min-height:38px!important;font-size:.9rem}
+body:not(.qz) #hd .tbx .stg svg{width:18px;height:18px}
+body:not(.qz) #hd .ttl{gap:8px}
+body:not(.qz) #hd .ttl b{font-size:.98rem;line-height:1.25}
+body:not(.qz) #hd .ttl .mu{font-size:.78rem;line-height:1.3}
+}
+@media (min-width:341px) and (max-width:520px){body:not(.qz) #hd .ttl b{white-space:nowrap}}
+@media (max-width:340px){body:not(.qz) #hd .tbx .fsg button,body:not(.qz) #hd .tbx .stg{width:34px;min-width:34px}}
 body.qz #hd .tbx{order:2}
 body.qz #hd .tbx .fsg button,body.qz #hd .tbx .stg{width:40px;min-width:40px;height:38px;min-height:38px!important}
 </style></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
@@ -605,7 +616,7 @@ o.addEventListener('click',()=>{if(!lock)hide()})})();</script>
 </main></div></div><div id="appw" hidden><main><div id="hd"></div><div id="app"></div></main>
 <script type="text/plain" data-boot>
 const PRD=Object.assign({baru:'2026.2',lama:'2026.1'},(window.__CAT||{}).periods||{});
-const VERS={baru:{k:'baru',t:'UAS '+PRD.baru,n:'UAS '+PRD.baru},lama:{k:'lama',t:'UAS '+PRD.lama,n:'UAS '+PRD.lama}};let VER=Object.assign({},VERS.baru),VCHIP=null;
+const VERS={baru:{k:'baru',t:'UAS '+PRD.baru,n:'UAS '+PRD.baru},lama:{k:'lama',t:'UAS '+PRD.lama,n:'UAS '+PRD.lama}};let VER=Object.assign({},VERS.baru),VCHIP=null,SUBT=null;
 const CAT=window.__CAT;
 const SUBJ=CAT.subjects.map(s=>({id:s.id,code:s.code,title:s.title,old:s.old||'__none__',MN:{},ver:s.ver,n:s.n,ns:s.ns,v:s.v,file:s.file,data:null}));
 const COMBO=true,CMB=[['A','1 dan 2',['1','2']],['B','1 dan 3',['1','3']],['C','2 dan 3',['2','3']],['D','1, 2, dan 3 benar semua',['1','2','3']]];
@@ -644,11 +655,12 @@ const THB=[];
 const SUNI='<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',MOONI='<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>';
 const mkTB=()=>{const b=$('button','btn g sm ic stg','');b.type='button';const f=()=>{const d=eff()==='dark',l=d?'Ganti ke mode terang':'Ganti ke mode gelap';b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(d?SUNI:MOONI)+'</svg>';b.title=l;b.setAttribute('aria-label',l)};b.onclick=()=>{TH=eff()==='dark'?'light':'dark';LS.set('kuis_th',TH);applyTH()};THB.push(f);f();return b};
 applyTH();
-const ttl=$('div','ttl'),mk=$('img','mk'),tw=$('div','tw');mk.src='pgsd-logo-simbol.png';mk.alt='';mk.setAttribute('aria-hidden','true');tw.append($('b','','PGSD Learning Hub'),verChip(),$('div','mu','Latihan Soal UAS \u00b7 Semester 4 dan 5'));ttl.append(mk,tw);
+const ttl=$('div','ttl'),mk=$('img','mk'),tw=$('div','tw');mk.src='pgsd-logo-simbol.png';mk.alt='';mk.setAttribute('aria-hidden','true');tw.append($('b','','PGSD Learning Hub'),verChip(),(SUBT=$('div','mu','Latihan Soal UAS')));ttl.append(mk,tw);updSub();
 const hmb=$('button','btn g sm ic','');hmb.title='Menu utama';hmb.setAttribute('aria-label','Menu utama');hmb.hidden=true;hmb.onclick=()=>{if(document.body.classList.contains('qz')||document.body.classList.contains('exm'))askLeave();else goHome()};
 addEventListener('popstate',e=>{const st=e.state;if(!hmb.hidden&&!(st&&st.d===2)){closeCf();home()}});
 hmb.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>';
 const stg=mkTB();const fsg=$('div','fsg');fsg.setAttribute('role','group');fsg.setAttribute('aria-label','Ukuran teks');[['A\u2212',-1,'Perkecil teks'],['A+',1,'Perbesar teks']].forEach(([l,d,tt])=>{const b=fsb(l,d);b.className='';b.type='button';b.title=tt;b.setAttribute('aria-label',tt);fsg.append(b)});const hdn=$('div','hdn');const tbx=$('div','tbx');tbx.append(fsg,stg);hd.append(hdn,ttl,hmb,tbx);
+function updSub(){if(!SUBT)return;let n='';try{const c=((window.__CAT||{}).courses||[]).find(x=>x.code===CUR.code);if(c&&c.sem)n=String(c.sem)}catch(e){}SUBT.textContent='Latihan Soal UAS \u00b7 Semester '+(n||'4 dan 5')}
 function setVer(k){VER=Object.assign({},VERS[k]);if(VCHIP){VCHIP.className='vchip '+k;VCHIP.textContent=VER.t+' \u21c4';VCHIP.setAttribute('aria-label','Versi soal: '+VER.n+'. Ketuk untuk ganti versi')}document.title='Latihan Soal UAS \u00b7 '+VER.n}
 function switchVer(k){vArm=0;setVer(k);CUR=SUBJ.find(x=>x.ver===k&&x.code===CUR.code)||SUBJ.find(x=>x.ver===k);LS.set('kuis_cur',CUR.id);home()}
 let vArm=0;function vchipTap(){const o=VER.k==='baru'?'lama':'baru';if(!hmb.hidden&&!vArm){vArm=1;VCHIP.textContent='Ganti ke '+VERS[o].n.replace('Soal ','')+'? Ketuk lagi';setTimeout(()=>{if(vArm){vArm=0;VCHIP.textContent=VER.t+' \u21c4'}},3000);return}switchVer(o)}
@@ -718,7 +730,7 @@ function histCard(){
   const lk=$('button','btn g sm','Lihat semua riwayat');lk.type='button';lk.style.marginTop='12px';lk.onclick=()=>{if(window.mnGo)window.mnGo('riwayat')};
   d.append(ls,lk,rb);c.append(d);return c
 }
-function home(){if(!CUR.data){const aw=document.getElementById('appw');if(aw&&aw.hidden)return;document.body.classList.remove('qz','exm');app.replaceChildren($('div','card mu','Memuat soal\u2026'));const c=CUR;ensureData(c).then(()=>{if(CUR===c)home()}).catch(()=>{const e=$('div','card');e.append($('b','','Soal gagal dimuat'),$('div','mu','Periksa koneksi internet, lalu coba lagi.'));const b=$('button','btn','Coba lagi');b.type='button';b.onclick=()=>{if(CUR===c)home()};e.append(b);app.replaceChildren(e)});return}document.body.classList.remove('qz','exm');
+function home(){updSub();if(!CUR.data){const aw=document.getElementById('appw');if(aw&&aw.hidden)return;document.body.classList.remove('qz','exm');app.replaceChildren($('div','card mu','Memuat soal\u2026'));const c=CUR;ensureData(c).then(()=>{if(CUR===c)home()}).catch(()=>{const e=$('div','card');e.append($('b','','Soal gagal dimuat'),$('div','mu','Periksa koneksi internet, lalu coba lagi.'));const b=$('button','btn','Coba lagi');b.type='button';b.onclick=()=>{if(CUR===c)home()};e.append(b);app.replaceChildren(e)});return}document.body.classList.remove('qz','exm');
   clearInterval(tmr);hmb.hidden=true;app.replaceChildren();
   if(!FOCUS)app.append(verSwitch());const _br=bkRem();if(_br)app.append(_br);
   const sc=$('div','card');sc.append($('div','mu',FOCUS?'Mata kuliah terpilih':'Mata kuliah'));const tb=$('div','sl');
