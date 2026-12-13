@@ -689,7 +689,7 @@ const CAT=window.__CAT;
 const SUBJ=CAT.subjects.map(s=>({id:s.id,code:s.code,title:s.title,old:s.old||'__none__',MN:{},ver:s.ver,n:s.n,ns:s.ns,v:s.v,file:s.file,data:null}));
 const COMBO=true,CMB=[['A','1 dan 2',['1','2']],['B','1 dan 3',['1','3']],['C','2 dan 3',['2','3']],['D','1, 2, dan 3 benar semua',['1','2','3']]];
 const toCombo=q=>{if(!COMBO||q.kind!=='s'||!q.opts||q.opts.length!==3||!q.opts.every((o,i)=>o[0]===String(i+1)))return q;const ks=[...q.key].sort().join(','),m=CMB.find(c=>c[2].join(',')===ks);if(!m)return q;return Object.assign({},q,{kind:'l',cmb:true,stem:q.stem+'\n\n'+q.opts.map(o=>o[0]+') '+o[1]).join('\n'),opts:CMB.map(c=>[c[0],c[1]]),key:[m[0]]})};
-const ensureData=s=>s.data?Promise.resolve(s):(s._p||(s._p=fetch(s.file+'?v='+s.v).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{s.MN=j.MN||{};s.data=j.data.map(toCombo);return s}).catch(e=>{s._p=null;throw e})));
+const ensureData=s=>s.data?Promise.resolve(s):(s._p||(s._p=window.LOGIN.ambilSoal(s.id,s.v).then(j=>{s.MN=j.MN||{};s.data=j.data.map(toCombo);return s}).catch(e=>{s._p=null;throw e})));
 const nsOf=s=>s.ns||Array.from({length:s.n},(_,i)=>i+1);
 
 const app=document.getElementById('app');
@@ -862,7 +862,7 @@ function home(){updSub();if(!CUR.data){const aw=document.getElementById('appw');
         const x=document.createElement('details');x.className='advd';const h=document.createElement('summary');h.append($('b','',m?'Modul '+m+(((rg&&rg.judul&&rg.judul[m])||c.MN[m])?' \u2013 '+((rg&&rg.judul&&rg.judul[m])||c.MN[m]):''):'Modul belum teridentifikasi'),$('span','mu',list.length+' poin'));x.append(h);
         x.ontoggle=()=>{if(!x.open||x.dataset.ok)return;x.dataset.ok='1';list.forEach(([j,t])=>{const p=$('p');if(j)p.append($('b','',j),document.createElement('br'));t.split('**').forEach((u,i)=>p.append(i%2?$('b','',u):u));if(rg&&rg[m]){p.style.cssText='position:relative;padding-left:14px';const d=$('span','','\u2022');d.style.cssText='position:absolute;left:0';p.prepend(d)}x.append(p)})};f.append(x)});
       box.replaceChildren(f)};
-    md.ontoggle=()=>{if(!md.open||st)return;st=1;box.replaceChildren($('div','mu','Memuat\u2026'));ensureData(c).then(()=>fetch('ringkasan/'+c.id+'.json?v=2',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)).then(isi).catch(()=>{st=0;box.replaceChildren($('div','mu','Ringkasan belum bisa dimuat. Tutup lalu buka lagi.'))})};
+    md.ontoggle=()=>{if(!md.open||st)return;st=1;box.replaceChildren($('div','mu','Memuat\u2026'));ensureData(c).then(()=>window.LOGIN.ambilSoal('ring_'+c.id).catch(()=>null)).then(isi).catch(()=>{st=0;box.replaceChildren($('div','mu','Ringkasan belum bisa dimuat. Tutup lalu buka lagi.'))})};
     const ft=$('p','mu','Modul lengkap: ');const a=(l,u)=>{const e=$('a','',l);e.href=u;e.target='_blank';e.rel='noopener noreferrer';e.style.color='inherit';return e};
     ft.style.marginTop='12px';ft.append(a('Ruang Baca Virtual UT','https://pustaka.ut.ac.id/lib/ruangbaca'),' \u00b7 ',a('Tanya PDF ke admin','https://wa.me/6285201197548?text='+encodeURIComponent('Halo admin, saya mau tanya tentang PDF modul untuk mata kuliah '+CUR.code+' ('+(FULL[CUR.code]||CUR.title)+'). Modul yang saya butuhkan: ')));
     md.append(ft);mc.append(md);app.append(mc)}
@@ -1259,8 +1259,9 @@ function viewTentang(w){
   var sa=el('div','mu','Ada saran atau menemukan kesalahan soal? ');sa.style.marginTop='8px';var a=el('a','wa','Kirim lewat WhatsApp');a.href='https://wa.me/6285201197548';a.target='_blank';a.rel='noopener noreferrer';sa.append(a,'.');n.append(sa);
   var cr=el('div','mu','Dibuat oleh Al Faiz.');cr.style.marginTop='8px';n.append(cr);var vr=el('div','mu',((window.__CAT.versi?'Versi '+window.__CAT.versi+' \u00b7 ':'')+(function(u){var m=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],p=(u||'').split('-');return p.length===3?m[+p[1]-1]+' '+p[0]:''})(window.__CAT.updated)));vr.style.marginTop='8px';n.append(vr);
   var about=el('details','advd'),sm=el('summary');sm.append(el('b','','Tentang aplikasi'),el('span','mu','Info, fitur, cara memakai, dan catatan'));about.append(sm);
-  var shown=[ax,dc,sc,sk];[].slice.call(w.children).forEach(function(c){if(c.classList.contains('mn-card')&&shown.indexOf(c)<0)about.append(c)});
-  [['Tampilan',ax],['Data dan cadangan',dc],['Bagikan',sc],['Sumber belajar resmi',sk]].forEach(function(x){x[1].classList.add('set-card');w.append(el('h3','mn-sec',x[0]),x[1])});w.append(about)}
+  var ak=card('',[el('div','mu','Masuk sebagai '+window.LOGIN.auth.currentUser.email)]),kl=el('button','mn-btn','Keluar dari akun');kl.type='button';kl.onclick=function(){window.LOGIN.keluar()};ak.append(kl);
+  var shown=[ax,dc,sc,sk,ak];[].slice.call(w.children).forEach(function(c){if(c.classList.contains('mn-card')&&shown.indexOf(c)<0)about.append(c)});
+  [['Tampilan',ax],['Data dan cadangan',dc],['Bagikan',sc],['Sumber belajar resmi',sk],['Akun',ak]].forEach(function(x){x[1].classList.add('set-card');w.append(el('h3','mn-sec',x[0]),x[1])});w.append(about)}
 /* === Kalender akademik UT: memakai kelas gaya yang sama dengan menu lain (tanpa Shadow DOM) === */
 /* Data jadwal dimuat dari jadwal.json (window.__JD): tahun akademik dan daftar kegiatan.
    kolom item: id, kategori, judul, mulai, selesai, semester (g=ganjil, n=genap), pengingat bawaan */
@@ -1717,6 +1718,7 @@ render();document.addEventListener('visibilitychange',function(){if(!document.hi
 <script>
 (function(){
 function fail(msg){window.splFail&&splFail();var d=document.createElement('div');d.className='card';d.style.cssText='max-width:560px;margin:24px auto';var b=document.createElement('b');b.textContent='Aplikasi gagal dimuat';var p=document.createElement('p');p.textContent=msg;var r=document.createElement('button');r.className='btn';r.type='button';r.textContent='Muat ulang';r.onclick=function(){location.reload()};d.append(b,p,r);document.body.prepend(d)}
+import('./login.js').then(function(m){window.LOGIN=m;return m.gerbang()}).then(function(){
 var jdP=fetch('jadwal.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){window.splStage&&splStage(80);return j}).catch(function(e){console.warn('jadwal.json tidak dimuat',e);return null});
 Promise.all([fetch('catalog.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){window.splStage&&splStage(60);return j}),jdP]).then(function(res){
   var cat=res[0],jj=res[1];window.__JD=(jj&&Array.isArray(jj.items))?jj:{tahun:'',items:[]};
@@ -1726,6 +1728,7 @@ Promise.all([fetch('catalog.json',{cache:'no-cache'}).then(function(r){if(!r.ok)
   window.__CAT=cat;
   [].slice.call(document.querySelectorAll('script[data-boot]')).forEach(function(o){var s=document.createElement('script');s.textContent=o.textContent;o.parentNode.replaceChild(s,o)});window.splReady&&splReady();
 }).catch(function(e){fail('Katalog soal tidak bisa dibuka. Periksa koneksi internet. Jika file dibuka langsung dari penyimpanan, jalankan lewat hosting atau server lokal.');console.error(e)});
+}).catch(function(e){fail('Layanan login tidak bisa dimuat. Periksa koneksi internet, lalu muat ulang.');console.error(e)});
 })();
 </script>
 </body></html>
