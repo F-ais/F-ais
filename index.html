@@ -540,6 +540,24 @@ body:not(.qz) main{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 .mk{flex:none;height:46px;width:auto;padding:4px 5px;border-radius:12px}#hd .ttl{display:flex;align-items:center;gap:10px}#hd .tw{min-width:0}@media (max-width:520px){#hd .mk{height:40px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gd:#f5c451}:root:not([data-theme="light"]) #spl{background:#0e1116;color:#e9edf4}:root:not([data-theme="light"]) #spl .sl-l{display:none}:root:not([data-theme="light"]) #spl .sl-d{display:block}:root:not([data-theme="light"]) #spl .sbar{background:rgba(106,169,255,.22)}:root:not([data-theme="light"]) #splb{background:#6aa9ff}:root:not([data-theme="light"]) #spl .sby b{color:#6aa9ff}:root:not([data-theme="light"]) #splt{color:#98a2b5}:root:not([data-theme="light"]) .mk{background:#eef3fb}}
 :root[data-theme="dark"]{--gd:#f5c451}:root[data-theme="dark"] #spl{background:#0e1116;color:#e9edf4}:root[data-theme="dark"] #spl .sl-l{display:none}:root[data-theme="dark"] #spl .sl-d{display:block}:root[data-theme="dark"] #spl .sbar{background:rgba(106,169,255,.22)}:root[data-theme="dark"] #splb{background:#6aa9ff}:root[data-theme="dark"] #spl .sby b{color:#6aa9ff}:root[data-theme="dark"] #splt{color:#98a2b5}:root[data-theme="dark"] .mk{background:#eef3fb}
+
+/* Perbaikan header: judul tidak tertimpa tombol, header halaman mata kuliah tidak berantakan di HP */
+.hdl .tg b{white-space:normal;line-height:1.25}
+@media (max-width:400px){
+.hdl{gap:4px}
+.hdl .mk{height:40px}
+.hdl .tg b{font-size:.98rem}
+.hdl .ic{width:36px;height:36px;min-height:36px!important}
+.hdl .fsg button{min-width:30px;height:36px}
+}
+@media (max-width:520px){
+body:not(.qz) #hd{row-gap:6px}
+body:not(.qz) #hd .ttl{flex:1 1 100%;min-width:0;order:1}
+body:not(.qz) #hd .ttl b{line-height:1.25}
+body:not(.qz) #hd .vchip{margin-left:6px}
+body:not(.qz) #hd .ic,body:not(.qz) #hd .fsg{order:2}
+body:not(.qz) #hd .fsg{margin-left:auto}
+}
 </style></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
 <style>@keyframes spl{from{transform:translateX(-100%)}to{transform:translateX(230%)}}#splb.ind{width:45%!important;transition:none!important;animation:spl 1.1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#spl,#splb{transition:none!important;animation:none!important}}</style>
 <script>(()=>{const o=document.getElementById('spl'),t=document.getElementById('splt'),b=document.getElementById('splb'),MIN=3000,MAX=5000;
@@ -564,7 +582,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 o.addEventListener('click',()=>{if(!lock)hide()})})();</script>
 
 <div id="lp"><main>
-<div class="hdl"><img class="mk" src="pgsd-logo-simbol.png" alt="PGSD Learning Hub" width="50" height="46"><div class="tg"><b>PGSD Learning Hub</b><div class="mu">Latihan Soal UAS &middot; Universitas Terbuka</div></div></div>
+<div class="hdl"><img class="mk" src="pgsd-logo-simbol.png" alt="" aria-hidden="true" width="50" height="46"><div class="tg"><b>PGSD Learning Hub</b><div class="mu">Latihan Soal UAS &middot; Universitas Terbuka</div></div></div>
 <div id="cd"></div><div id="rsm"></div>
 
 <div class="card" id="semc"><div class="ld-sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input class="ld-q" id="semq" type="search" placeholder="Cari kode atau nama mata kuliah" aria-label="Cari mata kuliah" autocomplete="off"></div><div class="ld-hd"><b>Semester</b><span class="mu">Semester 4 dan 5 tersedia &middot; 1.533 soal &middot; 8 mata kuliah</span></div><div class="ld-grid" id="semg"></div></div>
