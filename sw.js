@@ -4,10 +4,11 @@
      jadi isi baru otomatis diambil saat versi di catalog.json dinaikkan.
    - Naikkan VERSION hanya jika sw.js atau kerangka aplikasi berubah dan kamu ingin
      banner "Versi baru tersedia" muncul di pengguna. */
-const VERSION = 'v4';
+const VERSION = 'v5';
+const SDK = ['app', 'auth', 'firestore'].map(n => 'https://www.gstatic.com/firebasejs/13.5.0/firebase-' + n + '.js');
 const CACHE = 'soal-uas-' + VERSION;
 const SCOPE = self.registration.scope;
-const SHELL = ['index.html', 'catalog.json', 'jadwal.json', 'manifest.webmanifest', 'pgsd-logo-simbol.png', 'pgsd-icon-192.png', 'pgsd-icon-512.png', 'pgsd-apple-touch-icon.png'];
+const SHELL = ['index.html', 'login.js', 'catalog.json', 'jadwal.json', 'manifest.webmanifest', 'pgsd-logo-simbol.png', 'pgsd-icon-192.png', 'pgsd-icon-512.png', 'pgsd-apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -17,24 +18,8 @@ self.addEventListener('install', e => {
       if (!r.ok) throw new Error(f + ' ' + r.status);
       await c.put(SCOPE + f, r);
     }));
-    // Soal dan gambar semua mata kuliah ikut disimpan agar bisa dibuka offline.
-    // Kegagalan satu file tidak membatalkan pemasangan.
-    try {
-      const cat = await (await c.match(SCOPE + 'catalog.json')).json();
-      const imgs = new Set();
-      await Promise.allSettled(cat.subjects.map(async s => {
-        const u = new URL(s.file + '?v=' + s.v, SCOPE).href;
-        let r = await c.match(u);
-        if (!r) { r = await fetch(u); if (!r.ok) return; await c.put(u, r.clone()); }
-        ((await r.text()).match(/img\/[0-9a-f]{12}\.webp/g) || []).forEach(x => imgs.add(x));
-      }));
-      await Promise.allSettled([...imgs].map(async x => {
-        const u = SCOPE + x;
-        if (await c.match(u)) return;
-        const r = await fetch(u);
-        if (r.ok) await c.put(u, r);
-      }));
-    } catch (err) {}
+    // Pustaka login disimpan agar aplikasi tetap bisa dibuka offline.
+    await Promise.allSettled(SDK.map(u => c.add(u)));
   })());
 });
 
@@ -83,11 +68,11 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
+  if (SDK.includes(u.href)) { e.respondWith(cacheFirst(req)); return; }
   if (u.origin !== location.origin || !u.href.startsWith(SCOPE)) return;
   const rel = u.href.slice(SCOPE.length).split('?')[0];
-  if (rel === 'upload.html' || rel === 'login.js') return;
-  if (req.mode === 'navigate') { e.respondWith(networkFirst(SCOPE + 'index.html')); return; }
-  if (rel === 'index.html' || rel === 'catalog.json' || rel === 'jadwal.json' || rel === 'manifest.webmanifest') { e.respondWith(networkFirst(SCOPE + rel)); return; }
-  if (rel === 'sw.js') return;
+  if (req.mode === 'navigate' && (rel === '' || rel === 'index.html')) { e.respondWith(networkFirst(SCOPE + 'index.html')); return; }
+  if (['index.html', 'login.js', 'catalog.json', 'jadwal.json', 'manifest.webmanifest'].includes(rel)) { e.respondWith(networkFirst(SCOPE + rel)); return; }
+  if (rel === 'sw.js' || rel === 'upload.html') return;
   e.respondWith(cacheFirst(req));
 });
