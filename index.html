@@ -630,6 +630,14 @@ div.a11y-row{cursor:default}
 .set-card .a11y-row:first-child{border-top:0;margin-top:0}.set-card .a11y-row:first-child{padding-top:2px}.set-card .a11y-row:last-child{padding-bottom:2px}.set-card>.mu{font-size:.88rem;line-height:1.5}.set-card .mn-btn{min-height:44px}
 .mn-sheet h3.mn-sec{font-size:.78rem}
 .mn-sec{margin:24px 4px 0;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+
+/* Efek tekan dan tombol utama */
+.btn,.mn-btn,.opt,.sr,.a11y-row,.tabbar button,.tbx button,.lyn{transition:transform .1s,filter .15s,background .15s,border-color .15s}
+:is(.btn,.mn-btn,.opt,.sr,.lyn):active:not(:disabled){transform:scale(.97)}
+:is(.tabbar button,.tbx button):active:not(:disabled){transform:scale(.92)}
+.mn-btn.pri{background:var(--ac);border-color:var(--ac);color:var(--onac);box-shadow:0 6px 16px -6px var(--ac)}
+@media (prefers-reduced-motion:reduce){:is(.btn,.mn-btn,.opt,.sr,.lyn,.tabbar button,.tbx button):active{transform:none!important}}
+:root[data-rm] :is(.btn,.mn-btn,.opt,.sr,.lyn,.tabbar button,.tbx button):active{transform:none!important}
 </style></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
 <style>@keyframes spl{from{transform:translateX(-100%)}to{transform:translateX(230%)}}#splb.ind{width:45%!important;transition:none!important;animation:spl 1.1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#spl,#splb{transition:none!important;animation:none!important}}</style>
 <script>(()=>{const o=document.getElementById('spl'),t=document.getElementById('splt'),b=document.getElementById('splb'),MIN=3000,MAX=5000;
@@ -1222,7 +1230,7 @@ function viewTentang(w){
   var dcs=el('div','mu','');dcs.style.marginTop='8px';dcs.setAttribute('role','status');
   var dcr=el('div','');dcr.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
   var dcb=el('button','mn-btn','Simpan cadangan'),dci=el('button','mn-btn','Pulihkan dari file'),dcf=document.createElement('input');
-  dcb.type='button';dci.type='button';[dcb,dci].forEach(function(b){b.style.flex='1 1 200px';b.style.width='auto';b.style.whiteSpace='nowrap'});
+  dcb.type='button';dcb.classList.add('pri');dci.type='button';[dcb,dci].forEach(function(b){b.style.flex='1 1 200px';b.style.width='auto';b.style.whiteSpace='nowrap'});
   dcf.type='file';dcf.accept='.json,application/json';dcf.hidden=true;
   dcb.onclick=function(){if(typeof expProg!=='function'){dcs.textContent='Fitur cadangan belum siap. Muat ulang halaman, lalu coba lagi.';return}var n=expProg();if(n){try{localStorage.setItem('bkrem_last',String(Date.now()))}catch(e){}dcInfo()}dcs.textContent=n?'Cadangan disimpan ('+n+' data). Cek folder Unduhan.':'Belum ada progres untuk dicadangkan.'};
   dci.onclick=function(){dcf.click()};
