@@ -558,6 +558,17 @@ body:not(.qz) #hd .vchip{margin-left:6px}
 body:not(.qz) #hd .ic,body:not(.qz) #hd .fsg{order:2}
 body:not(.qz) #hd .fsg{margin-left:auto}
 }
+
+/* Toolbar header: A-, A+ dan tema menyatu dalam satu kapsul, tinggi & jarak seragam */
+#hd .tbx{display:flex;flex:none;align-items:stretch;order:3;border:1.5px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card)}
+#hd .tbx .fsg{display:flex;border:0;border-radius:0;background:transparent}
+#hd .tbx .fsg button,#hd .tbx .stg{width:46px;min-width:46px;height:44px;min-height:44px!important;padding:0;border:0;border-radius:0;background:transparent;color:var(--ac);display:inline-grid;place-items:center;font-size:1rem;font-weight:700;line-height:1}
+#hd .tbx .fsg button+button{border-left:1.5px solid var(--bd)}
+#hd .tbx .stg{border-left:1.5px solid var(--bd)}
+@media (hover:hover){#hd .tbx .fsg button:hover,#hd .tbx .stg:hover:not(:disabled){background:var(--anb);filter:none}}
+@media (max-width:520px){body:not(.qz) #hd .tbx{order:2;margin-left:auto}}
+body.qz #hd .tbx{order:2}
+body.qz #hd .tbx .fsg button,body.qz #hd .tbx .stg{width:40px;min-width:40px;height:38px;min-height:38px!important}
 </style></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
 <style>@keyframes spl{from{transform:translateX(-100%)}to{transform:translateX(230%)}}#splb.ind{width:45%!important;transition:none!important;animation:spl 1.1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#spl,#splb{transition:none!important;animation:none!important}}</style>
 <script>(()=>{const o=document.getElementById('spl'),t=document.getElementById('splt'),b=document.getElementById('splb'),MIN=3000,MAX=5000;
@@ -637,7 +648,7 @@ const ttl=$('div','ttl'),mk=$('img','mk'),tw=$('div','tw');mk.src='pgsd-logo-sim
 const hmb=$('button','btn g sm ic','');hmb.title='Menu utama';hmb.setAttribute('aria-label','Menu utama');hmb.hidden=true;hmb.onclick=()=>{if(document.body.classList.contains('qz')||document.body.classList.contains('exm'))askLeave();else goHome()};
 addEventListener('popstate',e=>{const st=e.state;if(!hmb.hidden&&!(st&&st.d===2)){closeCf();home()}});
 hmb.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>';
-const stg=mkTB();const fsg=$('div','fsg');fsg.setAttribute('role','group');fsg.setAttribute('aria-label','Ukuran teks');[['A\u2212',-1,'Perkecil teks'],['A+',1,'Perbesar teks']].forEach(([l,d,tt])=>{const b=fsb(l,d);b.className='';b.type='button';b.title=tt;b.setAttribute('aria-label',tt);fsg.append(b)});const hdn=$('div','hdn');hd.append(hdn,ttl,hmb,fsg,stg);
+const stg=mkTB();const fsg=$('div','fsg');fsg.setAttribute('role','group');fsg.setAttribute('aria-label','Ukuran teks');[['A\u2212',-1,'Perkecil teks'],['A+',1,'Perbesar teks']].forEach(([l,d,tt])=>{const b=fsb(l,d);b.className='';b.type='button';b.title=tt;b.setAttribute('aria-label',tt);fsg.append(b)});const hdn=$('div','hdn');const tbx=$('div','tbx');tbx.append(fsg,stg);hd.append(hdn,ttl,hmb,tbx);
 function setVer(k){VER=Object.assign({},VERS[k]);if(VCHIP){VCHIP.className='vchip '+k;VCHIP.textContent=VER.t+' \u21c4';VCHIP.setAttribute('aria-label','Versi soal: '+VER.n+'. Ketuk untuk ganti versi')}document.title='Latihan Soal UAS \u00b7 '+VER.n}
 function switchVer(k){vArm=0;setVer(k);CUR=SUBJ.find(x=>x.ver===k&&x.code===CUR.code)||SUBJ.find(x=>x.ver===k);LS.set('kuis_cur',CUR.id);home()}
 let vArm=0;function vchipTap(){const o=VER.k==='baru'?'lama':'baru';if(!hmb.hidden&&!vArm){vArm=1;VCHIP.textContent='Ganti ke '+VERS[o].n.replace('Soal ','')+'? Ketuk lagi';setTimeout(()=>{if(vArm){vArm=0;VCHIP.textContent=VER.t+' \u21c4'}},3000);return}switchVer(o)}
