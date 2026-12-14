@@ -1,60 +1,61 @@
-# Latihan Soal UAS: catatan format data
+# PGSD Learning Hub
 
-Situs ini terdiri dari `index.html` (kode), tiga berkas data, dan folder `data/` (soal).
-Mengganti periode atau tahun akademik **tidak perlu mengubah `index.html`**.
+Aplikasi latihan soal UAS untuk mahasiswa PGSD Universitas Terbuka. Bukan situs resmi Universitas Terbuka.
 
-## catalog.json
+Masuk memakai akun Google. Akun baru perlu disetujui admin sebelum bisa berlatih.
+
+## Fitur
+
+- Mode latihan dengan pembahasan dan mode ujian dengan timer
+- Ringkasan materi, pencarian soal, koleksi, dan riwayat
+- Jadwal akademik, hitung mundur UAS, dan kalkulator nilai
+
+## Berkas utama
+
+| Berkas | Isi |
+|---|---|
+| `index.html` | Tampilan dan logika aplikasi |
+| `login.js` | Login, persetujuan akun, dan pemuatan soal |
+| `upload.html` | Unggah soal dan ringkasan (khusus admin) |
+| `sw.js` | Cache dan pembaruan aplikasi |
+| `catalog.json` | Daftar mata kuliah dan paket soal |
+| `jadwal.json` | Kalender akademik |
+
+Soal dan ringkasan disimpan di database, tidak di repositori ini. Simpan berkas aslinya di tempat pribadi.
+
+## Memperbarui soal atau ringkasan
+
+1. Ubah berkasnya di salinan pribadi. Jangan ganti nama berkas.
+2. Di `catalog.json`, naikkan `v` paket soal tersebut. Sesuaikan `n`, `ns`, dan `updated` bila perlu.
+3. Tunggu 1–2 menit, buka `upload.html`, masuk sebagai admin, lalu pilih berkas yang diubah.
+4. Tunggu sampai muncul **SELESAI**.
+
+## Menambah paket soal baru
+
+1. Tambahkan entri di `subjects` pada `catalog.json` dengan `id` yang belum pernah dipakai.
+2. Beri nama berkas soal `<id>.json`, lalu unggah lewat `upload.html`.
+3. Unggah juga ringkasannya dengan nama `<id>.json`.
+
+## Isi catalog.json
 
 | Field | Arti |
 |---|---|
-| `updated` | Tanggal pembaruan terakhir (`YYYY-MM-DD`). Bulan dan tahunnya tampil di halaman Tentang. |
-| `versi` | Nomor versi yang tampil di halaman Tentang. |
-| `periods` | `baru` dan `lama`: kode periode UAS, misalnya `2026.2`. Dipakai untuk semua label "UAS ...". |
-| `courses` | Daftar mata kuliah: `code`, `title` (nama lengkap, yang ditampilkan), `short`, `sem` (semester). |
-| `subjects` | Satu entri per paket soal (satu mata kuliah, satu versi). |
-| `groups` | Tautan grup WhatsApp per semester. Tulis tanpa parameter di belakang tanda `?`. |
+| `updated`, `versi` | Ditampilkan di bagian Tentang |
+| `periods` | Kode periode UAS untuk `baru` dan `lama` |
+| `courses` | `code`, `title`, `short`, `sem` |
+| `subjects` | `id`, `code`, `title`, `ver`, `n`, `v`, `updated`, `file`, `ns` (opsional), `old` (opsional) |
+| `groups` | Tautan grup per semester (opsional, terlihat oleh umum) |
 
-Isi tiap entri di `subjects`:
+`id` jangan diganti karena progres pengguna tersimpan berdasarkan `id`.
 
-| Field | Arti |
-|---|---|
-| `id` | Pengenal unik. **Jangan diganti** setelah dipakai: progres pengguna tersimpan per `id`. |
-| `code` | Kode mata kuliah, harus ada di `courses`. |
-| `title` | Nama cadangan. Yang tampil memakai `title` dari `courses`. |
-| `ver` | `baru` (periode terbaru) atau `lama` (periode sebelumnya). Inilah yang menentukan label. |
-| `n` | Jumlah soal. Harus sama dengan isi berkas data. |
-| `v` | Versi isi berkas data. **Naikkan setiap kali isi soal diubah**, supaya browser pengguna memuat ulang. |
-| `updated` | Tanggal terakhir isi soal diubah. |
-| `file` | Lokasi berkas soal, `data/<id>.json`. |
-| `ns` | Opsional. Daftar nomor soal yang dipakai, bila sebagian nomor asli dibuang. Bila tidak ada, dianggap 1 sampai `n`. |
-| `old` | Opsional. Kunci penyimpanan lama, dipakai untuk memindahkan progres dari `id` sebelumnya. |
+## Format berkas soal
 
-## jadwal.json
+`{"id": ..., "MN": {...}, "data": [ ... ]}`
 
-`tahun` (misalnya `2026/2027`), `sumber`, dan `items`. Tiap item punya 7 kolom:
-`id`, `kategori`, `judul`, `mulai`, `selesai`, `semester` (`g` ganjil, `n` genap), `pengingat bawaan` (`0` atau `1`).
-Kategori yang dikenal: pendaftaran, registrasi, tutorial, taps, ujian, nilai, pribadi.
-Judul yang diawali "Ujian Akhir Semester" dipakai untuk hitung mundur UAS di beranda.
-Pergantian tahun akademik cukup dengan mengganti isi berkas ini.
+Tiap soal berisi `n`, `kind` (`l` atau `s`), `mod`, `stem` atau `parts`, `opts`, `key`, dan `pem`. Field `warn`, `alt`, `img`, `top`, dan `stem2` opsional.
 
-## Berkas soal (data/*.json)
+Gambar soal disimpan di folder `img/` dan bisa dilihat oleh umum.
 
-Bentuk: `{"id": ..., "MN": {...}, "data": [ soal, soal, ... ]}`. Tiap soal punya:
+## Jadwal akademik
 
-- `n` (nomor), `kind` (`l` pilihan tunggal, `s` pernyataan 1, 2, 3 yang dikonversi aplikasi), `mod` (modul), `pem` (pembahasan), `key` (kunci, daftar huruf).
-- Teks soal: `stem` (teks biasa) **atau** `parts`, yaitu daftar bagian: `["t", "teks"]` untuk teks dan `["c", "img/xxx.webp"]` untuk gambar. Soal bergambar boleh memiliki `stem` kosong.
-- `opts`: daftar `["A", "teks"]`. Opsi bergambar ditulis `["A", "", "img/xxx.webp", "c"]`.
-- Opsional: `warn` (soal yang kuncinya perlu dicocokkan), `alt`, `img`, `top`, `stem2`.
-
-Gambar disimpan di folder `img/` di folder utama situs.
-
-## Pergantian periode UAS
-
-1. Siapkan `data/<kode>_<tahun>_<n>.json`, misalnya `data/spgk4411_2027_1.json`.
-2. Jalankan `python3 ganti_periode.py 2027.1 --dry-run`, lalu tanpa `--dry-run`.
-3. Jalankan `python3 periksa_katalog.py` dan perbaiki semua ERROR.
-4. Naikkan nomor versi cache di `sw.js`, lalu unggah.
-
-## Pergantian tahun akademik
-
-Ganti isi `jadwal.json` (tahun dan daftar kegiatan), jalankan `periksa_katalog.py`, lalu unggah.
+Ganti isi `jadwal.json` setiap pergantian tahun akademik. Judul yang diawali "Ujian Akhir Semester" dipakai untuk hitung mundur di beranda.
