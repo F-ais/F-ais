@@ -4,7 +4,7 @@
      jadi isi baru otomatis diambil saat versi di catalog.json dinaikkan.
    - Naikkan VERSION hanya jika sw.js atau kerangka aplikasi berubah dan kamu ingin
      banner "Versi baru tersedia" muncul di pengguna. */
-const VERSION = 'v7';
+const VERSION = 'v8';
 const SDK = ['app', 'auth', 'firestore'].map(n => 'https://www.gstatic.com/firebasejs/13.5.0/firebase-' + n + '.js');
 const CACHE = 'soal-uas-' + VERSION;
 const SCOPE = self.registration.scope;
@@ -70,7 +70,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(req.url);
   if (SDK.includes(u.href)) { e.respondWith(cacheFirst(req)); return; }
   if (u.origin !== location.origin || !u.href.startsWith(SCOPE)) return;
-  const rel = u.href.slice(SCOPE.length).split('?')[0];
+  const rel = u.href.slice(SCOPE.length).split(/[?#]/)[0];
   if (req.mode === 'navigate' && (rel === '' || rel === 'index.html')) { e.respondWith(networkFirst(SCOPE + 'index.html')); return; }
   if (['index.html', 'login.js', 'catalog.json', 'jadwal.json', 'manifest.webmanifest'].includes(rel)) { e.respondWith(networkFirst(SCOPE + rel)); return; }
   if (rel === 'sw.js' || rel === 'upload.html') return;
