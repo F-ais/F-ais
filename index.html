@@ -678,6 +678,13 @@ div.a11y-row{cursor:default}
 .advd.gd>summary::before{content:"";position:absolute;left:0;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:10px;background:var(--anb) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23336fd0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.1'/%3E%3C/svg%3E") center/20px no-repeat}
 @media (prefers-reduced-motion:reduce){#lst .sr:active,.sgb:active{transform:none}}
 :root[data-rm] :is(#lst .sr,.sgb):active{transform:none!important}
+/* revisi: badge sentence case, semester, kontak ringkas */
+.cdb .cdt span{text-transform:none;letter-spacing:0;font-weight:700;font-size:.72rem}
+.ld-sem.off{border-style:solid;border-color:transparent;background:color-mix(in srgb,var(--bd) 35%,transparent);color:var(--mu);opacity:.7}
+.ld-sem.off[aria-pressed=true]{opacity:1;border:1.5px solid var(--mu);color:var(--tx)}
+.ed{padding:12px 14px;margin:4px 0 56px;text-align:left;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;border-style:solid;border-color:transparent}
+.ed .edn{margin:0;font-size:.9rem}.ed .mu{flex:1 1 100%;margin:0;order:3}
+.ed .wab{width:auto;margin:0;padding:8px 14px;min-height:40px;font-size:.9rem;order:2}
 </style></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
 <style>@keyframes spl{from{transform:translateX(-100%)}to{transform:translateX(230%)}}#splb.ind{width:45%!important;transition:none!important;animation:spl 1.1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#spl,#splb{transition:none!important;animation:none!important}}</style>
 <script>(()=>{const o=document.getElementById('spl'),t=document.getElementById('splt'),b=document.getElementById('splb'),MIN=3000,MAX=5000;
@@ -1326,14 +1333,16 @@ window.uasAuto=function(){var T=new Date();T=new Date(T.getFullYear(),T.getMonth
  var on=null,nx=null;JD_E.forEach(function(e){if(e[2].indexOf('Ujian Akhir Semester')!==0)return;var a=P(e[3]),f=P(e[4]);
   if(a<=T&&f>=T&&(!on||f<on.f))on={t:nm(e[2]),s:a,f:f};if(a>T&&(!nx||a<nx.s))nx={t:nm(e[2]),s:a,f:f}});
  if(on)return{on:1,t:on.t,s:on.s,f:on.f,n:D(T,on.f)};if(nx)return{on:0,t:nx.t,s:nx.s,f:nx.f,n:D(T,nx.s)};return null};
-/* kartu hitung mundur Beranda: UAS + Remedial (dua peristiwa berkaitan), otomatis dari kalender akademik */
+/* kartu hitung mundur Beranda: 2 kegiatan terdekat dari kalender akademik.
+   Urutan: ujian yang sedang berlangsung (jika ada), lalu kegiatan penting (pengingat bawaan = 1) yang belum dimulai, dari yang paling dekat. */
 window.uasAll=function(){var T=new Date();T=new Date(T.getFullYear(),T.getMonth(),T.getDate());
  var P=function(x){var a=x.split('-');return new Date(+a[0],+a[1]-1,+a[2])};
- var nm=function(t){return t.replace('Ujian Akhir Semester (Ujian Online)','UAS Online').replace('Ujian Akhir Semester (Tatap Muka)','UAS Tatap Muka').replace('Ujian Remedial Online','Remedial Online')};
- var out=[];['Ujian Akhir Semester','Ujian Remedial'].forEach(function(k){var on=null,nx=null;
-  JD_E.forEach(function(e){if(e[2].indexOf(k)!==0)return;var a=P(e[3]),f=P(e[4]);
-   if(a<=T&&f>=T&&(!on||f<on.f))on={t:nm(e[2]),s:a,f:f,on:1};if(a>T&&(!nx||a<nx.s))nx={t:nm(e[2]),s:a,f:f,on:0}});
-  if(on||nx)out.push(on||nx)});return out};
+ var nm=function(t){return t.replace('Ujian Akhir Semester (Ujian Online)','UAS Online').replace('Ujian Akhir Semester (Tatap Muka)','UAS Tatap Muka').replace('Ujian Remedial Online','Remedial Online').replace('Tutorial Tatap Muka (TTM)','Tutorial Tatap Muka').replace('Tutorial Online (Tuton)','Tutorial Online').replace('Pengumuman Nilai Akhir Mata Kuliah','Pengumuman Nilai')};
+ var L=[];JD_E.forEach(function(e){var a=P(e[3]),f=P(e[4]);
+  if(a>T){if(e[6]===1)L.push({t:nm(e[2]),s:a,f:f,on:0,k:e[1]})}
+  else if(e[1]==='ujian'&&f>=T)L.push({t:nm(e[2]),s:a,f:f,on:1,k:e[1]})});
+ L.sort(function(x,y){return (y.on-x.on)||(x.on?x.f-y.f:x.s-y.s)||(x.f-y.f)});
+ return L.slice(0,2)};
 function viewJadwal(w){
 var MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],MONF=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],DAYF=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 function dy(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
@@ -1361,7 +1370,7 @@ function near(x){var l=new Date(TODAY.getTime()+30*864e5);return x.s<=l&&x.e>=TO
 function keep(fn){var y=sheet?sheet.scrollTop:0;fn();if(sheet)sheet.scrollTop=y}
 /* kondisi tampilan */
 var hasG=items().some(function(x){return x.sem==='g'&&x.e>=TODAY});
-var tab=hasG?'g':'n',flt='all',q='',vw='daftar',cy=TODAY.getFullYear(),cm=TODAY.getMonth(),sel=isoD(TODAY),adding=false,err='',sOpen=false,fOpen=false;
+var onS=function(m){return items().some(function(x){return x.sem===m&&x.s<=TODAY&&x.e>=TODAY})},tab=onS('g')?'g':onS('n')?'n':hasG?'g':'n',flt='all',q='',vw='daftar',cy=TODAY.getFullYear(),cm=TODAY.getMonth(),sel=isoD(TODAY),adding=false,err='',sOpen=false,fOpen=false;
 function pool(){var a=items();if(tab==='saya')return a.filter(function(x){return x.own||(rem(x))});return a.filter(function(x){return x.sem===tab})}
 function match(x){return !q||x.t.toLowerCase().indexOf(q)>-1}
 function jump(){var p=pool(),t=TODAY,pick=null;
@@ -1404,9 +1413,10 @@ function empty(t,s){var c=el('div','mn-card');c.append(el('b','',t),el('div','mu
 function head(t,n){var h=el('h3','',t);if(n!=null)h.append(el('span','mu',' \u00b7 '+n));return h}
 /* ringkasan teratas */
 function drawHero(){
- heroBox.replaceChildren();var A=window.uasAuto&&window.uasAuto(),c=el('div','mn-card kj-hero');
- if(A){c.append(el('div','kj-big',(A.on?A.t+' berlangsung':'Menuju '+A.t)+' \u00b7 '+(A.on?(A.n?'sisa '+A.n+' hari':'berakhir hari ini'):'H-'+A.n)),el('div','mu',(A.on?dm(A.s)+' \u2013 '+dmy(A.f):'Mulai '+dmy(A.s)+(A.f>A.s?', selesai '+dmy(A.f):''))))}
- else c.append(el('div','kj-big','Tidak ada UAS terjadwal'),el('div','mu',window.__JD.items.length?'Semua UAS tahun akademik '+window.__JD.tahun+' sudah lewat.':'Jadwal belum bisa dimuat. Periksa koneksi internet.'));
+ heroBox.replaceChildren();var L=window.uasAll?window.uasAll():[],A=L[0],c=el('div','mn-card kj-hero');
+ if(A){var n=A.on?df(TODAY,A.f):df(TODAY,A.s);
+  c.append(el('div','kj-big',(A.on?A.t+' berlangsung \u00b7 '+(n?'sisa '+n+' hari':'berakhir hari ini'):'Berikutnya: '+A.t+' \u00b7 H-'+n)),el('div','mu',(A.on?dm(A.s)+' \u2013 '+dmy(A.f):'Mulai '+dmy(A.s)+(A.f>A.s?', selesai '+dmy(A.f):''))))}
+ else c.append(el('div','kj-big','Tidak ada jadwal mendatang'),el('div','mu',window.__JD.items.length?'Semua jadwal tahun akademik '+window.__JD.tahun+' sudah lewat.':'Jadwal belum bisa dimuat. Periksa koneksi internet.'));
  heroBox.append(c)}
 /* daftar */
 function sec(l){var on=l.filter(function(x){return st(x)==='on'}).sort(function(a,b){return a.e-b.e||a.s-b.s}),
@@ -1734,7 +1744,8 @@ apply();
 <script type="text/plain" data-boot>(function(){var box=document.getElementById('cd'),tm=0,its=[],qb=null;if(!box)return;
 function z(x){return String(x).padStart(2,'0')}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function icon(tg){var w=el(tg||'span','cdi');w.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9 3h6M5 5.5 3.5 7M19 5.5 20.5 7"/></svg>';return w}
+var CI={ujian:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M4 20h6"/>',tutorial:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',taps:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5"/>',nilai:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',registrasi:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6"/>'};
+function icon(tg,k){var w=el(tg||'span','cdi');w.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(CI[k]||'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9 3h6M5 5.5 3.5 7M19 5.5 20.5 7"/>')+'</svg>';return w}
 function tile(l,arr){var u=el('div','tu'),b=el('b','00');u.append(b,el('span','',l));arr.push(b);return u}
 function parts(ms){return [Math.floor(ms/864e5),Math.floor(ms%864e5/36e5),Math.floor(ms%36e5/6e4),Math.floor(ms%6e4/1e3)]}
 function paint(){var now=Date.now(),mn=1/0;for(var i=0;i<its.length;i++){var it=its[i],ms=it.T-now;if(ms<=0){render();return}
@@ -1746,14 +1757,14 @@ function paint(){var now=Date.now(),mn=1/0;for(var i=0;i<its.length;i++){var it=
 function render(){clearInterval(tm);its=[];qb=null;box.textContent='';
   var L=window.uasAll?window.uasAll():[],MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],f2=function(d){return d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear()};
   var c=el('div','cdb');
-  if(!L.length){var h=el('div','cdh');h.append(icon(),el('b','','UAS & Remedial'));c.append(h);var m0=el('div','cdm');m0.append(el('b','','Tidak ada UAS atau remedial terjadwal'),el('span','mu',window.__JD.items.length?'Semua jadwal tahun akademik '+window.__JD.tahun+' sudah lewat.':'Jadwal belum bisa dimuat. Periksa koneksi internet.'));c.append(m0);box.append(c);return}
-  L.forEach(function(A){var x=el('div','cdx'),t=el('div','cdt'),bd=el('span','',A.on?'Berlangsung':'Akan mulai');t.append(icon('i'),el('b','',A.t),bd);
+  if(!L.length){var h=el('div','cdh');h.append(icon(),el('b','','Jadwal terdekat'));c.append(h);var m0=el('div','cdm');m0.append(el('b','','Tidak ada jadwal mendatang'),el('span','mu',window.__JD.items.length?'Semua jadwal tahun akademik '+window.__JD.tahun+' sudah lewat.':'Jadwal belum bisa dimuat. Periksa koneksi internet.'));c.append(m0);box.append(c);return}
+  L.forEach(function(A){var x=el('div','cdx'),t=el('div','cdt'),bd=el('span','',A.on?'Berlangsung':'Akan datang');t.append(icon('i',A.k),el('b','',A.t),bd);
     var T=A.on?new Date(A.f.getFullYear(),A.f.getMonth(),A.f.getDate(),23,59,59,999).getTime():A.s.getTime(),nums=[];
     var g=el('div','tg');g.setAttribute('role','timer');g.setAttribute('aria-live','off');g.setAttribute('aria-label',A.t+(A.on?' berakhir dalam ':' dimulai dalam ')+Math.ceil((T-Date.now())/864e5)+' hari');
     g.append(tile('HARI',nums),tile('JAM',nums),tile('MNT',nums),tile('DTK',nums));
     var nf=el('div','cdn');nf.append(el('span','',A.on?'Berakhir':'Mulai'),el('b','',f2(A.on?A.f:A.s)));
     var v=el('div','cdv');v.append(g,nf);x.append(t,v);
-    var wm=el('div','cdw',(A.on?'Hari terakhir ujian. ':'Ujian dimulai kurang dari 24 jam lagi. ')+'Pastikan koneksi dan baterai aman.');wm.hidden=true;x.append(wm);
+    var wm=el('div','cdw',(A.on?'Hari terakhir ujian. Pastikan koneksi dan baterai aman.':A.k==='ujian'?'Ujian dimulai kurang dari 24 jam lagi. Pastikan koneksi dan baterai aman.':'Dimulai kurang dari 24 jam lagi.'));wm.hidden=true;x.append(wm);
     c.append(x);its.push({T:T,S:A.s.getTime(),n:nums,x:x,on:A.on,g:g,w:wm,bd:bd})});
   box.append(c);paint();tm=setInterval(paint,1000)}
 render();document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
