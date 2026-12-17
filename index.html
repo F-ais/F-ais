@@ -799,6 +799,16 @@ body.qz #hd#hd .tbx .fsg button,body.exm #hd#hd .tbx .fsg button{color:var(--ac)
 .psm ol{list-style:none;margin:14px 0;padding:0}.psm li{display:flex;gap:12px;margin-bottom:14px}
 .psm-n{flex:none;width:32px;height:32px;border-radius:9px;background:var(--ac);color:var(--onac);display:grid;place-items:center;font-weight:700}
 .psm-c{display:inline-block;white-space:pre;margin-top:8px;padding:8px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--anb);font-weight:650;font-size:.9rem}
+/* header beranda terang, mengikuti tema */
+body:not(.qz):not(.exm) #hd#hd{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-bottom:4px solid var(--hi,#ffc53d)}
+body:not(.qz):not(.exm) #hd#hd .ttl b{color:var(--ac)}
+body:not(.qz):not(.exm) #hd#hd .ttl .mu{color:var(--mu)}
+body:not(.qz):not(.exm) #hd#hd .mk{background:transparent;padding:0}
+:root[data-theme="dark"] #hd#hd .mk{background:#fff!important;padding:4px!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hd#hd .mk{background:#fff!important;padding:4px!important}}
+body:not(.qz):not(.exm) #hd#hd .tbx .stg{background:var(--card)!important;color:var(--ac)!important;border:1.5px solid var(--bd)!important}
+body:not(.qz):not(.exm) #hd#hd .ic{background:var(--card)!important;color:var(--ac)!important;border-color:var(--bd)!important}
+body:not(.qz):not(.exm) #hd#hd :focus-visible{outline-color:var(--ac)}
 /* toolbar bawah melayang */
 .tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;padding:5px 6px;border:1px solid var(--bd);border-radius:28px;box-shadow:0 10px 30px -10px rgba(15,23,60,.35)}
 .tabbar button{border-radius:22px;min-width:0}
