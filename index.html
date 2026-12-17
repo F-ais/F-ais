@@ -753,6 +753,15 @@ div.a11y-row{cursor:default}
 #hd#hd .tbx .fsg button,#hd#hd .tbx .stg{color:#1f348f!important;background:transparent!important;border-color:#dde2f2!important;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;font-weight:800}
 #hd#hd .tbx .fsg button:disabled{opacity:.4}
 @media (max-width:480px){main{padding:10px 10px 32px}#hd{padding:12px;border-radius:16px}}
+/* toolbar bawah melayang */
+.tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;padding:5px 6px;border:1px solid var(--bd);border-radius:28px;box-shadow:0 10px 30px -10px rgba(15,23,60,.35)}
+.tabbar button{border-radius:22px;min-width:0}
+.tabbar button.on{background:var(--anb)}
+.tabbar button.on .ti{background:transparent}
+body:not(.qz) main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.mn-sheet{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.wa-fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+@media (orientation:landscape) and (max-height:520px){.wa-fab{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap"></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
 <style>@keyframes spl{from{transform:translateX(-100%)}to{transform:translateX(230%)}}#splb.ind{width:45%!important;transition:none!important;animation:spl 1.1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#spl,#splb{transition:none!important;animation:none!important}}</style>
 <script>(()=>{const o=document.getElementById('spl'),t=document.getElementById('splt'),b=document.getElementById('splb'),MIN=3000,MAX=5000;
