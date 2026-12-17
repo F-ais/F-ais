@@ -724,7 +724,31 @@ div.a11y-row{cursor:default}
 :root[data-rm] .wa-fab:active{transform:none}
 @media (orientation:landscape) and (max-height:520px){.wa-fab{bottom:calc(60px + env(safe-area-inset-bottom,0px));width:42px;height:42px}}
 #lp main{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
-</style></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
+
+/* ===== Revisi tampilan (hapus blok ini untuk kembali ke tampilan lama) ===== */
+:root{--bg:#f4f6fc;--card:#fff;--tx:#16204a;--mu:#545e82;--bd:#dde2f2;--ac:#2743b8;--anb:#e8ecfd;--onac:#fff;--hi:#ffc53d;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:var(--sans);--sh:0 10px 28px -18px rgba(39,67,184,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1122;--card:#161b31;--tx:#e9ecfa;--mu:#a0a9cc;--bd:#2a3254;--ac:#93a8ff;--anb:#222b52;--onac:#0d1438;--sh:none}}
+:root[data-theme="dark"]{--bg:#0d1122;--card:#161b31;--tx:#e9ecfa;--mu:#a0a9cc;--bd:#2a3254;--ac:#93a8ff;--anb:#222b52;--onac:#0d1438;--sh:none}
+#hd{background:#1f348f;color:#fff;padding:14px 16px;border-radius:20px;border-bottom:4px solid var(--hi)}
+#hd .ttl b{font-size:1.2rem}#hd .mu{color:#d5dcff}
+#hd .ic,#hd .fsg,#hd .btn.g{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.35);color:#fff}
+#hd .fsg button{color:#fff;border-color:rgba(255,255,255,.35)}
+#hd :focus-visible{outline-color:var(--hi)}
+.card{border-radius:20px}
+.sl{gap:10px}
+.sr{border-radius:14px;border-width:1px;padding:14px;flex-wrap:wrap;row-gap:4px;box-shadow:var(--sh)}
+.sr .sc{background:var(--anb);border-radius:8px;padding:4px 8px;text-align:center}
+.sr .sn{font-weight:650;min-width:9em}
+.sr.on .sc{background:var(--hi);color:#1b2350;opacity:1}
+.spt{height:7px}
+.stem{font-size:1.08rem;font-weight:500}
+.opt{border-radius:14px;padding:14px}
+.opt b{border-radius:50%}
+.btn{border-radius:14px}
+.tmbar{border-radius:14px}
+.pem{border-left:0;border-top:3px solid var(--hi);border-radius:14px}
+@media (max-width:480px){main{padding:10px 10px 32px}#hd{padding:12px;border-radius:16px}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap"></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
 <style>@keyframes spl{from{transform:translateX(-100%)}to{transform:translateX(230%)}}#splb.ind{width:45%!important;transition:none!important;animation:spl 1.1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#spl,#splb{transition:none!important;animation:none!important}}</style>
 <script>(()=>{const o=document.getElementById('spl'),t=document.getElementById('splt'),b=document.getElementById('splb'),MIN=3000,MAX=5000;
 let id,fd,tk,lock=false,fin=false,ready=false,minOk=false,p=0;
