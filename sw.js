@@ -1,14 +1,17 @@
 /* Service worker Latihan Soal UAS.
-   - Shell (index.html, catalog.json, manifest): jaringan dulu, cache sebagai cadangan offline.
+   - Shell (index.html, login.js, catalog.json, jadwal.json, manifest): jaringan dulu,
+     cache sebagai cadangan offline. Jika jaringan lambat (4 detik) dan sudah ada salinan
+     tersimpan, salinan itu dipakai lebih dulu dan versi terbaru tetap diunduh di latar belakang.
    - data/*.json dan img/*.webp: cache dulu. Alamatnya memuat versi (?v=) atau hash,
      jadi isi baru otomatis diambil saat versi di catalog.json dinaikkan.
-   - Naikkan VERSION hanya jika sw.js atau kerangka aplikasi berubah dan kamu ingin
-     banner "Versi baru tersedia" muncul di pengguna. */
-const VERSION = 'v8';
+   - Naikkan VERSION hanya jika sw.js atau daftar SHELL berubah dan kamu ingin banner
+     "Versi baru tersedia" muncul di pengguna. Perubahan index.html saja tidak perlu menaikkan
+     VERSION, karena index.html selalu diambil dari jaringan lebih dulu. */
+const VERSION = 'v9';
 const SDK = ['app', 'auth', 'firestore'].map(n => 'https://www.gstatic.com/firebasejs/13.5.0/firebase-' + n + '.js');
 const CACHE = 'soal-uas-' + VERSION;
 const SCOPE = self.registration.scope;
-const SHELL = ['index.html', 'login.js', 'catalog.json', 'jadwal.json', 'manifest.webmanifest', 'pgsd-logo-simbol.png', 'pgsd-icon-192.png', 'pgsd-icon-512.png', 'pgsd-apple-touch-icon.png'];
+const SHELL = ['index.html', 'login.js', 'catalog.json', 'jadwal.json', 'manifest.webmanifest', 'pgsd-logo-simbol.png', 'pgsd-logo-horizontal.png', 'pgsd-favicon-32.png', 'pgsd-icon-192.png', 'pgsd-icon-512.png', 'pgsd-apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -34,13 +37,27 @@ self.addEventListener('message', e => {
   if (e.data === 'SKIP_WAITING') self.skipWaiting();
 });
 
-async function networkFirst(key) {
+// Batas tunggu jaringan sebelum salinan tersimpan dipakai (hanya bila salinan itu ada).
+const NET_WAIT = 4000;
+
+async function networkFirst(key, e) {
   const c = await caches.open(CACHE);
-  try {
-    const r = await fetch(key, { cache: 'no-cache' });
-    if (r.ok) { c.put(key, r.clone()); return r; }
-  } catch (err) {}
-  return (await c.match(key)) || Response.error();
+  const hit = await c.match(key);
+  const net = fetch(key, { cache: 'no-cache' }).then(r => {
+    if (!r.ok) throw new Error(String(r.status));
+    c.put(key, r.clone());
+    return r;
+  });
+  if (!hit) return net.catch(() => Response.error());
+  // Biarkan unduhan lanjut di latar belakang walau salinan tersimpan sudah dipakai.
+  e.waitUntil(net.catch(() => {}));
+  let timer;
+  const r = await Promise.race([
+    net.catch(() => null),
+    new Promise(res => { timer = setTimeout(res, NET_WAIT, null); })
+  ]);
+  clearTimeout(timer);
+  return r || hit;
 }
 
 async function cacheFirst(req) {
@@ -71,8 +88,8 @@ self.addEventListener('fetch', e => {
   if (SDK.includes(u.href)) { e.respondWith(cacheFirst(req)); return; }
   if (u.origin !== location.origin || !u.href.startsWith(SCOPE)) return;
   const rel = u.href.slice(SCOPE.length).split(/[?#]/)[0];
-  if (req.mode === 'navigate' && (rel === '' || rel === 'index.html')) { e.respondWith(networkFirst(SCOPE + 'index.html')); return; }
-  if (['index.html', 'login.js', 'catalog.json', 'jadwal.json', 'manifest.webmanifest'].includes(rel)) { e.respondWith(networkFirst(SCOPE + rel)); return; }
+  if (req.mode === 'navigate' && (rel === '' || rel === 'index.html')) { e.respondWith(networkFirst(SCOPE + 'index.html', e)); return; }
+  if (['index.html', 'login.js', 'catalog.json', 'jadwal.json', 'manifest.webmanifest'].includes(rel)) { e.respondWith(networkFirst(SCOPE + rel, e)); return; }
   if (rel === 'sw.js' || rel === 'upload.html') return;
   e.respondWith(cacheFirst(req));
 });
