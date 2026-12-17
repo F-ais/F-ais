@@ -1497,7 +1497,7 @@ function viewTentang(w){
   var pf=el('div','set-pf'),av=el('span','set-av',(us.displayName||us.email).charAt(0).toUpperCase()),id=el('span','set-id');av.setAttribute('aria-hidden','true');
   id.append(el('b','',us.displayName||us.email.split('@')[0]),el('span','mu',us.email));pf.append(av,id,el('span','set-tag',adm?'Admin':'Pengguna'));ak.append(pf);
   var bt=el('div','set-bt'),kl=el('button','mn-btn','Keluar');kl.type='button';kl.onclick=function(){if(confirm('Keluar dari akun ini?'))window.LOGIN.keluar()};
-  if(adm){var kp=el('button','mn-btn pri','Kelola pengguna');kp.type='button';kp.onclick=function(){window.LOGIN.kelolaPengguna()};bt.append(kp)}
+  if(adm){var kp=el('button','mn-btn pri','Kelola pengguna');kp.type='button';kp.onclick=function(){window.LOGIN.kelolaPengguna()};var up=el('button','mn-btn','Unggah soal');up.type='button';up.onclick=function(){window.open('upload.html','_blank','noopener')};bt.append(kp,up)}
   bt.append(kl);ak.append(bt);
   var ico={t:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/>',d:'<path d="M12 4v11m-4-4 4 4 4-4M5 20h14"/>',b:'<circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="m8.3 11 6.4-4M8.3 13l6.4 4"/>',s:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>',i:'<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.1"/>'};
   var lipat=function(d,k,judul,ket,isiEl){var m=d.querySelector('summary'),c=el('span','set-ic'),tx=el('span','set-id');c.setAttribute('aria-hidden','true');c.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ico[k]+'</svg>';

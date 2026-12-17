@@ -1,49 +1,286 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Unggah soal (admin)</title>
-<style>body{font:1rem/1.5 system-ui,sans-serif;max-width:480px;margin:0 auto;padding:20px}button,input{font:inherit;width:100%;padding:12px;margin-top:10px}pre{white-space:pre-wrap;font-size:.85rem}</style></head><body>
-<h1>Unggah soal</h1>
-<button id="m">1. Masuk sebagai admin</button>
-<button id="u" disabled>2. Unggah semua soal dari repositori</button>
-<p>Untuk memperbarui soal nanti (setelah folder data dihapus), pilih filenya di sini. Naikkan dulu "v" di catalog.json.</p>
-<input id="f" type="file" accept=".json" multiple disabled>
-<pre id="log"></pre>
+<style>
+:root{--bg:#f2f5fa;--card:#fff;--tx:#172033;--mu:#5b6478;--bd:#d9dfe8;--ac:#0b5cc7;--on:#fff;--er:#b42318;--wr:#9a5b00;--ok:#067647;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#171b22;--tx:#e9edf4;--mu:#98a2b5;--bd:#2b323d;--ac:#8ab8ff;--on:#0e1116;--er:#ff8b7f;--wr:#f5c26b;--ok:#6ee7a8;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.5 system-ui,sans-serif}main{max-width:600px;margin:auto;padding:16px 16px 48px}
+h1{font-size:1.35rem;margin:.2em 0}.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:12px;overflow-wrap:anywhere}.mu{color:var(--mu);font-size:.88rem}
+button,input{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px}
+input[type=file]{width:100%;box-sizing:border-box;margin-top:8px}.r{display:flex;gap:8px;margin-top:10px}.r button{flex:1}
+.p{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}button:disabled{opacity:.5}
+ol{margin:.4em 0 0;padding-left:1.2em}.m{margin:.3em 0 0;font-size:.9rem}.e{color:var(--er)}.w{color:var(--wr)}.i{color:var(--mu)}
+.t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.t span{font-size:.8rem;color:var(--mu);text-align:right}
+label.cb{display:flex;gap:10px;align-items:flex-start;margin-top:6px}label.cb input{min-height:0;width:20px;height:20px;margin-top:3px;flex:none}
+pre{white-space:pre-wrap;font:inherit;font-size:.88rem;margin:12px 0 0}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Unggah soal &amp; ringkasan</h1>
+<p id="info" class="mu" role="status">Memuat…</p>
+<div class="r"><button id="masuk" class="p" hidden>Masuk dengan Google</button></div>
+<div id="panel" hidden>
+  <div class="c"><b>Sebelum mengunggah</b>
+    <ol class="mu">
+      <li>Periksa berkas di komputer dengan <code>periksa_katalog.py</code>.</li>
+      <li>Jika isi soal berubah, naikkan <code>v</code> mata kuliah itu di <code>catalog.json</code> lalu deploy ke GitHub. Tanpa itu, perangkat yang sudah menyimpan soal lama tidak ikut memperbarui.</li>
+      <li>Jika ada gambar baru, deploy folder <code>img/</code> lebih dulu.</li>
+    </ol></div>
+  <div class="c"><b>Pilih berkas</b>
+    <p class="mu" style="margin:.3em 0 0">Berkas soal (folder <code>data</code>) dan ringkasan (folder <code>ringkasan</code>) boleh dipilih bertahap. Nama berkas harus sama dengan id di <code>catalog.json</code>.</p>
+    <input id="f" type="file" accept=".json,application/json" multiple aria-label="Pilih berkas soal atau ringkasan (.json)">
+    <div class="r"><button id="kosong" type="button">Kosongkan pilihan</button></div></div>
+  <div id="laporan" aria-live="polite"></div>
+  <div class="c" id="aksi" hidden>
+    <label class="cb" id="lw" hidden><input type="checkbox" id="ok"><span>Saya sudah membaca peringatan di atas dan tetap ingin mengunggah.</span></label>
+    <div class="r"><button id="unggah" class="p" type="button" disabled>Unduh cadangan lalu unggah</button></div>
+    <p class="mu" id="ket" style="margin:.5em 0 0"></p></div>
+  <div class="c"><b>Pulihkan dari cadangan</b>
+    <p class="mu" style="margin:.3em 0 0">Pilih berkas <code>cadangan-soal-….json</code> yang diunduh otomatis sebelum unggahan. Data di database akan dikembalikan ke isi cadangan itu.</p>
+    <input id="pf" type="file" accept=".json,application/json" aria-label="Pilih berkas cadangan">
+    <div class="r"><button id="pulih" type="button" disabled>Pulihkan</button></div></div>
+  <pre id="log" role="log" aria-live="polite"></pre>
+</div>
+</main>
 <script type="module">
 import { ADMIN, auth, db, masuk } from './login.js';
-import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
-import { doc, setDoc } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
-const $ = id => document.getElementById(id), tulis = t => $('log').textContent += t + '\n';
-const ambil = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); };
-const katalog = async () => JSON.parse(await ambil('catalog.json'));
-const simpan = async (id, v, teks) => { JSON.parse(teks); await setDoc(doc(db, 'soal', id), { v, json: teks }); tulis('✓ ' + id); };
-onAuthStateChanged(auth, x => {
-  const ok = !!x && x.email === ADMIN;
-  $('u').disabled = $('f').disabled = !ok;
-  if (x) tulis(ok ? 'Masuk sebagai admin.' : x.email + ' bukan admin.');
-  if (x && !ok) signOut(auth);
-});
-$('m').onclick = () => masuk().catch(e => tulis('Login gagal: ' + e.code));
-$('u').onclick = async () => {
-  $('u').disabled = true;
-  try {
-    for (const s of (await katalog()).subjects) {
-      await simpan(s.id, s.v, await ambil(s.file));
-      await simpan('ring_' + s.id, s.v, await ambil('ringkasan/' + s.id + '.json'));
+import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
+import { doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
+
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const tulis = t => { $('log').textContent += t + '\n'; };
+const MAKS = 12; // batas baris pesan per jenis agar laporan tetap ringkas
+
+let pilihan = [];  // {nama, jenis, teks}
+let hasil = [];    // hasil pemeriksaan tiap berkas
+let sibuk = false;
+
+/* ---------- pemeriksaan ---------- */
+function ringkasKumpul(daftar) {
+  const out = daftar.slice(0, MAKS);
+  if (daftar.length > MAKS) out.push('… dan ' + (daftar.length - MAKS) + ' lagi.');
+  return out;
+}
+
+function cekSoal(data, s, r) {
+  const err = [], nomor = [], gambar = new Set();
+  let tanpaPem = 0;
+  data.forEach((q, i) => {
+    const tag = 'Soal ke-' + (i + 1);
+    if (!q || typeof q !== 'object') { err.push(tag + ': bukan objek.'); return; }
+    if (q.n == null) err.push(tag + ': field "n" tidak ada.'); else nomor.push(q.n);
+    const parts = Array.isArray(q.parts) ? q.parts : [];
+    const teks = String(q.stem || '').trim() || q.img || parts.some(x => Array.isArray(x) && x.length > 1 && (x[0] === 't' || x[0] === 'c') && String(x[1]).trim());
+    if (!teks) err.push(tag + ' (no. ' + q.n + '): soal kosong, tanpa teks maupun gambar.');
+    parts.forEach(x => { if (Array.isArray(x) && x[0] === 'c' && x[1]) gambar.add(String(x[1])); });
+    if (q.img) gambar.add(String(q.img));
+    if (!q.kind) err.push(tag + ' (no. ' + q.n + '): field "kind" tidak ada.');
+    const opts = Array.isArray(q.opts) ? q.opts : [];
+    opts.forEach(o => {
+      if (!Array.isArray(o) || o.length < 2 || (!String(o[1]).trim() && !(o.length > 2 && o[2]))) err.push(tag + ' (no. ' + q.n + '): opsi ' + ((Array.isArray(o) && o[0]) || '?') + ' kosong.');
+      else if (o.length > 2 && o[2]) gambar.add(String(o[2]));
+    });
+    const key = q.key, kunci = Array.isArray(key) ? key : (key ? [key] : []);
+    if (!kunci.length) err.push(tag + ' (no. ' + q.n + '): kunci jawaban kosong.');
+    else if (opts.length) {
+      const id = new Set(opts.filter(Array.isArray).map(o => String(o[0])));
+      const salah = kunci.filter(k => !id.has(String(k)));
+      if (salah.length) err.push(tag + ' (no. ' + q.n + '): kunci ' + salah.join(', ') + ' tidak ada di pilihan.');
     }
-    tulis('SELESAI. Semua soal dan ringkasan sudah di Firestore.');
-  } catch (e) { tulis('GAGAL: ' + e.message); }
-  $('u').disabled = false;
-};
+    if (!q.pem) tanpaPem++;
+  });
+  const dup = [...new Set(nomor.filter((x, i) => nomor.indexOf(x) !== i))];
+  if (dup.length) err.push('Nomor soal ganda: ' + dup.join(', ') + '.');
+  r.err.push(...ringkasKumpul(err));
+  if (data.length !== s.n) r.warn.push('Berkas berisi ' + data.length + ' soal, catalog.json menulis n=' + s.n + '. Perbarui n (dan ns) di catalog.json.');
+  else if (Array.isArray(s.ns) && JSON.stringify([...nomor].sort((a, b) => a - b)) !== JSON.stringify(s.ns)) r.warn.push('Nomor soal tidak sama dengan ns di catalog.json. Periksa apakah ns masih benar.');
+  if (tanpaPem) r.warn.push(tanpaPem + ' soal tanpa pembahasan (pem).');
+  r.gambar = [...gambar];
+}
+
+function cekRingkasan(j, r) {
+  if (!j || typeof j !== 'object' || Array.isArray(j)) { r.err.push('Ringkasan harus berupa objek JSON per modul.'); return; }
+  const judul = j.judul && typeof j.judul === 'object' ? j.judul : null;
+  if (j.judul != null && !judul) r.err.push('Field "judul" harus berupa objek (nomor modul → judul).');
+  const modul = Object.keys(j).filter(k => k !== 'judul');
+  if (!modul.length) { r.err.push('Tidak ada modul di dalam ringkasan.'); return; }
+  const err = [];
+  modul.forEach(k => {
+    const a = j[k];
+    if (!Array.isArray(a) || !a.length) err.push('Modul ' + k + ': isi harus daftar poin yang tidak kosong.');
+    else if (a.some(x => typeof x !== 'string' || !x.trim())) err.push('Modul ' + k + ': ada poin kosong atau bukan teks.');
+    if (judul && !judul[k]) r.warn.push('Modul ' + k + ' belum punya judul.');
+  });
+  r.err.push(...ringkasKumpul(err));
+}
+
+function bandingSoal(lamaTeks, baruData, r) {
+  let lama;
+  try { lama = JSON.parse(lamaTeks).data; } catch (e) { r.warn.push('Data lama di database tidak bisa dibaca, perbandingan dilewati.'); return; }
+  if (!Array.isArray(lama)) return;
+  const peta = a => new Map(a.map(q => [q && q.n, JSON.stringify(q)]));
+  const a = peta(lama), b = peta(baruData);
+  const tambah = [...b.keys()].filter(k => !a.has(k)).length, hapus = [...a.keys()].filter(k => !b.has(k)).length;
+  const ubah = [...b.keys()].filter(k => a.has(k) && a.get(k) !== b.get(k)).length;
+  r.sama = !tambah && !hapus && !ubah;
+  r.info.push('Di database sekarang ' + lama.length + ' soal → berkas ini ' + baruData.length + ' soal. Ditambah ' + tambah + ', dihapus ' + hapus + ', diubah ' + ubah + '.');
+  if (hapus) r.warn.push(hapus + ' soal akan terhapus dari database.');
+}
+
+function bandingRingkasan(lamaTeks, baru, r) {
+  let lama;
+  try { lama = JSON.parse(lamaTeks); } catch (e) { r.warn.push('Data lama di database tidak bisa dibaca, perbandingan dilewati.'); return; }
+  const kunci = new Set([...Object.keys(lama), ...Object.keys(baru)]);
+  let tambah = 0, hapus = 0, ubah = 0;
+  kunci.forEach(k => { const x = JSON.stringify(lama[k]), y = JSON.stringify(baru[k]); if (x === undefined) tambah++; else if (y === undefined) hapus++; else if (x !== y) ubah++; });
+  r.sama = !tambah && !hapus && !ubah;
+  r.info.push('Bagian ringkasan: ditambah ' + tambah + ', dihapus ' + hapus + ', diubah ' + ubah + '.');
+  if (hapus) r.warn.push(hapus + ' bagian ringkasan akan terhapus dari database.');
+}
+
+async function adaGambar(path) {
+  try { const x = await fetch(path, { method: 'HEAD', cache: 'no-store' }); return x.ok; } catch (e) { return false; }
+}
+
+async function periksaGambar(r) {
+  const daftar = (r.gambar || []).filter(g => !/^(https?:|data:)/i.test(g));
+  const hilang = [];
+  let i = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (i < daftar.length) { const g = daftar[i++]; if (!(await adaGambar(g))) hilang.push(g); }
+  }));
+  if (hilang.length) r.err.push(...ringkasKumpul(hilang.sort().map(g => 'Gambar belum ada di situs (deploy dulu): ' + g)));
+}
+
+async function periksa(p, cat) {
+  const r = { nama: p.nama, err: [], warn: [], info: [], teks: p.teks };
+  const id = p.nama.replace(/\.json$/i, '');
+  const s = cat.subjects.find(x => x.id === id);
+  if (!s) { r.err.push('Nama berkas tidak ada di catalog.json (id "' + id + '").'); return r; }
+  let j;
+  try { j = JSON.parse(p.teks); } catch (e) { r.err.push('Bukan JSON yang valid: ' + e.message); return r; }
+  const soal = Array.isArray(j && j.data);
+  r.jenis = soal ? 'Soal' : 'Ringkasan'; r.docId = soal ? id : 'ring_' + id; r.v = s.v;
+  if (soal) cekSoal(j.data, s, r); else cekRingkasan(j, r);
+  if (soal && !r.err.length) await periksaGambar(r);
+  if (r.err.length) return r;
+  let lama = null;
+  try { const sn = await getDoc(doc(db, 'soal', r.docId)); if (sn.exists()) lama = sn.data(); }
+  catch (e) { r.warn.push('Data lama di database tidak bisa dibaca (' + (e.code || e.message) + '), perbandingan dan cadangan dilewati.'); }
+  if (!lama) { r.info.push('Belum ada di database: ini unggahan baru (v=' + s.v + ').'); return r; }
+  r.lama = lama;
+  if (soal) bandingSoal(lama.json, j.data, r); else bandingRingkasan(lama.json, j, r);
+  if (r.sama && lama.v === s.v) r.info.push('Sama persis dengan database, tidak perlu diunggah.');
+  else if (lama.v === s.v) r.warn.push('Versi (v=' + s.v + ') sama dengan di database. Perangkat yang sudah menyimpan data ini tidak akan memuat perubahan. Naikkan v di catalog.json, deploy, lalu muat ulang halaman ini.');
+  else if (lama.v > s.v) r.warn.push('v di catalog.json (' + s.v + ') lebih kecil dari di database (' + lama.v + '). Pastikan catalog.json yang tayang sudah terbaru.');
+  else r.info.push('Versi naik: v=' + lama.v + ' → v=' + s.v + '.');
+  return r;
+}
+
+/* ---------- tampilan ---------- */
+const perluUnggah = r => !r.err.length && !(r.sama && r.lama && r.lama.v === r.v);
+
+function gambar() {
+  const box = $('laporan'); box.replaceChildren();
+  let siap = 0, rusak = 0, peringatan = 0;
+  hasil.forEach(r => {
+    const c = el('div', 'c'), t = el('div', 't');
+    t.append(el('b', '', r.nama), el('span', '', r.jenis ? r.jenis + ' → ' + r.docId : 'tidak dikenali'));
+    c.append(t);
+    r.err.forEach(x => c.append(el('p', 'm e', '✗ ' + x)));
+    r.warn.forEach(x => c.append(el('p', 'm w', '! ' + x)));
+    r.info.forEach(x => c.append(el('p', 'm i', '• ' + x)));
+    if (r.err.length) rusak++; else if (perluUnggah(r)) siap++;
+    peringatan += r.warn.length;
+    box.append(c);
+  });
+  const ada = hasil.length > 0;
+  $('aksi').hidden = !ada;
+  $('lw').hidden = !peringatan;
+  if (!peringatan) $('ok').checked = false;
+  $('unggah').disabled = !(ada && !rusak && siap > 0 && (!peringatan || $('ok').checked) && !sibuk);
+  $('ket').textContent = !ada ? '' : rusak ? rusak + ' berkas masih punya error. Perbaiki lalu pilih ulang.' : siap ? siap + ' berkas siap diunggah.' : 'Tidak ada yang perlu diunggah.';
+}
+
+async function proses() {
+  $('info').textContent = 'Memeriksa berkas…';
+  try {
+    const cat = await (await fetch('catalog.json', { cache: 'no-store' })).json();
+    hasil = [];
+    for (const p of pilihan) hasil.push(await periksa(p, cat));
+    $('info').textContent = 'Masuk sebagai admin.';
+  } catch (e) { $('info').textContent = 'Gagal memeriksa: ' + (e.message || e); }
+  gambar();
+}
+
+/* ---------- unggah, cadangan, pemulihan ---------- */
+function unduh(nama, isi) {
+  const u = URL.createObjectURL(new Blob([isi], { type: 'application/json' }));
+  const a = el('a'); a.href = u; a.download = nama; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+const stempel = () => new Date().toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', '-');
+
+async function unggah() {
+  sibuk = true; $('unggah').disabled = true;
+  try {
+    const kerja = hasil.filter(perluUnggah);
+    const lama = {};
+    kerja.forEach(r => { if (r.lama) lama[r.docId] = { v: r.lama.v, json: r.lama.json }; });
+    if (Object.keys(lama).length) {
+      unduh('cadangan-soal-' + stempel() + '.json', JSON.stringify({ dibuat: new Date().toISOString(), docs: lama }));
+      tulis('Cadangan data lama diunduh (' + Object.keys(lama).length + ' dokumen). Simpan berkasnya.');
+    }
+    for (const r of kerja) {
+      const ref = doc(db, 'soal', r.docId);
+      await setDoc(ref, { v: r.v, json: r.teks });
+      const cek = (await getDoc(ref)).data();
+      if (!cek || cek.json !== r.teks || cek.v !== r.v) throw new Error(r.docId + ' tersimpan tetapi isinya tidak cocok saat dibaca ulang');
+      tulis('✓ ' + r.docId + ' (v=' + r.v + ')');
+    }
+    tulis('SELESAI. Muat ulang aplikasi untuk melihat hasilnya.');
+    pilihan = []; hasil = []; $('f').value = '';
+  } catch (e) { tulis('GAGAL: ' + (e.code === 'permission-denied' ? 'ditolak database, periksa Rules Firestore.' : (e.message || e))); }
+  sibuk = false; gambar();
+}
+
+async function pulihkan() {
+  const f = $('pf').files[0]; if (!f) return;
+  try {
+    const b = JSON.parse(await f.text()), ids = Object.keys(b.docs || {});
+    if (!ids.length) throw new Error('Berkas cadangan kosong atau formatnya tidak dikenal.');
+    if (!confirm('Kembalikan ' + ids.length + ' dokumen ke isi cadangan (' + (b.dibuat || '').slice(0, 10) + ')? Data sekarang akan ditimpa.')) return;
+    $('pulih').disabled = true;
+    for (const id of ids) {
+      const d = b.docs[id];
+      if (!d || typeof d.json !== 'string') throw new Error(id + ': data cadangan rusak');
+      JSON.parse(d.json);
+      await setDoc(doc(db, 'soal', id), { v: d.v, json: d.json });
+      tulis('✓ dipulihkan: ' + id + ' (v=' + d.v + ')');
+    }
+    tulis('SELESAI. Samakan juga v di catalog.json dengan versi cadangan jika perlu.');
+  } catch (e) { tulis('GAGAL memulihkan: ' + (e.message || e)); }
+  $('pf').value = ''; $('pulih').disabled = true;
+}
+
 $('f').onchange = async () => {
-  try {
-    const c = await katalog();
-    for (const f of $('f').files) {
-      const teks = await f.text(), nama = f.name.replace(/\.json$/i, ''), s = c.subjects.find(x => x.id === nama);
-      if (!s) { tulis('Dilewati (tidak ada di katalog): ' + f.name); continue; }
-      await simpan(Array.isArray(JSON.parse(teks).data) ? nama : 'ring_' + nama, s.v, teks);
-    }
-    tulis('SELESAI.');
-  } catch (e) { tulis('GAGAL: ' + e.message); }
-  $('f').value = '';
+  for (const f of $('f').files) {
+    const teks = await f.text(); let jenis = 'x';
+    try { jenis = Array.isArray(JSON.parse(teks).data) ? 'soal' : 'ring'; } catch (e) {}
+    pilihan = pilihan.filter(p => !(p.nama === f.name && p.jenis === jenis));
+    pilihan.push({ nama: f.name, jenis, teks });
+  }
+  $('f').value = ''; await proses();
 };
+$('kosong').onclick = () => { pilihan = []; hasil = []; $('f').value = ''; gambar(); };
+$('ok').onchange = gambar;
+$('unggah').onclick = unggah;
+$('pf').onchange = () => { $('pulih').disabled = !$('pf').files.length; };
+$('pulih').onclick = pulihkan;
+$('masuk').onclick = () => masuk().catch(e => { $('info').textContent = 'Login gagal (' + e.code + '). Izinkan pop-up lalu coba lagi.'; });
+
+onAuthStateChanged(auth, x => {
+  const admin = !!x && x.email === ADMIN;
+  $('panel').hidden = !admin; $('masuk').hidden = admin;
+  $('info').textContent = admin ? 'Masuk sebagai admin.' : x ? x.email + ' bukan admin, halaman ini hanya untuk admin.' : 'Masuk dengan akun admin untuk melanjutkan.';
+});
 </script></body></html>
