@@ -11,14 +11,17 @@ tbh.prepend(pb);addEventListener('appinstalled',function(){pb.remove()});
 pb.onclick=function(){
  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),andr=/Android/i.test(ua);
  var L=ios?[['Buka menu Bagikan','Di Safari, ketuk tombol Bagikan.'],['Pilih Tambah ke Layar Utama','Lalu ketuk Tambah.']]:andr?[['Ketuk menu browser','Di Chrome, ketuk ikon titik tiga di kanan atas.'],['Pilih Instal aplikasi','Atau Tambahkan ke layar utama, lalu ketuk Instal.']]:[['Buka di Chrome atau Edge','Klik ikon pasang di ujung kanan bilah alamat.'],['Konfirmasi','Klik Instal.']];
- var M=$('div','mdl'),bx=$('div','box'),ol=$('ol'),no=$('button','btn g','Tutup');M.setAttribute('role','dialog');M.setAttribute('aria-modal','true');M.setAttribute('aria-label','Pasang aplikasi di HP');
- bx.style.cssText='max-height:80vh;overflow-y:auto;text-align:left';ol.style.paddingLeft='1.3em';
- L.forEach(function(x){var li=$('li');li.style.marginBottom='10px';li.append($('b','',x[0]),$('div','mu',x[1]));ol.append(li)});
- bx.append($('h2','','Pasang aplikasi di HP'),ol);
+ var M=$('div','mdl'),bx=$('div','box psm'),ol=$('ol'),no=$('button','psm-x','\u00d7');M.setAttribute('role','dialog');M.setAttribute('aria-modal','true');M.setAttribute('aria-label','Install aplikasi di HP');
+ bx.style.cssText='max-height:80vh;overflow-y:auto;text-align:left';
+ no.type='button';no.setAttribute('aria-label','Tutup');
+ var hd=$('div','psm-h'),ik=$('span','psm-i'),tx=$('div');ik.innerHTML=pb.innerHTML;
+ tx.append($('h2','','Install aplikasi di HP'),$('div','mu',ios?'Tambahkan ke layar utama dari Safari':andr?'Tambahkan ke layar utama dari Chrome':'Pasang dari Chrome atau Edge'));hd.append(ik,tx,no);
+ L.forEach(function(x,i){var li=$('li'),d=$('div');d.append($('b','',x[0]),$('div','mu',x[1]));if(i===1&&(ios||andr))d.append($('span','psm-c','+  '+(ios?'Tambah ke Layar Utama':'Tambahkan ke layar utama')));li.append($('span','psm-n',String(i+1)),d);ol.append(li)});
+ bx.append(hd,ol);
  var tutup=function(){M.remove();document.removeEventListener('keydown',esc);pb.focus()},esc=function(ev){if(ev.key==='Escape')tutup()};
  if(window.__bip){var y=$('button','btn','Pasang sekarang');y.type='button';y.style.cssText='display:block;width:100%;margin-bottom:8px';y.onclick=function(){var e=window.__bip;window.__bip=null;tutup();if(e)e.prompt()};bx.append(y)}
- no.type='button';no.style.cssText='display:block;width:100%';no.onclick=tutup;M.addEventListener('click',function(ev){if(ev.target===M)tutup()});document.addEventListener('keydown',esc);
- bx.append(no);M.append(bx);document.body.append(M);no.focus({preventScroll:true});
+ no.onclick=tutup;M.addEventListener('click',function(ev){if(ev.target===M)tutup()});document.addEventListener('keydown',esc);
+ M.append(bx);document.body.append(M);no.focus({preventScroll:true});
 };}
 };
 /* Nomor WhatsApp admin: cukup ganti di sini */
@@ -781,6 +784,21 @@ body #hd#hd .tbx,#lp .hdl .tbx{background:transparent!important;border:0!importa
 body #hd#hd .tbx .stg,#lp .hdl .tbx .stg{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;border-radius:50%!important;border:1px solid #dde2f2!important;background:#fff!important;color:#1f348f!important;display:inline-grid;place-items:center;flex:none;cursor:pointer}
 body #hd#hd .tbx .fsg{background:#fff!important;border-radius:999px!important;overflow:hidden}
 body:not(.qz):not(.exm) #hd#hd .tbx .fsg{display:none}
+/* header: logo jelas, dan header latihan/ujian mengikuti warna tema */
+#hd#hd .mk{background:#fff;border-radius:12px;padding:4px;height:44px;width:auto;box-sizing:border-box}
+body.qz #hd#hd,body.exm #hd#hd{background:var(--bg);color:var(--tx);border-radius:0;border-bottom:1px solid var(--bd)}
+body.qz #hd#hd .mu,body.exm #hd#hd .mu{color:var(--mu)}
+body.qz #hd#hd .ic,body.exm #hd#hd .ic,body.qz #hd#hd .btn.g,body.exm #hd#hd .btn.g{background:var(--card)!important;color:var(--ac)!important;border:1.5px solid var(--bd)!important}
+body.qz #hd#hd .tbx .stg,body.exm #hd#hd .tbx .stg,body.qz #hd#hd .tbx .fsg,body.exm #hd#hd .tbx .fsg{background:var(--card)!important;color:var(--ac)!important;border:1.5px solid var(--bd)!important}
+body.qz #hd#hd .tbx .fsg button,body.exm #hd#hd .tbx .fsg button{color:var(--ac)!important}
+/* pop up pasang aplikasi */
+.psm-h{display:flex;gap:12px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid var(--bd)}
+.psm-h>div{flex:1;min-width:0}.psm-h h2{margin:0;font-size:1.15rem}
+.psm-i{flex:none;width:46px;height:46px;border-radius:12px;background:var(--ac);color:var(--onac);display:grid;place-items:center}
+.psm-x{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:1.4rem;cursor:pointer}
+.psm ol{list-style:none;margin:14px 0;padding:0}.psm li{display:flex;gap:12px;margin-bottom:14px}
+.psm-n{flex:none;width:32px;height:32px;border-radius:9px;background:var(--ac);color:var(--onac);display:grid;place-items:center;font-weight:700}
+.psm-c{display:inline-block;white-space:pre;margin-top:8px;padding:8px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--anb);font-weight:650;font-size:.9rem}
 /* toolbar bawah melayang */
 .tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;padding:5px 6px;border:1px solid var(--bd);border-radius:28px;box-shadow:0 10px 30px -10px rgba(15,23,60,.35)}
 .tabbar button{border-radius:22px;min-width:0}
