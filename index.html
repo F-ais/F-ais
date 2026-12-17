@@ -904,6 +904,14 @@ body:has(#cetak)>*:not(#cetak){display:none!important}
 #cetak .ck-hd{font-size:8.5pt;border-bottom:1px solid #999;padding-bottom:4px}
 #cetak .ck-q{margin:0 0 14px;break-inside:avoid}#cetak .ck-o{margin-left:16px}#cetak .ck-k{font-weight:700;margin-top:4px}
 #cetak .ck-wm{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);white-space:nowrap;font-size:30pt;font-weight:700;color:#000;opacity:.08;pointer-events:none;z-index:9}
+#cetak{font-size:10.5pt;line-height:1.4}
+#cetak h1{font-size:14pt;margin:8px 0 2px}#cetak p{margin:0 0 10px}
+#cetak .ck-q{break-inside:auto!important}#cetak .ck-s{break-inside:avoid}
+#cetak .stem{margin:3px 0!important;font-size:10.5pt!important}
+#cetak .pem{break-inside:avoid;margin:5px 0 0!important;padding:2px 0 2px 10px!important;border:0!important;border-left:2px solid #777!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:9.5pt}
+#cetak .pem *{margin-top:0!important;margin-bottom:1px!important;padding-top:0!important;padding-bottom:0!important;font-size:9.5pt!important;line-height:1.35!important;border-top:0!important}
+#cetak .pem .pt{display:none}
+#cetak .ck-kj{break-inside:avoid;border-top:1px solid #999;margin-top:8px;padding-top:6px}#cetak .ck-kj b{display:block}#cetak .ck-kj span{display:inline-block;min-width:5em}
 #cetak img{max-width:100%}#cetak button{display:none!important}
 @page{margin:14mm}
 }
@@ -1512,12 +1520,13 @@ function cetakKertas(s,list,lengkap){
   var w=el('div');w.id='cetak';var t=el('table'),h=el('thead'),b=el('tbody'),hr=el('tr'),br=el('tr'),td=el('td');
   hr.append(el('td','ck-hd','PGSD Learning Hub'+(siapa?' | Dicetak untuk '+siapa:'')));h.append(hr);br.append(td);b.append(br);t.append(h,b);w.append(t,el('div','ck-wm',siapa||'PGSD Learning Hub'));
   td.append(el('h1','',s.code+' '+nm(s)),el('p','','Soal pernah salah dan ditandai ragu ('+list.length+' soal)'));
-  list.forEach(function(q,i){var d=el('div','ck-q');d.append(el('b','',(i+1)+'. (Soal no. '+q.n+')'));
-    try{d.append.apply(d,stemEls(q))}catch(e){d.append(el('div','',rawOf(q)))}
-    (q.opts||[]).forEach(function(o){d.append(el('div','ck-o',o[0]+'. '+(o[1]||'(gambar)')))});
-    if(lengkap){d.append(el('div','ck-k','Kunci: '+[].concat(q.key).join(', ')));try{d.append(pemBox(q,s))}catch(e){}}
+  list.forEach(function(q,i){var d=el('div','ck-q'),so=el('div','ck-s');so.append(el('b','',(i+1)+'. (Soal no. '+q.n+')'));
+    try{so.append.apply(so,stemEls(q))}catch(e){so.append(el('div','',rawOf(q)))}
+    so.querySelectorAll('.stem').forEach(function(x){if(!x.children.length)x.textContent=x.textContent.replace(/([^\n:.?!])[ \t]*\n(?=[a-z])/g,'$1 ')});
+    (q.opts||[]).forEach(function(o){so.append(el('div','ck-o',o[0]+'. '+(o[1]||'(gambar)')))});d.append(so);
+    if(lengkap){try{var p=pemBox(q,s);p.lastChild.remove();d.append(p)}catch(e){d.append(el('div','ck-k','Kunci: '+[].concat(q.key).join(', ')))}}
     td.append(d)});
-  if(!lengkap){td.append(el('h2','','Kunci jawaban'),el('p','',list.map(function(q,i){return (i+1)+'. '+[].concat(q.key).join(', ')}).join('   ')))}
+  if(!lengkap){var kj=el('div','ck-kj');kj.append(el('b','','Kunci jawaban'));list.forEach(function(q,i){kj.append(el('span','',(i+1)+'. '+[].concat(q.key).join(', ')))});td.append(kj)}
   w.querySelectorAll('details').forEach(function(x){x.open=true});
   document.body.append(w);
   var img=[].slice.call(w.querySelectorAll('img'));img.forEach(function(x){x.loading='eager'});
