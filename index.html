@@ -726,7 +726,7 @@ div.a11y-row{cursor:default}
 #lp main{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
 
 /* ===== Revisi tampilan (hapus blok ini untuk kembali ke tampilan lama) ===== */
-:root{--bg:#f4f6fc;--card:#fff;--tx:#16204a;--mu:#545e82;--bd:#dde2f2;--ac:#2743b8;--anb:#e8ecfd;--onac:#fff;--hi:#ffc53d;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:var(--sans);--sh:0 10px 28px -18px rgba(39,67,184,.35)}
+:root{--bg:#f4f6fc;--card:#fff;--tx:#16204a;--mu:#545e82;--bd:#dde2f2;--ac:#2743b8;--anb:#e8ecfd;--onac:#fff;--hi:#ffc53d;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:var(--sans);--sh:0 10px 28px -18px rgba(39,67,184,.35)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1122;--card:#161b31;--tx:#e9ecfa;--mu:#a0a9cc;--bd:#2a3254;--ac:#93a8ff;--anb:#222b52;--onac:#0d1438;--sh:none}}
 :root[data-theme="dark"]{--bg:#0d1122;--card:#161b31;--tx:#e9ecfa;--mu:#a0a9cc;--bd:#2a3254;--ac:#93a8ff;--anb:#222b52;--onac:#0d1438;--sh:none}
 #hd{background:#1f348f;color:#fff;padding:14px 16px;border-radius:20px;border-bottom:4px solid var(--hi)}
@@ -753,6 +753,8 @@ div.a11y-row{cursor:default}
 #hd#hd .tbx .fsg button,#hd#hd .tbx .stg{color:#1f348f!important;background:transparent!important;border-color:#dde2f2!important;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;font-weight:800}
 #hd#hd .tbx .fsg button:disabled{opacity:.4}
 @media (max-width:480px){main{padding:10px 10px 32px}#hd{padding:12px;border-radius:16px}}
+/* ukuran teks hanya di latihan/ujian dan menu Pengaturan */
+body:not(.qz):not(.exm) #hd#hd .tbx .fsg{display:none}
 /* toolbar bawah melayang */
 .tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;padding:5px 6px;border:1px solid var(--bd);border-radius:28px;box-shadow:0 10px 30px -10px rgba(15,23,60,.35)}
 .tabbar button{border-radius:22px;min-width:0}
@@ -762,7 +764,7 @@ body:not(.qz) main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .mn-sheet{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .wa-fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @media (orientation:landscape) and (max-height:520px){.wa-fab{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
-</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap"></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
+</style></head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
 <style>@keyframes spl{from{transform:translateX(-100%)}to{transform:translateX(230%)}}#splb.ind{width:45%!important;transition:none!important;animation:spl 1.1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#spl,#splb{transition:none!important;animation:none!important}}</style>
 <script>(()=>{const o=document.getElementById('spl'),t=document.getElementById('splt'),b=document.getElementById('splb'),MIN=3000,MAX=5000;
 let id,fd,tk,lock=false,fin=false,ready=false,minOk=false,p=0;
@@ -1285,7 +1287,24 @@ var hdl=document.querySelector('#lp .hdl');
 if(hdl&&typeof fsb==='function'){
 var fg=$('div','fsg');fg.setAttribute('role','group');fg.setAttribute('aria-label','Ukuran teks');
 [['A\u2212',-1,'Perkecil teks'],['A+',1,'Perbesar teks']].forEach(function(a){var b=fsb(a[0],a[1]);b.className='';b.type='button';b.title=a[2];b.setAttribute('aria-label',a[2]);fg.append(b)});
-var tbh=$('div','tbx');tbh.append(fg,mkTB());hdl.append(tbh);
+var tbh=$('div','tbx');tbh.append(mkTB());hdl.append(tbh);
+/* tombol pasang aplikasi (PWA), disembunyikan bila sudah terpasang */
+if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){
+var pb=$('button','stg pasang');pb.type='button';pb.title='Pasang aplikasi';pb.setAttribute('aria-label','Pasang aplikasi di HP');pb.setAttribute('aria-haspopup','dialog');
+pb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>';
+tbh.prepend(pb);addEventListener('appinstalled',function(){pb.remove()});
+pb.onclick=function(){
+ var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),andr=/Android/i.test(ua);
+ var L=ios?[['Buka menu Bagikan','Di Safari, ketuk tombol Bagikan.'],['Pilih Tambah ke Layar Utama','Lalu ketuk Tambah.']]:andr?[['Ketuk menu browser','Di Chrome, ketuk ikon titik tiga di kanan atas.'],['Pilih Instal aplikasi','Atau Tambahkan ke layar utama, lalu ketuk Instal.']]:[['Buka di Chrome atau Edge','Klik ikon pasang di ujung kanan bilah alamat.'],['Konfirmasi','Klik Instal.']];
+ var M=$('div','mdl'),bx=$('div','box'),ol=$('ol'),no=$('button','btn g','Tutup');M.setAttribute('role','dialog');M.setAttribute('aria-modal','true');M.setAttribute('aria-label','Pasang aplikasi di HP');
+ bx.style.cssText='max-height:80vh;overflow-y:auto;text-align:left';ol.style.paddingLeft='1.3em';
+ L.forEach(function(x){var li=$('li');li.style.marginBottom='10px';li.append($('b','',x[0]),$('div','mu',x[1]));ol.append(li)});
+ bx.append($('h2','','Pasang aplikasi di HP'),ol);
+ var tutup=function(){M.remove();document.removeEventListener('keydown',esc);pb.focus()},esc=function(ev){if(ev.key==='Escape')tutup()};
+ if(window.__bip){var y=$('button','btn','Pasang sekarang');y.type='button';y.style.cssText='display:block;width:100%;margin-bottom:8px';y.onclick=function(){var e=window.__bip;window.__bip=null;tutup();if(e)e.prompt()};bx.append(y)}
+ no.type='button';no.style.cssText='display:block;width:100%';no.onclick=tutup;M.addEventListener('click',function(ev){if(ev.target===M)tutup()});document.addEventListener('keydown',esc);
+ bx.append(no);M.append(bx);document.body.append(M);no.focus({preventScroll:true});
+};}
 }
 })();
 </script>
@@ -1819,19 +1838,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet)go('h
 })();
 </script>
 <script type="text/plain" data-boot>(function(){
-var at=document.getElementById('semc');if(!at)return;
-var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),hp=ios||/Android/i.test(ua);
-var sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-try{if(localStorage.getItem('kuis_pasang_tutup'))return}catch(e){}
-if(!hp||sa)return;
-var c=document.createElement('div');c.className='card psg';
-c.innerHTML='<b>Pasang di layar utama</b><p class="mu"></p><div><button type="button" class="wl pri">Pasang aplikasi</button><button type="button" class="wl">Tutup</button></div>';
-var p=c.querySelector('p'),bt=c.querySelectorAll('button');
-function cat(){bt[0].hidden=!window.__bip;p.textContent=window.__bip?'Buka lebih cepat, seperti aplikasi biasa.':ios?'Di Safari, ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama.':'Di Chrome, ketuk menu titik tiga, lalu pilih Instal aplikasi atau Tambahkan ke layar utama.'}
-bt[0].onclick=function(){var e=window.__bip;if(!e)return;window.__bip=null;e.prompt();e.userChoice.then(function(r){if(r.outcome==='accepted')c.remove();else cat()})};
-bt[1].onclick=function(){try{localStorage.setItem('kuis_pasang_tutup','1')}catch(e){}c.remove()};
-addEventListener('bisapasang',cat);addEventListener('appinstalled',function(){c.remove()});
-cat();at.before(c);
+
 })();</script>
 <script type="text/plain" data-boot>
 (function(){
