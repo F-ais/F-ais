@@ -1511,6 +1511,9 @@ function viewSearch(w){
   setTimeout(function(){inp.focus()},80)}
 /* Cetak / PDF: soal pernah salah + ditandai ragu */
 function cetakKoleksi(s,list){
+  var L=window.LOGIN;if(L&&L.bolehCetak){L.bolehCetak().then(function(ok){if(ok)bukaCetak(s,list);else{var m=el('div','mdl'),x=el('div','box');m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');x.append(el('h2','','Soal sedang dikunci'),el('div','mu','Cetak / PDF dinonaktifkan selama masa ujian.'));var b=el('button','btn','Tutup');b.type='button';b.style.cssText='display:block;width:100%;margin-top:12px';b.onclick=function(){m.remove()};x.append(b);m.append(x);document.body.append(m);b.focus()}});return}
+  bukaCetak(s,list)}
+function bukaCetak(s,list){
   var M=el('div','mdl'),bx=el('div','box');M.setAttribute('role','dialog');M.setAttribute('aria-modal','true');M.setAttribute('aria-label','Cetak atau simpan PDF');
   var tutup=function(){M.remove();document.removeEventListener('keydown',esc)},esc=function(e){if(e.key==='Escape')tutup()};
   var btn=function(t,cls,f){var b=el('button',cls,t);b.type='button';b.style.cssText='display:block;width:100%;margin-top:12px';b.onclick=f;bx.append(b);return b};
