@@ -896,38 +896,48 @@ body #lp .hdl .tbx .stg{background:var(--card)!important;color:var(--ac)!importa
 </style><style>
 #cetak{display:none}
 @media print{
-:root,:root[data-theme]{--bg:#fff;--card:#fff;--tx:#000;--mu:#333;--bd:#bbb;--ok:#000;--okb:#fff;--no:#000;--nob:#fff;color-scheme:light}
-body{background:#fff;color:#000}
+@page{size:A4 portrait;margin:18mm 18mm 20mm 20mm;@bottom-center{content:"Halaman " counter(page) " dari " counter(pages);font:9pt 'Times New Roman',Times,serif;color:#000}}
+:root,:root[data-theme]{--bg:#fff;--card:#fff;--tx:#000;--mu:#000;--bd:#000;color-scheme:light}
+html,body{background:#fff!important;color:#000!important;margin:0;padding:0!important}
 body:has(#cetak)>*:not(#cetak){display:none!important}
-#cetak{display:block;font-size:11pt}
-#cetak table{width:100%;border-collapse:collapse}#cetak td{padding:0}
-#cetak .ck-hd{font-size:8.5pt;border-bottom:1px solid #999;padding-bottom:4px}
-#cetak .ck-q{margin:0 0 14px;break-inside:avoid}#cetak .ck-o{margin-left:16px}#cetak .ck-k{font-weight:700;margin-top:4px}
-#cetak .ck-wm{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);white-space:nowrap;font-size:30pt;font-weight:700;color:#000;opacity:.08;pointer-events:none;z-index:9}
-#cetak{font-size:10.5pt;line-height:1.4}
-#cetak h1{font-size:14pt;margin:8px 0 2px}#cetak p{margin:0 0 10px}
-#cetak .ck-q{break-inside:auto!important}#cetak .ck-s{break-inside:avoid}
-#cetak .stem{margin:3px 0!important;font-size:10.5pt!important}
-#cetak .pem{break-inside:avoid;margin:5px 0 0!important;padding:2px 0 2px 10px!important;border:0!important;border-left:2px solid #777!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:9.5pt}
-#cetak .pem *{margin-top:0!important;margin-bottom:1px!important;padding-top:0!important;padding-bottom:0!important;font-size:9.5pt!important;line-height:1.35!important;border-top:0!important}
-#cetak .pem .pt{display:none}
-#cetak .ck-kj{break-inside:avoid;border-top:1px solid #999;margin-top:8px;padding-top:6px}#cetak .ck-kj b{display:block}#cetak .ck-kj span{display:inline-block;min-width:5em}
-#cetak .ck-kop{text-align:center;border-bottom:3px double #000;padding-bottom:6px;margin-bottom:8px}
-#cetak .k1{font-size:14pt;font-weight:700;letter-spacing:.5px}#cetak .k2{font-size:10pt}#cetak .k3{font-size:12pt;font-weight:700;margin-top:4px}
-#cetak .ck-id{display:grid;grid-template-columns:max-content 1fr;column-gap:6px;row-gap:1px;margin-bottom:8px}
-#cetak .ck-pt{border:1px solid #000;padding:4px 8px;margin-bottom:12px;font-style:italic;font-size:10pt}
-#cetak .ck-o{margin-left:1.7em!important;text-indent:-1.3em}
-#cetak img{max-width:100%}#cetak button{display:none!important}
-#cetak{font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.3}
-#cetak .ck-ttl{text-align:center;font-weight:700;font-size:14pt;margin:0 0 12px}
-#cetak .ck-q{margin-bottom:10px}
-#cetak .ck-s{position:relative;padding-left:2.2em}
-#cetak .ck-s>b{position:absolute;left:0}
-#cetak .ck-s *{font-weight:400!important;font-size:12pt!important;font-family:inherit!important}
-#cetak .stem{margin:0!important}
-#cetak .ck-o{margin-left:1.9em!important;text-indent:-1.5em}
-#cetak .ck-o.ck-ok{color:#c00!important;font-weight:700!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-@page{margin:14mm}
+#cetak{display:block;font:12pt/1.4 'Times New Roman',Times,'Liberation Serif',serif;color:#000;orphans:3;widows:3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#cetak table{width:100%;border-collapse:collapse}#cetak td{padding:0;vertical-align:top}
+#cetak thead{display:table-header-group}
+#cetak .ck-hd{font-size:9pt;border-bottom:.75pt solid #000;padding-bottom:3pt;margin-bottom:10pt;display:flex;justify-content:space-between}
+/* kop */
+#cetak .ck-kop{text-align:center;border-bottom:3pt double #000;padding-bottom:6pt;margin-bottom:10pt}
+#cetak .k1{font-size:14pt;font-weight:700;letter-spacing:.4pt;text-transform:uppercase}
+#cetak .k2{font-size:12pt;font-weight:700;text-transform:uppercase}
+#cetak .k3{font-size:12pt;font-weight:700;margin-top:6pt;text-transform:uppercase}
+/* identitas */
+#cetak .ck-id{display:grid;grid-template-columns:max-content max-content 1fr;column-gap:6pt;row-gap:2pt;margin:0 0 10pt}
+#cetak .ck-id .v{border-bottom:1pt dotted #000;min-height:1.2em}
+#cetak .ck-pt{border:1pt solid #000;padding:5pt 8pt;margin:0 0 14pt;font-size:11pt;line-height:1.35;break-inside:avoid}
+#cetak .ck-pt b{display:block;text-decoration:underline;margin-bottom:2pt}
+#cetak .ck-pt ol{margin:0;padding-left:1.4em}
+/* soal */
+#cetak .ck-q{margin:0 0 11pt;break-inside:avoid;page-break-inside:avoid}
+#cetak .ck-s{position:relative;padding-left:2.2em;text-align:left}
+#cetak .ck-s>b{position:absolute;left:0;top:0;font-weight:400;width:2em;text-align:right;padding-right:.4em}
+#cetak .ck-s .stem{margin:0 0 3pt!important;white-space:pre-line;font:inherit!important;font-size:12pt!important;line-height:1.4!important;max-width:none!important;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+#cetak.ck-rk .ck-s .stem{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+#cetak .ck-s *{font-weight:400!important;font-family:inherit!important}
+#cetak .ck-s .sg{margin:3pt 0 5pt!important}
+#cetak img{max-width:100%;height:auto;mix-blend-mode:normal!important;break-inside:avoid}
+#cetak .ck-o{display:flex;gap:0;margin:1.5pt 0;break-inside:avoid;page-break-inside:avoid}
+#cetak .ck-o .ol{flex:0 0 1.7em}
+#cetak .ck-o .ot{flex:1;text-align:left}
+#cetak .ck-o.ck-ok{color:#c00!important;font-weight:700!important}
+#cetak .ck-o.ck-ok *{font-weight:700!important}
+/* kunci jawaban */
+#cetak .ck-kj{break-before:page;page-break-before:always}
+#cetak .ck-kj .ck-ttl{margin-bottom:10pt}
+#cetak .ck-kg{display:grid;grid-template-columns:repeat(5,1fr);gap:3pt 10pt}
+#cetak .ck-kg span{display:block;border-bottom:.5pt solid #999;padding:1pt 0}
+#cetak .ck-ttl{text-align:center;font-weight:700;font-size:12pt;margin:0 0 10pt;text-transform:uppercase}
+#cetak .ck-end{text-align:center;font-weight:700;margin-top:14pt;break-inside:avoid}
+#cetak .ck-wm{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);white-space:nowrap;font-size:30pt;font-weight:700;color:#000;opacity:.07;pointer-events:none;z-index:9}
+#cetak button{display:none!important}
 }
 </style>
 <style>
@@ -1607,21 +1617,43 @@ function bukaCetak(s,list,asli){
   var tutup=function(){M.remove();document.removeEventListener('keydown',esc)},esc=function(e){if(e.key==='Escape')tutup()};
   var btn=function(t,cls,f){var b=el('button',cls,t);b.type='button';b.style.cssText='display:block;width:100%;margin-top:12px';b.onclick=f;bx.append(b);return b};
   bx.append(el('h2','','Cetak / PDF'),el('div','mu',list.length+' soal'+(asli?' (dibatasi 50 dari '+asli+' untuk pengguna biasa)':'')+'. Pilih "Simpan sebagai PDF" di dialog cetak.'));
+  var lbR=el('div','mu','Perataan teks soal');lbR.style.cssText='margin-top:12px;font-size:.82rem';
+  var sr=el('select');sr.setAttribute('aria-label','Perataan teks soal');sr.style.cssText='width:100%;box-sizing:border-box;margin-top:6px;padding:11px;font:inherit;border-radius:10px;border:1px solid var(--bd);background:transparent;color:inherit';
+  [['justify','Rata kanan-kiri (justify)'],['kiri','Rata kiri']].forEach(function(o){var p=el('option','',o[1]);p.value=o[0];sr.append(p)});
+  sr.value=window.__ckRata||'justify';sr.onchange=function(){window.__ckRata=sr.value};bx.append(lbR,sr);
   var a=btn('Soal saja','btn',function(){tutup();cetakKertas(s,list,false)});
   btn('Soal dengan jawaban (merah)','btn g',function(){tutup();cetakKertas(s,list,true)});
   btn('Batal','btn g',tutup);
   M.append(bx);M.onclick=function(e){if(e.target===M)tutup()};document.addEventListener('keydown',esc);document.body.append(M);a.focus()}
 function cetakKertas(s,list,lengkap){
   var lama=document.getElementById('cetak');if(lama)lama.remove();
-  var u=window.LOGIN&&window.LOGIN.auth.currentUser,email=u&&u.email||'',nama=u&&u.displayName||'';
-  var w=el('div');w.id='cetak';var t=el('table'),h=el('thead'),b=el('tbody'),hr=el('tr'),br=el('tr'),td=el('td');
-  hr.append(el('td','ck-hd',s.code+' | Latihan Soal Ujian'));h.append(hr);br.append(td);b.append(br);t.append(b);w.append(t,el('div','ck-wm',email||'PGSD Learning Hub'));
-  td.append(el('div','ck-ttl',s.code+' - '+nm(s)));
+  var u=window.LOGIN&&window.LOGIN.auth.currentUser,email=u&&u.email||'';
+  var judul=nm(s),jml=list.length;
+  var w=el('div');w.id='cetak';w.lang='id';if(window.__ckRata==='kiri')w.className='ck-rk';var t=el('table'),h=el('thead'),b=el('tbody'),hr=el('tr'),br=el('tr'),td=el('td'),hd=el('td','');
+  var rh=el('div','ck-hd');rh.append(el('span','',s.code+' - '+judul),el('span','',lengkap?'Naskah dengan kunci jawaban':'Naskah soal'));hd.append(rh);hr.append(hd);h.append(hr);
+  br.append(td);b.append(br);t.append(h,b);w.append(t,el('div','ck-wm',email||'PGSD Learning Hub'));
+  /* kop naskah */
+  var kop=el('div','ck-kop');kop.append(el('div','k1','Universitas Terbuka'),el('div','k2','Program Studi Pendidikan Guru Sekolah Dasar (PGSD)'),el('div','k3','Latihan Soal Ujian Akhir Semester'));td.append(kop);
+  /* identitas */
+  var id=el('div','ck-id');
+  [['Mata Kuliah',s.code+' - '+judul],['Jumlah Soal',jml+' butir (pilihan ganda)'],['Nama',''],['NIM','']].forEach(function(r){id.append(el('span','',r[0]),el('span','',':'),el('span','v',r[1]))});
+  td.append(id);
+  /* petunjuk */
+  var pt=el('div','ck-pt');pt.append(el('b','','PETUNJUK'));
+  var ol=el('ol');['Bacalah setiap soal dengan cermat sebelum menjawab.','Pilihlah satu jawaban yang paling tepat dari pilihan yang tersedia.','Kerjakan terlebih dahulu soal yang Anda anggap mudah.'].forEach(function(x){ol.append(el('li','',x))});
+  pt.append(ol);td.append(pt);
+  /* soal */
   list.forEach(function(q,i){var d=el('div','ck-q'),so=el('div','ck-s');so.append(el('b','',(i+1)+'.'));
     try{so.append.apply(so,stemEls(q))}catch(e){so.append(el('div','',rawOf(q)))}
     so.querySelectorAll('.stem').forEach(function(x){if(!x.children.length)x.textContent=x.textContent.replace(/([^\n:.?!])[ \t]*\n(?=[a-z])/g,'$1 ')});
-    (q.opts||[]).forEach(function(o){var ok=lengkap&&[].concat(q.key).indexOf(o[0])>-1;so.append(el('div','ck-o'+(ok?' ck-ok':''),o[0]+'. '+(o[1]||'(gambar)')))});d.append(so);
-    td.append(d)});
+    (q.opts||[]).forEach(function(o){var ok=lengkap&&[].concat(q.key).indexOf(o[0])>-1,r=el('div','ck-o'+(ok?' ck-ok':'')),ot=el('div','ot',o[1]||'');
+      if(o[2]){try{ot.append(gImg(o[2],o[3]))}catch(e){}}else if(!o[1])ot.textContent='(gambar)';
+      r.append(el('span','ol',o[0]+'.'),ot);so.append(r)});
+    d.append(so);td.append(d)});
+  td.append(el('div','ck-end','*** Selesai ***'));
+  /* lembar kunci jawaban */
+  if(lengkap){var kj=el('div','ck-kj');kj.append(el('div','ck-ttl','Kunci Jawaban - '+s.code),el('div','ck-ttl',judul));
+    var g=el('div','ck-kg');list.forEach(function(q,i){g.append(el('span','',(i+1)+'. '+[].concat(q.key).join(', ')))});kj.append(g);td.append(kj)}
   w.querySelectorAll('details').forEach(function(x){x.open=true});
   document.body.append(w);
   var img=[].slice.call(w.querySelectorAll('img'));img.forEach(function(x){x.loading='eager'});
