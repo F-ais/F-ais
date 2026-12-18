@@ -918,6 +918,14 @@ body:has(#cetak)>*:not(#cetak){display:none!important}
 #cetak .ck-pt{border:1px solid #000;padding:4px 8px;margin-bottom:12px;font-style:italic;font-size:10pt}
 #cetak .ck-o{margin-left:1.7em!important;text-indent:-1.3em}
 #cetak img{max-width:100%}#cetak button{display:none!important}
+#cetak{font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.3}
+#cetak .ck-ttl{text-align:center;font-weight:700;font-size:14pt;margin:0 0 12px}
+#cetak .ck-q{margin-bottom:10px}
+#cetak .ck-s{position:relative;padding-left:2.2em}
+#cetak .ck-s>b{position:absolute;left:0}
+#cetak .ck-s *{font-weight:400!important;font-size:12pt!important;font-family:inherit!important}
+#cetak .stem{margin:0!important}
+#cetak .ck-o{margin-left:1.9em!important;text-indent:-1.5em}
 @page{margin:14mm}
 }
 </style>
@@ -1145,7 +1153,6 @@ function home(){updSub();if(!CUR.data){const aw=document.getElementById('appw');
       if(fl.length){const b=$('button','btn g','Latih soal ragu ('+fl.length+')');b.prepend(flag(),' ');b.onclick=()=>start(shuf(fl),'p',0);r.append(b);
         const x=$('button','btn g','Kosongkan tanda ragu');let a=false;x.onclick=()=>{if(!a){a=true;x.textContent='Yakin? Ketuk lagi';return}wrF(CUR,new Set());home()};r.append(x)}
       if(nl.length){const b=$('button','btn g','\ud83d\udcdd Latih soal bercatatan ('+nl.length+')');b.onclick=()=>start(shuf(nl),'p',0);r.append(b)}
-      if(wr.length||fl.length){const b=$('button','btn g','Cetak / PDF');b.onclick=()=>cetakKoleksi(CUR,D().filter(q=>pw.has(q.n)||pf.has(q.n)));r.append(b)}
       d.append(r);
       if(wr.length){const mset=mastered(CUR),mm=modsOf(D()).map(m=>{const all=D().filter(q=>q.mod===m);return {m,all,bad:wr.filter(q=>q.mod===m),ok:all.filter(q=>mset.has(q.n)).length}}).filter(x=>x.bad.length).sort((x,y)=>y.bad.length-x.bad.length||x.m-y.m).slice(0,5);
         if(mm.length>1){const t=$('div','v','Soal salah per modul');t.style.marginTop='14px';d.append(t,$('div','mu','Modul dengan soal salah terbanyak ada di atas.'));
@@ -1526,12 +1533,9 @@ function cetakKertas(s,list,lengkap){
   var lama=document.getElementById('cetak');if(lama)lama.remove();
   var u=window.LOGIN&&window.LOGIN.auth.currentUser,email=u&&u.email||'',nama=u&&u.displayName||'';
   var w=el('div');w.id='cetak';var t=el('table'),h=el('thead'),b=el('tbody'),hr=el('tr'),br=el('tr'),td=el('td');
-  hr.append(el('td','ck-hd',s.code+' | Latihan Soal Ujian'));h.append(hr);br.append(td);b.append(br);t.append(h,b);w.append(t,el('div','ck-wm',email||'PGSD Learning Hub'));
-  var kop=el('div','ck-kop'),tg=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-  kop.append(el('div','k1','UNIVERSITAS TERBUKA'),el('div','k2','PROGRAM STUDI PENDIDIKAN GURU SEKOLAH DASAR (PGSD)'),el('div','k3','LATIHAN SOAL UJIAN'));
-  var id=el('div','ck-id');[['Mata Kuliah',nm(s)],['Kode',s.code],['Nama',nama||'______________________'],['Tanggal',tg],['Jumlah Soal',list.length+' soal pilihan ganda']].forEach(function(r){id.append(el('span','',r[0]),el('span','',': '+r[1]))});
-  td.append(kop,id,el('div','ck-pt','Petunjuk: Bacalah setiap soal dengan cermat, lalu pilihlah jawaban yang paling tepat.'));
-  list.forEach(function(q,i){var d=el('div','ck-q'),so=el('div','ck-s');so.append(el('b','',(i+1)+'.'+(lengkap?' (no. asli '+q.n+')':'')));
+  hr.append(el('td','ck-hd',s.code+' | Latihan Soal Ujian'));h.append(hr);br.append(td);b.append(br);t.append(b);w.append(t,el('div','ck-wm',email||'PGSD Learning Hub'));
+  td.append(el('div','ck-ttl',s.code+' - '+nm(s)));
+  list.forEach(function(q,i){var d=el('div','ck-q'),so=el('div','ck-s');so.append(el('b','',(i+1)+'.'));
     try{so.append.apply(so,stemEls(q))}catch(e){so.append(el('div','',rawOf(q)))}
     so.querySelectorAll('.stem').forEach(function(x){if(!x.children.length)x.textContent=x.textContent.replace(/([^\n:.?!])[ \t]*\n(?=[a-z])/g,'$1 ')});
     (q.opts||[]).forEach(function(o){so.append(el('div','ck-o',o[0]+'. '+(o[1]||'(gambar)')))});d.append(so);
@@ -1546,7 +1550,7 @@ function cetakKertas(s,list,lengkap){
 window.cetakKoleksi=cetakKoleksi;
 /* Kartu "Cetak soal": semua soal; pengguna biasa maks. 50, admin/pengawas tanpa batas */
 window.kartuCetak=function(s,all){
-  var d=el('div','w'),st='width:100%;box-sizing:border-box;margin-top:8px;padding:11px;font:inherit;border-radius:10px;border:1px solid var(--bd);background:transparent;color:inherit',penuh=false;
+  var d=el('details','advd'),st='width:100%;box-sizing:border-box;margin-top:8px;padding:11px;font:inherit;border-radius:10px;border:1px solid var(--bd);background:transparent;color:inherit',penuh=false;
   var sm=el('select'),jm=el('select'),no=el('input'),inf=el('div','mu'),go=el('button','btn g','Cetak / PDF');
   [sm,jm,no].forEach(function(x){x.style.cssText=st});go.type='button';go.style.cssText='display:block;width:100%;margin-top:10px';
   sm.setAttribute('aria-label','Urutan soal');jm.setAttribute('aria-label','Jumlah soal');no.setAttribute('aria-label','Mulai dari nomor soal');
@@ -1561,7 +1565,7 @@ window.kartuCetak=function(s,all){
     if(sm.value==='urut'){var m=Math.max(1,+no.value||1);b=b.filter(function(q){return q.n>=m}).sort(function(x,y){return x.n-y.n})}
     else for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t}
     cetakKoleksi(s,b.slice(0,n))};
-  d.append(el('div','v','Cetak soal'),el('div','mu','Simpan soal sebagai PDF berformat ujian.'),sm,no,jm,inf,go);return d};
+  var sy=el('summary');sy.append(el('b','','Cetak soal'),el('span','mu','Simpan sebagai PDF'));d.append(sy,sm,no,jm,inf,go);return d};
 function viewKoleksi(w){
   var any=false;var _p=subs().filter(function(s){if(s.data)return false;try{var f=rdF(s);return nsOf(s).some(function(n){return f.has(n)})}catch(e){return false}});if(_p.length){w.append(el('div','mu','Memuat soal\u2026'));Promise.all(_p.map(ensureData)).then(function(){w.replaceChildren();viewKoleksi(w)}).catch(function(){w.replaceChildren(el('div','mu','Soal gagal dimuat. Periksa koneksi internet.'))});return}
   subs().forEach(function(s){var f;try{f=rdF(s)}catch(e){return}if(!s.data)return;var l=s.data.filter(function(q){return f.has(q.n)});if(!l.length)return;any=true;
