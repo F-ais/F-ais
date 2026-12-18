@@ -912,6 +912,11 @@ body:has(#cetak)>*:not(#cetak){display:none!important}
 #cetak .pem *{margin-top:0!important;margin-bottom:1px!important;padding-top:0!important;padding-bottom:0!important;font-size:9.5pt!important;line-height:1.35!important;border-top:0!important}
 #cetak .pem .pt{display:none}
 #cetak .ck-kj{break-inside:avoid;border-top:1px solid #999;margin-top:8px;padding-top:6px}#cetak .ck-kj b{display:block}#cetak .ck-kj span{display:inline-block;min-width:5em}
+#cetak .ck-kop{text-align:center;border-bottom:3px double #000;padding-bottom:6px;margin-bottom:8px}
+#cetak .k1{font-size:14pt;font-weight:700;letter-spacing:.5px}#cetak .k2{font-size:10pt}#cetak .k3{font-size:12pt;font-weight:700;margin-top:4px}
+#cetak .ck-id{display:grid;grid-template-columns:max-content 1fr;column-gap:6px;row-gap:1px;margin-bottom:8px}
+#cetak .ck-pt{border:1px solid #000;padding:4px 8px;margin-bottom:12px;font-style:italic;font-size:10pt}
+#cetak .ck-o{margin-left:1.7em!important;text-indent:-1.3em}
 #cetak img{max-width:100%}#cetak button{display:none!important}
 @page{margin:14mm}
 }
@@ -1516,11 +1521,14 @@ function cetakKoleksi(s,list){
   M.append(bx);M.onclick=function(e){if(e.target===M)tutup()};document.addEventListener('keydown',esc);document.body.append(M);a.focus()}
 function cetakKertas(s,list,lengkap){
   var lama=document.getElementById('cetak');if(lama)lama.remove();
-  var u=window.LOGIN&&window.LOGIN.auth.currentUser,siapa=u?(u.displayName||u.email):'';
+  var u=window.LOGIN&&window.LOGIN.auth.currentUser,email=u&&u.email||'',nama=u&&u.displayName||'';
   var w=el('div');w.id='cetak';var t=el('table'),h=el('thead'),b=el('tbody'),hr=el('tr'),br=el('tr'),td=el('td');
-  hr.append(el('td','ck-hd','PGSD Learning Hub'+(siapa?' | Dicetak untuk '+siapa:'')));h.append(hr);br.append(td);b.append(br);t.append(h,b);w.append(t,el('div','ck-wm',siapa||'PGSD Learning Hub'));
-  td.append(el('h1','',s.code+' '+nm(s)),el('p','','Soal pernah salah dan ditandai ragu ('+list.length+' soal)'));
-  list.forEach(function(q,i){var d=el('div','ck-q'),so=el('div','ck-s');so.append(el('b','',(i+1)+'. (Soal no. '+q.n+')'));
+  hr.append(el('td','ck-hd',s.code+' | Latihan Soal Ujian'));h.append(hr);br.append(td);b.append(br);t.append(h,b);w.append(t,el('div','ck-wm',email||'PGSD Learning Hub'));
+  var kop=el('div','ck-kop'),tg=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  kop.append(el('div','k1','UNIVERSITAS TERBUKA'),el('div','k2','PROGRAM STUDI PENDIDIKAN GURU SEKOLAH DASAR (PGSD)'),el('div','k3','LATIHAN SOAL UJIAN'));
+  var id=el('div','ck-id');[['Mata Kuliah',nm(s)],['Kode',s.code],['Nama',nama||'______________________'],['Tanggal',tg],['Jumlah Soal',list.length+' soal pilihan ganda']].forEach(function(r){id.append(el('span','',r[0]),el('span','',': '+r[1]))});
+  td.append(kop,id,el('div','ck-pt','Petunjuk: Bacalah setiap soal dengan cermat, lalu pilihlah jawaban yang paling tepat.'));
+  list.forEach(function(q,i){var d=el('div','ck-q'),so=el('div','ck-s');so.append(el('b','',(i+1)+'.'+(lengkap?' (no. asli '+q.n+')':'')));
     try{so.append.apply(so,stemEls(q))}catch(e){so.append(el('div','',rawOf(q)))}
     so.querySelectorAll('.stem').forEach(function(x){if(!x.children.length)x.textContent=x.textContent.replace(/([^\n:.?!])[ \t]*\n(?=[a-z])/g,'$1 ')});
     (q.opts||[]).forEach(function(o){so.append(el('div','ck-o',o[0]+'. '+(o[1]||'(gambar)')))});d.append(so);
