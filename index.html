@@ -1137,7 +1137,7 @@ function home(){updSub();if(!CUR.data){const aw=document.getElementById('appw');
     const fl=[ms,sel,od,nw,tm].filter(Boolean),upd=()=>{st2.textContent=fl.filter(x=>!(x===nw&&!+x.value)).map(x=>x.options[x.selectedIndex].text.replace(/ \(\d+ soal\)$/,'').replace('Urutan acak','Acak')).join(' \u00b7 ')};
     fl.forEach(x=>x.addEventListener('change',()=>{upd();go.textContent=mode==='p'?'Mulai latihan':'Mulai ujian'}));upd();dt.append(sm,r0,r1);
     const r2=$('div','row');r2.append(go);if(mode==='p'){const qk=$('button','btn g wide','Latihan cepat 10 soal');qk.type='button';qk.onclick=()=>{const mk=mastered(CUR);let b=D().filter(q=>!mk.has(q.n));if(!b.length)b=D();start(shuf(b).slice(0,10),'p',0)};r2.append(qk)}cfg.append(r2,dt)};
-  draw();c.append($('div','sgl','Mode belajar'),mt,cfg);
+  draw();c.append($('div','sgl','Mode belajar'),mt,cfg);if(window.kartuCetak)c.append(window.kartuCetak(CUR,D()));
    {const pf=rdF(CUR),nts=rdN(CUR),pw=rdW(CUR),fl=D().filter(q=>pf.has(q.n)),nl=D().filter(q=>nts[q.n]),wr=D().filter(q=>pw.has(q.n));
     if(fl.length||nl.length||wr.length){const d=$('div','w');d.append($('div','v','Koleksi saya'),$('div','mu','Soal yang pernah salah, tanda ragu, dan catatan tersimpan di semua sesi.'));
       const r=$('div','row');
@@ -1511,13 +1511,13 @@ function viewSearch(w){
   setTimeout(function(){inp.focus()},80)}
 /* Cetak / PDF: soal pernah salah + ditandai ragu */
 function cetakKoleksi(s,list){
-  var L=window.LOGIN;if(L&&L.bolehCetak){L.bolehCetak().then(function(ok){if(ok)bukaCetak(s,list);else{var m=el('div','mdl'),x=el('div','box');m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');x.append(el('h2','','Soal sedang dikunci'),el('div','mu','Cetak / PDF dinonaktifkan selama masa ujian.'));var b=el('button','btn','Tutup');b.type='button';b.style.cssText='display:block;width:100%;margin-top:12px';b.onclick=function(){m.remove()};x.append(b);m.append(x);document.body.append(m);b.focus()}});return}
-  bukaCetak(s,list)}
-function bukaCetak(s,list){
+  var L=window.LOGIN;if(L&&L.bolehCetak){L.bolehCetak().then(function(ok){if(ok)L.hakCetak().then(function(p){var n=list.length,b=!p&&n>50;bukaCetak(s,b?list.slice(0,50):list,b?n:0)});else{var m=el('div','mdl'),x=el('div','box');m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');x.append(el('h2','','Soal sedang dikunci'),el('div','mu','Cetak / PDF dinonaktifkan selama masa ujian.'));var b=el('button','btn','Tutup');b.type='button';b.style.cssText='display:block;width:100%;margin-top:12px';b.onclick=function(){m.remove()};x.append(b);m.append(x);document.body.append(m);b.focus()}});return}
+  bukaCetak(s,list,0)}
+function bukaCetak(s,list,asli){
   var M=el('div','mdl'),bx=el('div','box');M.setAttribute('role','dialog');M.setAttribute('aria-modal','true');M.setAttribute('aria-label','Cetak atau simpan PDF');
   var tutup=function(){M.remove();document.removeEventListener('keydown',esc)},esc=function(e){if(e.key==='Escape')tutup()};
   var btn=function(t,cls,f){var b=el('button',cls,t);b.type='button';b.style.cssText='display:block;width:100%;margin-top:12px';b.onclick=f;bx.append(b);return b};
-  bx.append(el('h2','','Cetak / PDF'),el('div','mu',list.length+' soal. Pilih "Simpan sebagai PDF" di dialog cetak.'));
+  bx.append(el('h2','','Cetak / PDF'),el('div','mu',list.length+' soal'+(asli?' (dibatasi 50 dari '+asli+' untuk pengguna biasa)':'')+'. Pilih "Simpan sebagai PDF" di dialog cetak.'));
   var a=btn('Dengan kunci dan pembahasan','btn',function(){tutup();cetakKertas(s,list,true)});
   btn('Soal saja (kunci di akhir)','btn g',function(){tutup();cetakKertas(s,list,false)});
   btn('Batal','btn g',tutup);
@@ -1544,6 +1544,24 @@ function cetakKertas(s,list,lengkap){
   Promise.all(img.map(function(x){return x.complete?1:new Promise(function(r){x.onload=x.onerror=r})})).then(function(){
     addEventListener('afterprint',function(){w.remove()},{once:true});window.print()})}
 window.cetakKoleksi=cetakKoleksi;
+/* Kartu "Cetak soal": semua soal; pengguna biasa maks. 50, admin/pengawas tanpa batas */
+window.kartuCetak=function(s,all){
+  var d=el('div','w'),st='width:100%;box-sizing:border-box;margin-top:8px;padding:11px;font:inherit;border-radius:10px;border:1px solid var(--bd);background:transparent;color:inherit',penuh=false;
+  var sm=el('select'),jm=el('select'),no=el('input'),inf=el('div','mu'),go=el('button','btn g','Cetak / PDF');
+  [sm,jm,no].forEach(function(x){x.style.cssText=st});go.type='button';go.style.cssText='display:block;width:100%;margin-top:10px';
+  sm.setAttribute('aria-label','Urutan soal');jm.setAttribute('aria-label','Jumlah soal');no.setAttribute('aria-label','Mulai dari nomor soal');
+  [['acak','Soal acak'],['urut','Urut nomor']].forEach(function(o){var p=el('option','',o[1]);p.value=o[0];sm.append(p)});
+  no.type='number';no.min='1';no.value='1';no.placeholder='Mulai dari nomor';no.hidden=true;
+  var isi=function(){jm.replaceChildren();[10,25,50].forEach(function(n){if(n<=all.length){var p=el('option','',n+' soal');p.value=n;jm.append(p)}});
+    if(penuh||all.length<=50){var p=el('option','','Semua ('+all.length+' soal)');p.value=all.length;jm.append(p);jm.value=all.length}else jm.value=Math.min(50,all.length);
+    inf.textContent=penuh?'Tanpa batas jumlah soal (admin/pengawas).':'Maksimal 50 soal per cetakan.'};
+  isi();sm.onchange=function(){no.hidden=sm.value!=='urut'};
+  if(window.LOGIN&&window.LOGIN.hakCetak)window.LOGIN.hakCetak().then(function(p){penuh=p;isi()});
+  go.onclick=function(){var n=+jm.value||10,b=all.slice();
+    if(sm.value==='urut'){var m=Math.max(1,+no.value||1);b=b.filter(function(q){return q.n>=m}).sort(function(x,y){return x.n-y.n})}
+    else for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t}
+    cetakKoleksi(s,b.slice(0,n))};
+  d.append(el('div','v','Cetak soal'),el('div','mu','Simpan soal sebagai PDF berformat ujian.'),sm,no,jm,inf,go);return d};
 function viewKoleksi(w){
   var any=false;var _p=subs().filter(function(s){if(s.data)return false;try{var f=rdF(s);return nsOf(s).some(function(n){return f.has(n)})}catch(e){return false}});if(_p.length){w.append(el('div','mu','Memuat soal\u2026'));Promise.all(_p.map(ensureData)).then(function(){w.replaceChildren();viewKoleksi(w)}).catch(function(){w.replaceChildren(el('div','mu','Soal gagal dimuat. Periksa koneksi internet.'))});return}
   subs().forEach(function(s){var f;try{f=rdF(s)}catch(e){return}if(!s.data)return;var l=s.data.filter(function(q){return f.has(q.n)});if(!l.length)return;any=true;

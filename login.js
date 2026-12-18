@@ -27,6 +27,12 @@ async function bolehBuka(user) {
   try { return (await getDocFromServer(doc(db, 'users', user.uid))).data()?.pengawas === true; } catch (e) { return false; }
 }
 export const bolehCetak = () => auth.currentUser ? bolehBuka(auth.currentUser) : Promise.resolve(false);
+// true = admin atau pengawas (cetak tanpa batas jumlah soal)
+export async function hakCetak() {
+  const u = auth.currentUser; if (!u) return false;
+  if (u.email === ADMIN) return true;
+  try { return (await getDocFromServer(doc(db, 'users', u.uid))).data()?.pengawas === true; } catch (e) { return false; }
+}
 let cek = { t: 0, ok: true };
 async function izin() {
   if (Date.now() - cek.t > 60000) cek = { t: Date.now(), ok: await bolehBuka(auth.currentUser) };
