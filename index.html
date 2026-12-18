@@ -443,25 +443,12 @@ mark.mn-hl{background:color-mix(in srgb,var(--ac) 22%,transparent);color:inherit
 .cdq{margin:0 0 12px}.cdq a{min-height:40px;font-size:.82rem}
 @media(max-width:340px){.tg{gap:12px}.tu+.tu::before{left:-9px}}
 .cdh b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cdbt{padding:8px 6px}
-/* === v15: hitung mundur sebagai strip satu baris === */
-#cd{margin:0 0 12px}#cd[hidden]{display:none}
-#cd .cdb{display:flex;align-items:center;gap:8px;box-sizing:border-box;min-height:40px;margin:0;padding:4px 10px 4px 12px;border-radius:999px;color:var(--tx);text-decoration:none}
-#cd .cdb:active{background:var(--anb)}
-#cd .cdx{flex:1;min-width:0;display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0}
-#cd .cdi{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--cc) 13%,transparent);color:var(--cc)}
-#cd .cdi svg{width:15px;height:15px}
-#cd .cdx>b{flex:1;min-width:0;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cd .tg{flex:none;gap:6px;margin:0}
-#cd .tu b{font-size:.92rem;color:var(--cc)}
-#cd .tu span{font-size:.58rem}
-#cd .cdc{flex:none;display:grid;place-items:center;color:var(--mu)}#cd .cdc svg{width:16px;height:16px}
-@media(max-width:340px){#cd .cdx>b{font-size:.78rem}#cd .tg{gap:4px}}
 /* === v14 === */
 .lyn{position:relative}.lyn .lyx{position:absolute;top:8px;right:8px;width:13px;height:13px;color:var(--mu);opacity:.8}
 /* === v13: beranda ringkas === */
 .ld-sw{position:relative}.ld-sw svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--mu);pointer-events:none}
 .ld-q{background:var(--card);padding-left:42px}
-.ld-hd{display:flex;flex-direction:column;gap:1px;margin:16px 0 0}.ld-hd .mu{font-size:.84rem;line-height:1.35}.ld-hd .ld-s2{display:block;font-size:.78rem;margin-top:1px;font-variant-numeric:tabular-nums}
+.ld-hd{display:flex;flex-direction:column;gap:1px;margin:16px 0 0}.ld-hd .mu{font-size:.84rem;line-height:1.35}
 .ld-grid{grid-template-columns:repeat(9,1fr);gap:5px;margin-top:10px}
 .ld-sem{padding:0;min-height:44px;border-radius:12px;display:grid;place-items:center}.ld-sem b{font-size:1.1rem;line-height:1}
 .ld-sem.ok{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--card))}
@@ -1066,7 +1053,7 @@ o.addEventListener('click',()=>{if(!lock)hide()})})();</script>
 <div class="hdl"><img class="mk" src="pgsd-logo-simbol.png" alt="" aria-hidden="true" width="50" height="46"><div class="tg"><b>PGSD Learning Hub</b><div class="mu">Latihan Soal UAS &middot; Universitas Terbuka</div></div></div>
 <div class="lp-cols"><div id="cd"></div><div class="lp-a"><div id="rsm"></div>
 
-<div class="card" id="semc"><div class="ld-sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input class="ld-q" id="semq" type="search" placeholder="Cari kode atau nama mata kuliah" aria-label="Cari mata kuliah" autocomplete="off"></div><div class="ld-hd"><b>Semester</b><span class="mu">Soal tersedia untuk semester 4 &amp; 5<span class="ld-s2">1.533 soal</span></span></div><div class="ld-grid" id="semg"></div></div>
+<div class="card" id="semc"><div class="ld-sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input class="ld-q" id="semq" type="search" placeholder="Cari kode atau nama mata kuliah" aria-label="Cari mata kuliah" autocomplete="off"></div><div class="ld-hd"><b>Semester</b><span class="mu">Semester 4 &amp; 5 &middot; 1.533 soal</span></div><div class="ld-grid" id="semg"></div></div>
 <div class="card" id="lcard" hidden><div class="ld-lh"><div class="mu" id="lttl" aria-live="polite">Mata kuliah</div><button type="button" class="ld-x" id="lx" aria-label="Tutup daftar mata kuliah">Tutup <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="mu ld-lg">Progres: soal yang pernah dijawab benar dari total soal.</div><div class="sl" id="lst"></div><div class="mu" id="lnone" hidden></div></div>
 <div class="card"><b>Layanan UT</b><div class="lyg"><a class="lyn" href="https://myut.ut.ac.id/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg><span><b>MyUT</b><span class="mu">Portal akun</span></span><svg class="lyx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a><a class="lyn" id="mdut" href="https://pustaka.ut.ac.id/lib/ruangbaca" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5Z"/><path d="M12 6v13.5"/></svg><span><b>Modul</b><span class="mu">RBV / PDF</span></span><svg class="lyc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="lyn" href="https://elearning.ut.ac.id/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span><b>Tuton</b><span class="mu">Kelas Online</span></span><svg class="lyx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a><a class="lyn" href="https://silayar.ut.ac.id/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span><b>Silayar</b><span class="mu">Kelas Offline</span></span><svg class="lyx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></div></div>
 </div><div class="lp-b">
@@ -2199,12 +2186,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet)go('h
 (function(){
 var SEMS=window.__CAT.courses.reduce(function(m,c){(m[c.sem]=m[c.sem]||[]).push(c.code);return m},{});
 var g=document.getElementById('semg'),q=document.getElementById('semq'),lc=document.getElementById('lcard'),tt=document.getElementById('lttl'),ln=document.getElementById('lnone'),lg=lc.querySelector('.ld-lg'),lst=document.getElementById('lst'),cur=SEMS[5]?5:0,open=false;
-(function(){var C=window.__CAT,h=document.querySelector('#semc .ld-hd .mu');if(!h)return;var sm=Object.keys(SEMS).sort();
-var tx=sm.length>1?'semester '+sm.slice(0,-1).join(', ')+' & '+sm[sm.length-1]:'semester '+sm.join('');
-var n=C.subjects.reduce(function(t,x){return t+x.n},0).toLocaleString('id-ID')+' soal';
-var u=String(C.updated||'').split('-'),MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-if(u.length===3&&MN[+u[1]-1])n+=' \u00b7 diperbarui '+MN[+u[1]-1]+' '+u[0];
-h.textContent='Soal tersedia untuk '+tx;var s2=document.createElement('span');s2.className='ld-s2';s2.textContent=n;h.append(s2)})();
+(function(){var C=window.__CAT,h=document.querySelector('#semc .ld-hd .mu');if(!h)return;var sm=Object.keys(SEMS).sort();h.textContent='Semester '+sm.join(' & ')+' \u00b7 '+C.subjects.reduce(function(t,x){return t+x.n},0).toLocaleString('id-ID')+' soal';var u=String(C.updated||'').split('-');if(u.length===3)h.textContent+=' \u00b7 diperbarui '+['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][+u[1]-1]})();
 try{var sv=parseInt(localStorage.getItem('kuis_sem'),10);if(sv>=1&&sv<=9){cur=sv;open=true}}catch(e){}
 function saveSem(){try{if(open)localStorage.setItem('kuis_sem',String(cur));else localStorage.removeItem('kuis_sem')}catch(e){}}
 function codeOf(a){var c=a.querySelector('.sc');return c?c.textContent.trim():''}
@@ -2246,18 +2228,18 @@ function paint(){var now=Date.now(),mn=1/0;for(var i=0;i<its.length;i++){var it=
   it.g.classList.toggle('nos',ms>864e5);if(it.w)it.w.hidden=ms>864e5;
   if(it.on){var tot=Math.round((it.T+1-it.S)/864e5),d=Math.min(tot,Math.max(1,Math.floor((now-it.S)/864e5)+1));it.bd.textContent='Hari ke-'+d+'/'+tot}}
   if(qb)qb.hidden=mn>3*864e5}
-function render(){clearInterval(tm);its=[];qb=null;box.textContent='';box.hidden=false;
+function render(){clearInterval(tm);its=[];qb=null;box.textContent='';
   var L=window.uasAll?window.uasAll():[],MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],f2=function(d){return d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear()};
-  var c=el('a','cdb');c.href='https://fkip.ut.ac.id/kalender-akademik/';c.onclick=function(e){e.preventDefault();if(window.mnGo)window.mnGo('jadwal');else window.__kalQ=1};
-  if(!L.length){box.hidden=true;return}
-  L.forEach(function(A){var x=el('div','cdx'),bd=el('span','');
+  var c=el('div','cdb');
+  if(!L.length){var h=el('div','cdh');h.append(icon(),el('b','','Jadwal terdekat'));c.append(h);var m0=el('div','cdm');m0.append(el('b','','Tidak ada jadwal mendatang'),el('span','mu',window.__JD.items.length?'Semua jadwal tahun akademik '+window.__JD.tahun+' sudah lewat.':'Jadwal belum bisa dimuat. Periksa koneksi internet.'));c.append(m0);box.append(c);return}
+  L.forEach(function(A){var x=el('div','cdx'),t=el('div','cdt'),bd=el('span','',A.on?'Berlangsung':'Akan datang');t.append(icon('i',A.k),el('b','',A.t),bd);
     var T=A.on?new Date(A.f.getFullYear(),A.f.getMonth(),A.f.getDate(),23,59,59,999).getTime():A.s.getTime(),nums=[];
-    var g=el('div','tg');g.setAttribute('role','timer');g.setAttribute('aria-live','off');
+    var g=el('div','tg');g.setAttribute('role','timer');g.setAttribute('aria-live','off');g.setAttribute('aria-label',A.t+(A.on?' berakhir dalam ':' dimulai dalam ')+Math.ceil((T-Date.now())/864e5)+' hari');
     g.append(tile('HARI',nums),tile('JAM',nums),tile('MNT',nums),tile('DTK',nums));
-    x.append(icon('span',A.k),el('b','',A.on?A.t+' \u00b7 berakhir':A.t),g);
-    c.setAttribute('aria-label','Kalender akademik: '+A.t+(A.on?' berakhir dalam ':' dimulai dalam ')+Math.ceil((T-Date.now())/864e5)+' hari');
-    c.append(x);its.push({T:T,S:A.s.getTime(),n:nums,x:x,on:A.on,g:g,w:null,bd:bd})});
-  var ch=el('span','cdc');ch.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';c.append(ch);
+    var nf=el('div','cdn');nf.append(el('span','',A.on?'Berakhir':'Mulai'),el('b','',f2(A.on?A.f:A.s)));
+    var v=el('div','cdv');v.append(g,nf);x.append(t,v);
+    var wm=el('div','cdw',(A.on?'Hari terakhir ujian. Pastikan koneksi dan baterai aman.':A.k==='ujian'?'Ujian dimulai kurang dari 24 jam lagi. Pastikan koneksi dan baterai aman.':'Dimulai kurang dari 24 jam lagi.'));wm.hidden=true;x.append(wm);
+    c.append(x);its.push({T:T,S:A.s.getTime(),n:nums,x:x,on:A.on,g:g,w:wm,bd:bd})});
   box.append(c);paint();tm=setInterval(paint,1000)}
 render();document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
 })();</script>
