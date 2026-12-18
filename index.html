@@ -1127,8 +1127,7 @@ function home(){updSub();if(!CUR.data){const aw=document.getElementById('appw');
   ORD.map(c=>SUBJ.find(x=>x.code===c&&x.ver===VER.k)).filter(Boolean).forEach(s=>{const b=$('button','sr'+(s===CUR?' on':''));const m=mCount(s),t=s.n,sn=$('span','sn'),pg=$('span','spg'),tr=$('span','spt'),fi=$('i');fi.style.width=pct(m,t)+'%';tr.append(fi);pg.append(tr,$('span','spn',(()=>{const f=rdF(s),k=nsOf(s).filter(n=>f.has(n)).length;return m+'/'+t+(k?' \u00b7 '+k+' ragu':'')})()));sn.append(FULL[s.code]||s.title,pg);b.append($('span','sc',s.code),sn);b.onclick=()=>{CUR=s;LS.set('kuis_cur',s.id);home()};tb.append(b)});if(FOCUS){const fh=$('div','fcs');fh.append($('b','',CUR.code),$('span','',' \u00b7 '+(FULL[CUR.code]||CUR.title)),$('span','mu',' ('+VER.n+')'));sc.append(fh);const oth=SUBJ.find(x=>x.code===CUR.code&&x.ver!==CUR.ver);if(oth){const lk=$('a','fcl','Buka '+VERS[oth.ver].n+' ('+oth.n+' soal)');lk.href='#'+oth.id.replace(/_/g,'-');lk.onclick=e=>{e.preventDefault();lpGo(oth.id)};sc.append(lk)}const al=$('a','fcl','Pilih mata kuliah lain');al.href='#';al.onclick=e=>{e.preventDefault();lpGo(null)};sc.append(al)}else sc.append(tb);const rz=$('div','row'),rb=$('button','mulai','Reset progres '+CUR.code);rz.style.marginTop='8px';let ra=false;rb.onclick=()=>{if(!ra){ra=true;rb.textContent='Hapus progres & sesi tersimpan '+CUR.code+'? Ketuk lagi';rb.classList.add('arm');return}LS.del(MK(CUR));LS.del(WK(CUR));wipe();home()};rz.append(rb);sc.append(rz);
   const c=$('div','card'),mods=modsOf(D());
   c.append($('div','eyb',CUR.code),$('h1','',FULL[CUR.code]||CUR.title),$('div','mu','Soal pilihan ganda dengan pembahasan per nomor'));
-  {const l=$('button','btn g','Belum siap latihan? Baca ringkasan');l.type='button';l.style.cssText='display:block;width:100%;margin:12px 0 0;text-align:center;font-size:.9rem';
-    l.onclick=()=>{const mc=document.getElementById('modcard');if(!mc)return;mc.querySelector('details').open=true;mc.scrollIntoView({behavior:'smooth',block:'start'})};c.append(l)}
+
   let mode='p',advOpen=false;const mt=$('div','seg seg-mode'),cfg=$('div');
   const draw=()=>{mt.replaceChildren();[['p','Mode latihan','Pembahasan langsung'],['e','Mode ujian','Timer \u00b7 nilai di akhir']].forEach(([k,l,s2])=>{const b=$('button','sgb'+(k===mode?' on':''));b.type='button';b.setAttribute('aria-pressed',k===mode?'true':'false');b.append($('b','',l),$('span','',s2));b.onclick=()=>{mode=k;draw()};mt.append(b)});
     cfg.replaceChildren();
@@ -1148,13 +1147,13 @@ function home(){updSub();if(!CUR.data){const aw=document.getElementById('appw');
     const r2=$('div','row');r2.append(go);if(mode==='p'){const qk=$('button','btn g wide','Latihan cepat 10 soal');qk.type='button';qk.onclick=()=>{const mk=mastered(CUR);let b=D().filter(q=>!mk.has(q.n));if(!b.length)b=D();start(shuf(b).slice(0,10),'p',0)};r2.append(qk)}cfg.append(r2,dt)};
   draw();c.append($('div','sgl','Mode belajar'),mt,cfg);if(window.kartuCetak)c.append(window.kartuCetak(CUR,D()));
    {const pf=rdF(CUR),nts=rdN(CUR),pw=rdW(CUR),fl=D().filter(q=>pf.has(q.n)),nl=D().filter(q=>nts[q.n]),wr=D().filter(q=>pw.has(q.n));
-    {const d=$('div','w');d.append($('div','v','Koleksi saya'),$('div','mu','Soal yang perlu diulang: jawaban salah, tanda ragu, dan catatan Anda terkumpul otomatis di sini.'));
+    {const d=$('div','w');d.append($('div','v','Koleksi saya'),$('div','mu',(fl.length||nl.length||wr.length)?'Soal yang perlu diulang: jawaban salah, tanda ragu, dan catatan Anda terkumpul otomatis di sini.':'Belum ada soal tersimpan. Soal yang salah dijawab, ditandai ragu, atau diberi catatan akan muncul di sini.'));
       const r=$('div','row');
       if(wr.length){const b=$('button','btn g','\u2717 Ulangi soal yang pernah salah ('+wr.length+')');b.onclick=()=>start(shuf(wr),'p',0);r.append(b)}
       if(fl.length){const b=$('button','btn g','Latih soal ragu ('+fl.length+')');b.prepend(flag(),' ');b.onclick=()=>start(shuf(fl),'p',0);r.append(b);
         const x=$('button','btn g','Kosongkan tanda ragu');let a=false;x.onclick=()=>{if(!a){a=true;x.textContent='Yakin? Ketuk lagi';return}wrF(CUR,new Set());home()};r.append(x)}
       if(nl.length){const b=$('button','btn g','\ud83d\udcdd Latih soal bercatatan ('+nl.length+')');b.onclick=()=>start(shuf(nl),'p',0);r.append(b)}
-      if(r.children.length)d.append(r);else d.append($('div','mu','Belum ada soal. Soal yang salah dijawab, ditandai ragu, atau diberi catatan akan tersimpan di sini.'));
+      if(r.children.length)d.append(r);
       if(wr.length){const mset=mastered(CUR),mm=modsOf(D()).map(m=>{const all=D().filter(q=>q.mod===m);return {m,all,bad:wr.filter(q=>q.mod===m),ok:all.filter(q=>mset.has(q.n)).length}}).filter(x=>x.bad.length).sort((x,y)=>y.bad.length-x.bad.length||x.m-y.m).slice(0,5);
         if(mm.length>1){const t=$('div','v','Soal salah per modul');t.style.marginTop='14px';d.append(t,$('div','mu','Modul dengan soal salah terbanyak ada di atas.'));
           mm.forEach(x=>{const row=$('div','mrow'),mi=$('div','mi'),mt=$('div','mt'),br=$('div','bar'),f=$('i');f.style.width=pct(x.ok,x.all.length)+'%';br.append(f);
