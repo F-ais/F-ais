@@ -45,7 +45,11 @@ export async function ambilSoal(id, v) {
   if (v != null) { // pakai salinan di perangkat bila versinya sama (hemat kuota, bisa offline)
     try { const c = await getDocFromCache(ref); if (c.exists() && c.data().v === v) return JSON.parse(c.data().json); } catch (e) {}
   }
-  const s = await getDoc(ref);
+  let s;
+  try { s = await getDoc(ref); } catch (e) {
+    if (e.code === 'permission-denied') throw new Error('Akses akun ini belum disetujui atau sudah dinonaktifkan. Hubungi admin.');
+    throw e;
+  }
   if (!s.exists()) throw new Error('Soal ' + id + ' belum diunggah');
   return JSON.parse(s.data().json);
 }
@@ -88,11 +92,18 @@ export function gerbang() {
       navigator.storage?.persist?.().catch(() => {});
       const ulang = ['Cek lagi', () => location.reload(), true], ganti = ['Ganti akun', keluar];
       try {
-        let boleh = user.email === ADMIN;
+        let boleh = user.email === ADMIN, blok = false;
         if (!boleh) {
           const ref = doc(db, 'users', user.uid), s = await getDoc(ref);
           if (!s.exists()) await setDoc(ref, { nama: user.displayName || '', email: user.email, daftar: serverTimestamp(), disetujui: false });
-          else boleh = s.data().disetujui === true;
+          else { boleh = s.data().disetujui === true; blok = s.data().diblokir === true; }
+        }
+        if (blok) {
+          clearTimeout(tunggu);
+          layar('Akses dinonaktifkan', 'Akun ' + user.email + ' tidak dapat membuka soal. Hubungi admin bila ini keliru.', [
+            ['Hubungi admin', 'https://wa.me/6285201197548?text=' + encodeURIComponent('Halo admin, akses akun saya dinonaktifkan: ' + user.email)],
+            ganti]);
+          return;
         }
         const buka = boleh && await bolehBuka(user);
         clearTimeout(tunggu);
@@ -117,6 +128,31 @@ export function gerbang() {
   });
 }
 
+// Satu email bisa punya lebih dari satu dokumen (UID berbeda): gabungkan per email
+function gabungPengguna(arr) {
+  const m = new Map();
+  arr.forEach(u => {
+    const k = (u.email || u.id).toLowerCase(), g = m.get(k);
+    if (!g) { m.set(k, { ...u, ids: [u.id], daftar0: u.daftar }); return; }
+    g.ids.push(u.id);
+    g.disetujui = g.disetujui === true || u.disetujui === true;
+    g.pengawas = g.pengawas === true || u.pengawas === true;
+    g.diblokir = g.diblokir === true || u.diblokir === true;
+    if ((u.daftar?.seconds || 0) > (g.daftar?.seconds || 0)) g.daftar = u.daftar;
+    if (u.daftar?.seconds && (!g.daftar0?.seconds || u.daftar.seconds < g.daftar0.seconds)) g.daftar0 = u.daftar;
+    if (!g.nama && u.nama) g.nama = u.nama;
+  });
+  return [...m.values()];
+}
+const statusPengguna = u => u.diblokir === true ? 'diblokir' : u.disetujui === true ? 'disetujui' : 'menunggu';
+// Admin: pantau jumlah pendaftar yang menunggu persetujuan. Mengembalikan fungsi untuk berhenti.
+export function pantauMenunggu(cb) {
+  if (auth.currentUser?.email !== ADMIN) return () => {};
+  return onSnapshot(collection(db, 'users'), s => {
+    cb(gabungPengguna(s.docs.map(d => ({ id: d.id, ...d.data() }))).filter(u => statusPengguna(u) === 'menunggu').length);
+  }, () => cb(0));
+}
+
 // Daftar pengguna untuk admin (akses tetap dibatasi oleh aturan Firestore)
 export function kelolaPengguna() {
   if (auth.currentUser?.email !== ADMIN) return;
@@ -134,26 +170,14 @@ export function kelolaPengguna() {
   lengket.style.cssText = 'position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(16px + env(safe-area-inset-top,0px)) 0 6px';
   cari.type = 'search'; cari.placeholder = 'Cari nama atau email'; cari.setAttribute('aria-label', cari.placeholder);
   cari.style.cssText = 'width:100%;box-sizing:border-box;margin:10px 0 0;padding:11px;font:inherit;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:inherit';
-  let data = [], disetujui = false, kunci = false, stop = () => {};
+  let data = [], catatan = {}, tab = 'menunggu', kunci = false, stop = () => {};
   const atas = baris(); atas.style.cssText = 'display:flex;gap:8px;align-items:center;margin-top:0';
   const judul = el('h2', '', 'Kelola pengguna'); judul.style.cssText = 'flex:1;margin:0';
   const tutup = tombol('Tutup', false, () => { stop(); layer.remove(); }); tutup.style.flex = 'none';
   atas.append(judul, tutup); lengket.append(atas, tabs, cari); isi.append(lengket, kk, info, daftar); layer.append(isi); document.body.append(layer);
   const gagal = e => { info.textContent = e.code === 'permission-denied' ? 'Ditolak database. Periksa Rules di Firestore.' : 'Gagal: ' + (e.code || e.message); };
-  // Satu email bisa punya lebih dari satu dokumen (UID berbeda): gabungkan, lalu semua aksi berlaku ke semua dokumen itu
-  const gabung = arr => {
-    const m = new Map();
-    arr.forEach(u => {
-      const k = (u.email || u.id).toLowerCase(), g = m.get(k);
-      if (!g) { m.set(k, { ...u, ids: [u.id] }); return; }
-      g.ids.push(u.id);
-      g.disetujui = g.disetujui === true || u.disetujui === true;
-      g.pengawas = g.pengawas === true || u.pengawas === true;
-      if ((u.daftar?.seconds || 0) > (g.daftar?.seconds || 0)) g.daftar = u.daftar;
-      if (!g.nama && u.nama) g.nama = u.nama;
-    });
-    return [...m.values()];
-  };
+  // Semua aksi berlaku ke semua dokumen dengan email yang sama
+  const gabung = gabungPengguna;
   const ubah = (u, f) => Promise.all(u.ids.map(id => updateDoc(doc(db, 'users', id), f))).catch(gagal);
   const gambarKunci = () => {
     const b = kecil(kunci ? 'Buka kunci' : 'Kunci soal', !kunci, () => {
@@ -167,29 +191,54 @@ export function kelolaPengguna() {
     kk.replaceChildren(r);
   };
   gambarKunci();
+  const status = statusPengguna;
+  const tgl = t => t?.toDate ? t.toDate().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const alasanDari = u => u.ids.map(id => catatan[id]).find(Boolean) || '';
+  const simpanCatatan = (u, t) => Promise.all(u.ids.map(id => t
+    ? setDoc(doc(db, 'catatan_admin', id), { alasan: t, email: u.email, waktu: serverTimestamp() })
+    : deleteDoc(doc(db, 'catatan_admin', id))));
   const gambar = () => {
-    const sem = gabung(data), n = sem.filter(u => u.disetujui !== true).length;
-    tabs.replaceChildren(...[[false, 'Menunggu (' + n + ')'], [true, 'Disetujui (' + (sem.length - n) + ')']].map(([v, t]) => tombol(t, v === disetujui, () => { disetujui = v; gambar(); })));
+    const sem = gabung(data), hit = { menunggu: 0, disetujui: 0, diblokir: 0 };
+    sem.forEach(u => hit[status(u)]++);
+    tabs.replaceChildren(...[['menunggu', 'Menunggu'], ['disetujui', 'Disetujui'], ['diblokir', 'Diblokir']].map(([v, t]) => { const b = kecil(t + ' (' + hit[v] + ')', v === tab, () => { tab = v; gambar(); }); b.style.fontSize = '.82rem'; b.style.padding = '6px 4px'; return b; }));
     const q = cari.value.trim().toLowerCase();
-    const list = sem.filter(u => (u.disetujui === true) === disetujui && ((u.nama || '') + ' ' + u.email).toLowerCase().includes(q))
+    const list = sem.filter(u => status(u) === tab && ((u.nama || '') + ' ' + u.email).toLowerCase().includes(q))
       .sort((a, b) => (b.daftar?.seconds || 0) - (a.daftar?.seconds || 0));
     info.textContent = q ? list.length + ' hasil untuk "' + cari.value.trim() + '"' : sem.length + ' pendaftar';
-    daftar.replaceChildren(...(list.length ? list.map(u => {
+    const blokir = u => kecil('Blokir', false, () => {
+      const a = prompt('Blokir ' + u.email + '?\nTulis alasan (opsional, hanya terlihat admin), lalu tekan OK. Tekan Batal untuk membatalkan.');
+      if (a === null) return;
+      Promise.all(u.ids.map(id => updateDoc(doc(db, 'users', id), { diblokir: true }))).then(() => simpanCatatan(u, a.trim())).catch(gagal);
+    }, true);
+    const semua = [];
+    if (tab === 'menunggu' && list.length > 1) {
+      const sb = kecil('Setujui semua (' + list.length + ')', true, () => { if (confirm('Setujui ' + list.length + ' pendaftar' + (q ? ' sesuai pencarian' : '') + '?')) Promise.all(list.map(u => ubah(u, { disetujui: true }))); });
+      sb.style.cssText = 'display:block;width:100%;min-height:42px;margin-top:8px'; semua.push(sb);
+    }
+    daftar.replaceChildren(...semua, ...(list.length ? list.map(u => {
       const c = el('div', 'card'), r = baris(), judulU = el('b', '', u.nama || '(tanpa nama)');
       c.style.cssText = 'margin-top:8px;padding:12px 14px;overflow-wrap:anywhere';
       if (u.pengawas === true) judulU.append(lencana('Pengawas'));
       if (u.ids.length > 1) judulU.append(lencana(u.ids.length + ' akun', 'var(--wn)'));
-      r.style.marginTop = '8px';
-      if (disetujui) r.append(kecil(u.pengawas === true ? 'Cabut pengawas' : 'Jadikan pengawas', false, () => ubah(u, { pengawas: u.pengawas !== true })),
-        kecil('Cabut akses', false, () => { if (confirm('Cabut akses ' + u.email + '?')) ubah(u, { disetujui: false }); }, true));
-      else r.append(kecil('Setujui', true, () => ubah(u, { disetujui: true })),
-        kecil('Tolak', false, () => { if (confirm('Hapus pendaftaran ' + u.email + '?')) Promise.all(u.ids.map(id => deleteDoc(doc(db, 'users', id)))).catch(gagal); }, true));
-      c.append(judulU, el('div', 'mu', u.email), r);
+      r.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:8px';
+      if (tab === 'disetujui') r.append(kecil(u.pengawas === true ? 'Cabut pengawas' : 'Jadikan pengawas', false, () => ubah(u, { pengawas: u.pengawas !== true })),
+        kecil('Cabut akses', false, () => { if (confirm('Cabut akses ' + u.email + '?')) ubah(u, { disetujui: false }); }, true), blokir(u));
+      else if (tab === 'menunggu') r.append(kecil('Setujui', true, () => ubah(u, { disetujui: true })),
+        kecil('Tolak', false, () => { if (confirm('Hapus pendaftaran ' + u.email + '?')) Promise.all(u.ids.map(id => deleteDoc(doc(db, 'users', id)))).catch(gagal); }, true), blokir(u));
+      else r.append(kecil('Buka blokir', true, () => { if (confirm('Buka blokir ' + u.email + '? Statusnya kembali seperti sebelum diblokir.')) Promise.all(u.ids.map(id => updateDoc(doc(db, 'users', id), { diblokir: false }))).then(() => simpanCatatan(u, '')).catch(gagal); }),
+        kecil('Ubah catatan', false, () => { const a = prompt('Alasan blokir ' + u.email + ' (kosongkan untuk menghapus):', alasanDari(u)); if (a !== null) simpanCatatan(u, a.trim()).catch(gagal); }));
+      Array.from(r.children).forEach(b => { b.style.flex = '1 1 110px'; });
+      c.append(judulU, el('div', 'mu', u.email));
+      const tg = tgl(u.daftar0 || u.daftar);
+      if (tg) { const d = el('div', 'mu', 'Daftar ' + tg); d.style.fontSize = '.78rem'; c.append(d); }
+      if (tab === 'diblokir') { const al = alasanDari(u); const d = el('div', '', al ? 'Alasan: ' + al : 'Tanpa catatan alasan'); d.style.cssText = 'margin-top:6px;font-size:.85rem;color:' + (al ? 'var(--no)' : 'var(--mu)'); c.append(d); }
+      c.append(r);
       return c;
     }) : [el('p', 'mu', 'Tidak ada pengguna di daftar ini.')]));
   };
   cari.oninput = gambar;
   const s1 = onSnapshot(collection(db, 'users'), s => { data = s.docs.map(d => ({ id: d.id, ...d.data() })); gambar(); }, gagal);
   const s2 = onSnapshot(doc(db, 'config', 'ujian'), s => { kunci = s.exists() && s.data().kunci === true; gambarKunci(); }, gagal);
-  stop = () => { s1(); s2(); };
+  const s3 = onSnapshot(collection(db, 'catatan_admin'), s => { catatan = {}; s.docs.forEach(d => { catatan[d.id] = d.data().alasan || ''; }); gambar(); }, e => console.warn('catatan_admin:', e.code));
+  stop = () => { s1(); s2(); s3(); };
 }
