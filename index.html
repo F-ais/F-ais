@@ -685,6 +685,11 @@ div.a11y-row{cursor:default}
 .set-akun{padding:14px;margin:0}.set-pf{display:flex;align-items:center;gap:12px}.set-id{display:flex;flex-direction:column;flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}.set-id .mu{font-size:.8rem}
 .set-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--onac);font-weight:750;font-size:1.15rem}
 .set-tag{flex:none;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--anb);color:var(--ac)}
+.set-lnk{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;min-height:60px;background:none;border:0;border-top:1px solid var(--bd);color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.set-grp>.set-lnk:first-child{border-top:0}.set-lnk .set-id b{font-weight:700}.set-ch{flex:none;color:var(--mu);display:grid;place-items:center}
+@media (hover:hover){.set-lnk:hover{background:var(--anb)}}
+.set-lnk:active{background:var(--anb)}
+.mn-btn.set-out{margin-top:24px;color:var(--no);border-color:var(--no);background:var(--card)}
 .set-bt{display:flex;gap:8px;margin-top:12px}.set-bt .mn-btn.pri{flex:2}.set-bt .mn-btn{flex:1;margin:0;width:auto;min-height:44px}
 .set-grp{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden}
 .set-grp>.advd.set-sec{margin:0;border:0;border-radius:0;padding:0 14px}.set-grp>.set-sec+.set-sec{border-top:1px solid var(--bd)}
@@ -1740,17 +1745,22 @@ function viewTentang(w){
   var us=window.LOGIN.auth.currentUser,adm=us.email===window.LOGIN.ADMIN,ak=card('',[]);ak.classList.add('set-akun');
   var pf=el('div','set-pf'),av=el('span','set-av',(us.displayName||us.email).charAt(0).toUpperCase()),id=el('span','set-id');av.setAttribute('aria-hidden','true');
   id.append(el('b','',us.displayName||us.email.split('@')[0]),el('span','mu',us.email));pf.append(av,id,el('span','set-tag',adm?'Admin':'Pengguna'));ak.append(pf);
-  var bt=el('div','set-bt'),kl=el('button','mn-btn','Keluar');kl.type='button';kl.onclick=function(){if(confirm('Keluar dari akun ini?'))window.LOGIN.keluar()};
-  if(adm){var kp=el('button','mn-btn pri','Kelola pengguna');kp.type='button';kp.onclick=function(){window.LOGIN.kelolaPengguna()};var up=el('button','mn-btn','Unggah soal');up.type='button';up.onclick=function(){window.open('upload.html','_blank','noopener')};bt.append(kp,up)}
-  bt.append(kl);ak.append(bt);
+  var kl=el('button','mn-btn set-out','Keluar dari akun');kl.type='button';kl.onclick=function(){if(confirm('Keluar dari akun ini?'))window.LOGIN.keluar()};
   var ico={t:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/>',d:'<path d="M12 4v11m-4-4 4 4 4-4M5 20h14"/>',b:'<circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="m8.3 11 6.4-4M8.3 13l6.4 4"/>',s:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>',i:'<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.1"/>'};
   var lipat=function(d,k,judul,ket,isiEl){var m=d.querySelector('summary'),c=el('span','set-ic'),tx=el('span','set-id');c.setAttribute('aria-hidden','true');c.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ico[k]+'</svg>';
     tx.append(el('b','',judul),el('span','mu',ket));m.replaceChildren(c,tx);d.classList.add('set-sec');d.setAttribute('name','set');if(isiEl){isiEl.classList.add('set-card');d.append(isiEl)}return d};
   var baru=function(){var d=el('details','advd');d.append(el('summary'));return d};
   var grup=function(judul,isi){var g=el('div','set-grp');g.append.apply(g,isi);w.append(el('h3','mn-sec',judul),g)};
   w.append(el('h3','mn-sec','Akun'),ak);
+  if(adm){var lnk=function(svg,jd,ket,fn){var b=el('button','set-lnk'),c=el('span','set-ic'),tx=el('span','set-id'),ch=el('span','set-ch');b.type='button';c.setAttribute('aria-hidden','true');ch.setAttribute('aria-hidden','true');
+      c.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+svg+'</svg>';
+      ch.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+      tx.append(el('b','',jd),el('span','mu',ket));b.append(c,tx,ch);b.onclick=fn;return b};
+    grup('Admin',[lnk('<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a3 3 0 1 0 0-6M21 20c0-2.6-1.6-4.8-4-5.6"/>','Kelola pengguna','Setujui, atur pengawas, kunci soal',function(){window.LOGIN.kelolaPengguna()}),
+      lnk('<path d="M12 16V5m-4 4 4-4 4 4M5 20h14"/>','Unggah soal','Tambah atau perbarui bank soal',function(){window.open('upload.html','_blank','noopener')})])}
   grup('Preferensi',[lipat(baru(),'t','Tampilan','Ukuran teks, mode gelap, kontras',ax),lipat(baru(),'d','Data dan cadangan','Simpan atau pulihkan progres',dc)]);
   grup('Lainnya',[lipat(baru(),'s','Sumber belajar resmi','Modul dan perpustakaan UT',sk),lipat(baru(),'b','Bagikan aplikasi','Kirim tautan ke teman',sc)]);
+  w.append(kl);
 }
 /* === Kalender akademik UT: memakai kelas gaya yang sama dengan menu lain (tanpa Shadow DOM) === */
 /* Data jadwal dimuat dari jadwal.json (window.__JD): tahun akademik dan daftar kegiatan.

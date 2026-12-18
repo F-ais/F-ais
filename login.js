@@ -122,43 +122,69 @@ export function kelolaPengguna() {
   if (auth.currentUser?.email !== ADMIN) return;
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const tombol = (t, utama, f) => { const b = el('button', 'btn' + (utama ? '' : ' g'), t); b.type = 'button'; b.style.flex = '1'; b.onclick = f; return b; };
+  const kecil = (t, utama, f, bahaya) => { const b = tombol(t, utama, f); b.style.cssText = 'flex:1 1 0;min-height:38px;padding:6px 10px;font-size:.88rem' + (bahaya ? ';color:var(--no);border-color:var(--no)' : ''); return b; };
   const baris = () => { const r = el('div'); r.style.cssText = 'display:flex;gap:8px;margin-top:10px'; return r; };
+  const lencana = (t, warna) => { const b = el('span', '', t); b.style.cssText = 'display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;font-size:.7rem;font-weight:700;vertical-align:middle;background:var(--anb,#e8ecfb);color:' + (warna || 'var(--ac)'); return b; };
   const layer = el('div'), isi = el('div'), info = el('p', 'mu', 'Memuat…'), tabs = baris(), cari = el('input'), daftar = el('div'), kk = el('div', 'card');
-  kk.style.marginTop = '10px';
-  layer.style.cssText = 'position:fixed;inset:0;z-index:10000;background:var(--bg);color:var(--tx);overflow:auto;padding:16px';
+  const lengket = el('div');
+  kk.style.cssText = 'margin-top:10px;padding:14px';
+  layer.style.cssText = 'position:fixed;inset:0;z-index:10000;background:var(--bg);color:var(--tx);overflow:auto;padding:0 16px 16px';
   layer.setAttribute('role', 'dialog'); layer.setAttribute('aria-label', 'Kelola pengguna');
   isi.style.cssText = 'max-width:520px;margin:auto';
+  lengket.style.cssText = 'position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(16px + env(safe-area-inset-top,0px)) 0 6px';
   cari.type = 'search'; cari.placeholder = 'Cari nama atau email'; cari.setAttribute('aria-label', cari.placeholder);
-  cari.style.cssText = 'width:100%;box-sizing:border-box;margin:10px 0;padding:11px;font:inherit;border-radius:10px;border:1px solid var(--bd);background:transparent;color:inherit';
+  cari.style.cssText = 'width:100%;box-sizing:border-box;margin:10px 0 0;padding:11px;font:inherit;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:inherit';
   let data = [], disetujui = false, kunci = false, stop = () => {};
-  const atas = baris(); atas.style.alignItems = 'center';
+  const atas = baris(); atas.style.cssText = 'display:flex;gap:8px;align-items:center;margin-top:0';
   const judul = el('h2', '', 'Kelola pengguna'); judul.style.cssText = 'flex:1;margin:0';
   const tutup = tombol('Tutup', false, () => { stop(); layer.remove(); }); tutup.style.flex = 'none';
-  atas.append(judul, tutup); isi.append(atas, kk, info, tabs, cari, daftar); layer.append(isi); document.body.append(layer);
+  atas.append(judul, tutup); lengket.append(atas, tabs, cari); isi.append(lengket, kk, info, daftar); layer.append(isi); document.body.append(layer);
   const gagal = e => { info.textContent = e.code === 'permission-denied' ? 'Ditolak database. Periksa Rules di Firestore.' : 'Gagal: ' + (e.code || e.message); };
+  // Satu email bisa punya lebih dari satu dokumen (UID berbeda): gabungkan, lalu semua aksi berlaku ke semua dokumen itu
+  const gabung = arr => {
+    const m = new Map();
+    arr.forEach(u => {
+      const k = (u.email || u.id).toLowerCase(), g = m.get(k);
+      if (!g) { m.set(k, { ...u, ids: [u.id] }); return; }
+      g.ids.push(u.id);
+      g.disetujui = g.disetujui === true || u.disetujui === true;
+      g.pengawas = g.pengawas === true || u.pengawas === true;
+      if ((u.daftar?.seconds || 0) > (g.daftar?.seconds || 0)) g.daftar = u.daftar;
+      if (!g.nama && u.nama) g.nama = u.nama;
+    });
+    return [...m.values()];
+  };
+  const ubah = (u, f) => Promise.all(u.ids.map(id => updateDoc(doc(db, 'users', id), f))).catch(gagal);
   const gambarKunci = () => {
-    const b = tombol(kunci ? 'Buka kunci soal' : 'Kunci soal sekarang', !kunci, () => {
+    const b = kecil(kunci ? 'Buka kunci' : 'Kunci soal', !kunci, () => {
       if (confirm(kunci ? 'Buka kunci? Semua pengguna yang disetujui bisa membuka soal lagi.' : 'Kunci soal? Hanya admin dan pengawas yang bisa membuka soal.'))
         setDoc(doc(db, 'config', 'ujian'), { kunci: !kunci, diubah: serverTimestamp() }).catch(gagal);
-    });
-    b.style.cssText = 'display:block;width:100%;margin-top:10px';
-    kk.replaceChildren(el('b', '', kunci ? 'Soal sedang DIKUNCI' : 'Soal terbuka'), el('div', 'mu', kunci ? 'Hanya admin dan pengawas yang bisa membuka soal.' : 'Semua pengguna yang disetujui bisa membuka soal.'), b);
+    }, !kunci);
+    b.style.flex = 'none'; b.style.minWidth = '110px';
+    const t = el('div'); t.append(el('b', '', kunci ? 'Soal DIKUNCI' : 'Soal terbuka'), el('div', 'mu', kunci ? 'Hanya admin dan pengawas yang bisa membuka.' : 'Semua pengguna yang disetujui bisa membuka.'));
+    t.style.flex = '1';
+    const r = el('div'); r.style.cssText = 'display:flex;gap:12px;align-items:center'; r.append(t, b);
+    kk.replaceChildren(r);
   };
   gambarKunci();
   const gambar = () => {
-    const n = data.filter(u => u.disetujui !== true).length;
-    info.textContent = data.length + ' pendaftar';
-    tabs.replaceChildren(...[[false, 'Menunggu (' + n + ')'], [true, 'Disetujui (' + (data.length - n) + ')']].map(([v, t]) => tombol(t, v === disetujui, () => { disetujui = v; gambar(); })));
+    const sem = gabung(data), n = sem.filter(u => u.disetujui !== true).length;
+    tabs.replaceChildren(...[[false, 'Menunggu (' + n + ')'], [true, 'Disetujui (' + (sem.length - n) + ')']].map(([v, t]) => tombol(t, v === disetujui, () => { disetujui = v; gambar(); })));
     const q = cari.value.trim().toLowerCase();
-    const list = data.filter(u => (u.disetujui === true) === disetujui && ((u.nama || '') + ' ' + u.email).toLowerCase().includes(q))
+    const list = sem.filter(u => (u.disetujui === true) === disetujui && ((u.nama || '') + ' ' + u.email).toLowerCase().includes(q))
       .sort((a, b) => (b.daftar?.seconds || 0) - (a.daftar?.seconds || 0));
+    info.textContent = q ? list.length + ' hasil untuk "' + cari.value.trim() + '"' : sem.length + ' pendaftar';
     daftar.replaceChildren(...(list.length ? list.map(u => {
-      const c = el('div', 'card'), r = baris(), ref = doc(db, 'users', u.id);
-      c.style.cssText = 'margin-top:10px;overflow-wrap:anywhere';
-      if (disetujui) r.append(tombol(u.pengawas === true ? 'Cabut pengawas' : 'Jadikan pengawas', u.pengawas !== true, () => updateDoc(ref, { pengawas: u.pengawas !== true }).catch(gagal)), tombol('Cabut akses', false, () => { if (confirm('Cabut akses ' + u.email + '?')) updateDoc(ref, { disetujui: false }).catch(gagal); }));
-      else r.append(tombol('Setujui', true, () => updateDoc(ref, { disetujui: true }).catch(gagal)),
-        tombol('Tolak', false, () => { if (confirm('Hapus pendaftaran ' + u.email + '?')) deleteDoc(ref).catch(gagal); }));
-      c.append(el('b', '', (u.nama || '(tanpa nama)') + (u.pengawas === true ? ' · Pengawas' : '')), el('div', 'mu', u.email), r);
+      const c = el('div', 'card'), r = baris(), judulU = el('b', '', u.nama || '(tanpa nama)');
+      c.style.cssText = 'margin-top:8px;padding:12px 14px;overflow-wrap:anywhere';
+      if (u.pengawas === true) judulU.append(lencana('Pengawas'));
+      if (u.ids.length > 1) judulU.append(lencana(u.ids.length + ' akun', 'var(--wn)'));
+      r.style.marginTop = '8px';
+      if (disetujui) r.append(kecil(u.pengawas === true ? 'Cabut pengawas' : 'Jadikan pengawas', false, () => ubah(u, { pengawas: u.pengawas !== true })),
+        kecil('Cabut akses', false, () => { if (confirm('Cabut akses ' + u.email + '?')) ubah(u, { disetujui: false }); }, true));
+      else r.append(kecil('Setujui', true, () => ubah(u, { disetujui: true })),
+        kecil('Tolak', false, () => { if (confirm('Hapus pendaftaran ' + u.email + '?')) Promise.all(u.ids.map(id => deleteDoc(doc(db, 'users', id)))).catch(gagal); }, true));
+      c.append(judulU, el('div', 'mu', u.email), r);
       return c;
     }) : [el('p', 'mu', 'Tidak ada pengguna di daftar ini.')]));
   };
