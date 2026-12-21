@@ -71,8 +71,14 @@ function layar(judul, teks, tombol, masukan) {
   c.append(img, h);
   if (masukan) {
     const sj = document.createElement('div'); sj.className = 'mu'; sj.textContent = 'Latihan Soal UAS · Universitas Terbuka';
-    sj.style.cssText = 'margin:-2px 0 16px;font-weight:600';
+    sj.style.cssText = 'margin:-2px 0 16px;font-size:.88rem;font-weight:500;color:var(--mu)';
     c.append(sj);
+  }
+  const email = auth.currentUser?.email;
+  if (email && teks.includes('\n' + email + '\n')) {
+    const [awal, akhir] = teks.split('\n' + email + '\n');
+    const b = document.createElement('b'); b.textContent = email; b.style.cssText = 'display:block;margin:4px 0;color:var(--tx)';
+    p.replaceChildren(awal, b, akhir);
   }
   c.append(p);
   tombol.forEach(([label, aksi, utama]) => {
@@ -84,22 +90,26 @@ function layar(judul, teks, tombol, masukan) {
     if (masukan) {
       // Tombol gaya Google: putih, ikon G ditanam langsung (tidak perlu berkas gambar)
       b.className = 'btn g';
-      b.style.cssText += ';gap:10px;background:#fff;color:#1f1f1f;border:1px solid #747775';
+      b.style.cssText += ';gap:10px;background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:8px;font-weight:500';
       const g = document.createElement('span'); g.style.cssText = 'display:flex;flex:none'; g.innerHTML = IKON_G;
       const t = document.createElement('span'); t.textContent = label; t.className = 'lbl';
       b.replaceChildren(g, t);
     }
+    if (!masukan && label === 'Ganti akun') {
+      b.className = '';
+      b.style.cssText = 'display:block;margin:14px auto 0;min-height:44px;padding:8px 16px;background:none;border:0;font:inherit;color:var(--mu);text-decoration:underline;cursor:pointer';
+    } else if (!masukan && !utama) b.style.borderColor = 'var(--mu)';
     c.append(b);
   });
   if (masukan) {
-    const k = document.createElement('p'); k.className = 'mu'; k.textContent = 'Nama dan email Anda dicatat untuk mengatur akses.';
+    const k = document.createElement('p'); k.className = 'mu'; k.textContent = 'Nama dan email Anda disimpan untuk mengatur akses.';
     k.style.cssText = 'font-size:.8rem;line-height:1.5;margin:14px 0 0';
     const f = document.createElement('div'); f.className = 'mu';
     f.style.cssText = 'font-size:.8rem;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)';
     const a = document.createElement('a'); a.className = 'wa'; a.textContent = 'Hubungi admin';
     a.href = 'https://wa.me/6285201197548?text=' + encodeURIComponent('Halo admin, saya butuh bantuan untuk masuk.');
     a.target = '_blank'; a.rel = 'noopener noreferrer';
-    f.append('Bukan situs resmi UT · ', a);
+    f.append('Bukan situs resmi Universitas Terbuka · ', a);
     c.append(k, f);
   }
   box.replaceChildren(c);
@@ -109,7 +119,7 @@ export function gerbang() {
   return new Promise(lanjut => {
     const stop = onAuthStateChanged(auth, async user => {
       if (!user) {
-        layar('PGSD Learning Hub', 'Masuk dengan akun Google untuk berlatih. Akun baru perlu disetujui admin.', [
+        layar('PGSD Learning Hub', 'Masuk dengan akun Google untuk mulai berlatih. Akun baru memerlukan persetujuan admin.', [
           ['Masuk dengan Google', (p, b) => {
             const t = b.querySelector('.lbl');
             b.disabled = true; t.textContent = 'Membuka Google…';
@@ -155,7 +165,7 @@ export function gerbang() {
             ganti]);
           return;
         }
-        layar('Menunggu persetujuan', 'Akun ' + user.email + ' sudah terdaftar. Soal bisa dibuka setelah disetujui admin.', [
+        layar('Menunggu persetujuan', 'Akun ini sudah terdaftar:\n' + user.email + '\nSoal dapat dibuka setelah admin menyetujui akun Anda.', [
           ulang,
           ['Hubungi admin', 'https://wa.me/6285201197548?text=' + encodeURIComponent('Halo admin, mohon setujui akun saya: ' + user.email)],
           ganti]);
