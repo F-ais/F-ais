@@ -62,15 +62,15 @@ function layar(judul, teks, tombol) {
     document.body.append(box);
   }
   const c = document.createElement('div');
-  c.className = 'card'; c.style.cssText = 'width:100%;max-width:400px;text-align:center;margin:auto';
-  const img = document.createElement('img'); img.src = 'pgsd-logo-simbol.png'; img.alt = ''; img.style.height = '56px';
-  const h = document.createElement('h1'); h.textContent = judul;
-  const p = document.createElement('p'); p.className = 'mu'; p.textContent = teks;
+  c.className = 'card'; c.style.cssText = 'width:100%;max-width:420px;box-sizing:border-box;text-align:center;margin:auto;padding:32px 24px 24px;border-top:4px solid var(--hi,#ffc53d)';
+  const img = document.createElement('img'); img.src = 'pgsd-logo-simbol.png'; img.alt = ''; img.style.cssText = 'display:block;height:64px;margin:0 auto';
+  const h = document.createElement('h1'); h.textContent = judul; h.style.cssText = 'font-size:1.35rem;line-height:1.3;margin:14px 0 6px';
+  const p = document.createElement('p'); p.className = 'mu'; p.textContent = teks; p.style.cssText = 'line-height:1.55;margin:0 0 20px;text-wrap:balance;overflow-wrap:anywhere';
   c.append(img, h, p);
   tombol.forEach(([label, aksi, utama]) => {
     const b = document.createElement(typeof aksi === 'string' ? 'a' : 'button');
     b.textContent = label; b.className = 'btn' + (utama ? '' : ' g');
-    b.style.cssText = 'display:block;width:100%;margin-top:10px;text-decoration:none';
+    b.style.cssText = 'display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;margin-top:10px;text-decoration:none';
     if (typeof aksi === 'string') { b.href = aksi; b.target = '_blank'; b.rel = 'noopener noreferrer'; }
     else { b.type = 'button'; b.onclick = () => aksi(p); }
     c.append(b);
