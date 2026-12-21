@@ -103,13 +103,14 @@ function layar(judul, teks, tombol, masukan) {
   });
   if (masukan) {
     const k = document.createElement('p'); k.className = 'mu'; k.textContent = 'Nama dan email Anda disimpan untuk mengatur akses.';
-    k.style.cssText = 'font-size:.8rem;line-height:1.5;margin:14px 0 0';
+    k.style.cssText = 'font-size:.8rem;line-height:1.5;margin:14px 0 0;text-wrap:balance';
     const f = document.createElement('div'); f.className = 'mu';
     f.style.cssText = 'font-size:.8rem;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)';
     const a = document.createElement('a'); a.className = 'wa'; a.textContent = 'Hubungi admin';
     a.href = 'https://wa.me/6285201197548?text=' + encodeURIComponent('Halo admin, saya butuh bantuan untuk masuk.');
     a.target = '_blank'; a.rel = 'noopener noreferrer';
-    f.append('Bukan situs resmi Universitas Terbuka · ', a);
+    f.append('Bukan situs resmi Universitas Terbuka', a);
+    a.style.cssText = 'display:block;width:max-content;margin:6px auto 0;white-space:nowrap';
     c.append(k, f);
   }
   box.replaceChildren(c);
