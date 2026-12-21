@@ -837,7 +837,7 @@ body:not(.qz) main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 /* === v13: beranda dua kolom di layar lebar === */
 .lp-a,.lp-b{min-width:0}
 .lp-ft{margin:8px 0 0;text-align:center;font-size:.8rem;line-height:1.5;color:var(--mu)}
-@media (min-width:1000px){
+@media (min-width:1400px){
  #lp main{max-width:1120px}
  .lp-cols{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
  .lp-cols>#cd{grid-column:2;grid-row:1}
@@ -985,7 +985,7 @@ body:has(#cetak)>*:not(#cetak){display:none!important}
 </style>
 <style>
 /* revisi v6.2: dua kolom di layar lebar */
-@media (min-width:1000px){
+@media (min-width:1400px){
 body:has(.hm) main{max-width:1080px}
 .hm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px;align-items:start}
 .hm-l,.hm-r{min-width:0}
@@ -1022,7 +1022,7 @@ body:has(.hm) main{max-width:1080px}
 .btn.tert{border-color:transparent;background:none;color:var(--mu);min-height:38px;font-weight:600;box-shadow:none}
 .hm .sgl{margin-top:20px}
 #app .hm .advd{border-radius:0}
-@media (min-width:1000px){
+@media (min-width:1400px){
 .hm>.hm-b{grid-column:1/-1;border-top:1px solid var(--bd);margin-top:20px;padding-top:16px}
 .hm>.w .row{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .rcard{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:20px;align-content:center}
@@ -1296,7 +1296,7 @@ draw();c.append($('div','sgl','Mode belajar'),mt,cfg);if(window.kartuCetak)c.app
     mc.append(md);{const ck=app.querySelector('#kartucetak');if(ck)ck.before(mc);else{const rbn=app.querySelector('button.mulai'),rw=rbn&&rbn.closest('.row');if(rw&&rw.parentNode)rw.parentNode.insertBefore(mc,rw);else app.append(mc)}}}
   {const kids=[...c.children];kids.forEach((e,i)=>{e._i=i});
    const isL=e=>e.classList.contains('eyb')||e.tagName==='H1'||e._i===2||e.classList.contains('pst')||e.classList.contains('w')||!!e.querySelector('.seg[aria-label="Pilih versi soal"]')||!!e.querySelector('button.rz');
-   const mq=matchMedia('(min-width:1000px)');c.classList.add('hm');
+   const mq=matchMedia('(min-width:1400px)');c.classList.add('hm');
    const isB=e=>e.classList.contains('w')||!!e.querySelector('button.rz');
    const lay=()=>{if(!c.isConnected)return;
      if(mq.matches&&!c._w){const L=$('div','hm-l'),R=$('div','hm-r');kids.filter(e=>!isB(e)).forEach(e=>(isL(e)?L:R).append(e));const B=kids.filter(isB);B.forEach(e=>e.classList.add('hm-b'));c.replaceChildren(L,R,...B);c._w=1}
