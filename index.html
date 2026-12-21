@@ -984,16 +984,6 @@ body:has(#cetak)>*:not(#cetak){display:none!important}
 #app .card{box-shadow:0 1px 2px rgba(22,32,74,.05),0 8px 20px -16px rgba(22,32,74,.25)}
 </style>
 <style>
-/* revisi v6.2: dua kolom di layar lebar */
-@media (min-width:1400px){
-body:has(.hm) main{max-width:1080px}
-.hm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px;align-items:start}
-.hm-l,.hm-r{min-width:0}
-.hm-r>.sgl:first-child{margin-top:0}
-.hm-r>.advd:first-child{margin-top:0}
-}
-</style>
-<style>
 /* revisi v6.3: kurangi bingkai, rapikan susunan */
 .rcard{padding:14px 16px}
 .rcard h1{font-size:1.05rem;margin:0 0 2px}
@@ -1022,14 +1012,6 @@ body:has(.hm) main{max-width:1080px}
 .btn.tert{border-color:transparent;background:none;color:var(--mu);min-height:38px;font-weight:600;box-shadow:none}
 .hm .sgl{margin-top:20px}
 #app .hm .advd{border-radius:0}
-@media (min-width:1400px){
-.hm>.hm-b{grid-column:1/-1;border-top:1px solid var(--bd);margin-top:20px;padding-top:16px}
-.hm>.w .row{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.rcard{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:20px;align-content:center}
-.rcard>h1,.rcard>.mu:not(.rnote){grid-column:1}
-.rcard>.row{grid-column:2;grid-row:1/span 2;align-self:center;margin-top:0}
-.rcard>.rnote{grid-column:1/-1}
-}
 </style>
 <style>
 /* latihan cepat: tautan kecil di bawah tombol utama */
@@ -1294,14 +1276,7 @@ draw();c.append($('div','sgl','Mode belajar'),mt,cfg);if(window.kartuCetak)c.app
       box.replaceChildren(f)};
     md.ontoggle=()=>{if(!md.open||st)return;st=1;box.replaceChildren($('div','mu','Memuat\u2026'));ensureData(c).then(()=>window.LOGIN.ambilSoal('ring_'+c.id).catch(()=>null)).then(isi).catch(()=>{st=0;box.replaceChildren($('div','mu','Ringkasan belum bisa dimuat. Tutup lalu buka lagi.'))})};
     mc.append(md);{const ck=app.querySelector('#kartucetak');if(ck)ck.before(mc);else{const rbn=app.querySelector('button.mulai'),rw=rbn&&rbn.closest('.row');if(rw&&rw.parentNode)rw.parentNode.insertBefore(mc,rw);else app.append(mc)}}}
-  {const kids=[...c.children];kids.forEach((e,i)=>{e._i=i});
-   const isL=e=>e.classList.contains('eyb')||e.tagName==='H1'||e._i===2||e.classList.contains('pst')||e.classList.contains('w')||!!e.querySelector('.seg[aria-label="Pilih versi soal"]')||!!e.querySelector('button.rz');
-   const mq=matchMedia('(min-width:1400px)');c.classList.add('hm');
-   const isB=e=>e.classList.contains('w')||!!e.querySelector('button.rz');
-   const lay=()=>{if(!c.isConnected)return;
-     if(mq.matches&&!c._w){const L=$('div','hm-l'),R=$('div','hm-r');kids.filter(e=>!isB(e)).forEach(e=>(isL(e)?L:R).append(e));const B=kids.filter(isB);B.forEach(e=>e.classList.add('hm-b'));c.replaceChildren(L,R,...B);c._w=1}
-     else if(!mq.matches&&c._w){c.replaceChildren(...kids);c._w=0}};
-   lay();mq.onchange=lay}
+  c.classList.add('hm');
   app.append(edl());
 }
 function start(list,mode,mins){try{const hs=history.state;if(hs&&hs.lp&&hs.d!==2)history.pushState({lp:1,d:2},'',location.href)}catch(e){}S={mode,mins:mins||0,list,orig:list.slice(),i:0,max:0,st:{},ans:{},fl:{},done:false,end:mins?Date.now()+mins*60000:0,sid:Date.now()};show()}

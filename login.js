@@ -54,8 +54,10 @@ export async function ambilSoal(id, v) {
   return JSON.parse(s.data().json);
 }
 
+const IKON_G = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+
 let box;
-function layar(judul, teks, tombol) {
+function layar(judul, teks, tombol, masukan) {
   if (!box) {
     box = document.createElement('div');
     box.style.cssText = 'position:fixed;inset:0;z-index:10000;background:var(--bg);color:var(--tx);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto';
@@ -66,15 +68,40 @@ function layar(judul, teks, tombol) {
   const img = document.createElement('img'); img.src = 'pgsd-logo-simbol.png'; img.alt = ''; img.style.cssText = 'display:block;height:64px;margin:0 auto';
   const h = document.createElement('h1'); h.textContent = judul; h.style.cssText = 'font-size:1.35rem;line-height:1.3;margin:14px 0 6px';
   const p = document.createElement('p'); p.className = 'mu'; p.textContent = teks; p.style.cssText = 'line-height:1.55;margin:0 0 20px;text-wrap:balance;overflow-wrap:anywhere';
-  c.append(img, h, p);
+  c.append(img, h);
+  if (masukan) {
+    const sj = document.createElement('div'); sj.className = 'mu'; sj.textContent = 'Latihan Soal UAS · Universitas Terbuka';
+    sj.style.cssText = 'margin:-2px 0 16px;font-weight:600';
+    c.append(sj);
+  }
+  c.append(p);
   tombol.forEach(([label, aksi, utama]) => {
     const b = document.createElement(typeof aksi === 'string' ? 'a' : 'button');
     b.textContent = label; b.className = 'btn' + (utama ? '' : ' g');
     b.style.cssText = 'display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;margin-top:10px;text-decoration:none';
     if (typeof aksi === 'string') { b.href = aksi; b.target = '_blank'; b.rel = 'noopener noreferrer'; }
-    else { b.type = 'button'; b.onclick = () => aksi(p); }
+    else { b.type = 'button'; b.onclick = () => aksi(p, b); }
+    if (masukan) {
+      // Tombol gaya Google: putih, ikon G ditanam langsung (tidak perlu berkas gambar)
+      b.className = 'btn g';
+      b.style.cssText += ';gap:10px;background:#fff;color:#1f1f1f;border:1px solid #747775';
+      const g = document.createElement('span'); g.style.cssText = 'display:flex;flex:none'; g.innerHTML = IKON_G;
+      const t = document.createElement('span'); t.textContent = label; t.className = 'lbl';
+      b.replaceChildren(g, t);
+    }
     c.append(b);
   });
+  if (masukan) {
+    const k = document.createElement('p'); k.className = 'mu'; k.textContent = 'Nama dan email Anda dicatat untuk mengatur akses.';
+    k.style.cssText = 'font-size:.8rem;line-height:1.5;margin:14px 0 0';
+    const f = document.createElement('div'); f.className = 'mu';
+    f.style.cssText = 'font-size:.8rem;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)';
+    const a = document.createElement('a'); a.className = 'wa'; a.textContent = 'Hubungi admin';
+    a.href = 'https://wa.me/6285201197548?text=' + encodeURIComponent('Halo admin, saya butuh bantuan untuk masuk.');
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+    f.append('Bukan situs resmi UT · ', a);
+    c.append(k, f);
+  }
   box.replaceChildren(c);
 }
 
@@ -82,8 +109,21 @@ export function gerbang() {
   return new Promise(lanjut => {
     const stop = onAuthStateChanged(auth, async user => {
       if (!user) {
-        layar('PGSD Learning Hub', 'Masuk dengan akun Google untuk berlatih. Nama dan email Anda dicatat untuk mengatur akses.', [
-          ['Masuk dengan Google', p => masuk().catch(e => { p.textContent = 'Login belum berhasil (' + e.code + '). Izinkan pop-up lalu coba lagi.'; }), true]]);
+        layar('PGSD Learning Hub', 'Masuk dengan akun Google untuk berlatih. Akun baru perlu disetujui admin.', [
+          ['Masuk dengan Google', (p, b) => {
+            const t = b.querySelector('.lbl');
+            b.disabled = true; t.textContent = 'Membuka Google…';
+            masuk().catch(e => {
+              b.disabled = false; t.textContent = 'Masuk dengan Google';
+              p.setAttribute('role', 'alert');
+              p.textContent = ({
+                'auth/popup-closed-by-user': 'Jendela Google ditutup sebelum selesai. Coba masuk lagi.',
+                'auth/cancelled-popup-request': 'Proses masuk dibatalkan. Coba sekali lagi.',
+                'auth/popup-blocked': 'Jendela Google diblokir browser. Izinkan pop-up, lalu coba lagi.',
+                'auth/network-request-failed': 'Tidak ada koneksi. Periksa internet, lalu coba lagi.'
+              })[e.code] || 'Belum berhasil masuk. Coba lagi atau hubungi admin (kode: ' + e.code + ').';
+            });
+          }, true]], true);
         return;
       }
       // Layar tunggu hanya muncul bila pemeriksaan lama, agar tidak berkedip seperti diminta login ulang
