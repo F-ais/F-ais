@@ -102,15 +102,15 @@ function layar(judul, teks, tombol, masukan) {
     c.append(b);
   });
   if (masukan) {
-    const k = document.createElement('p'); k.className = 'mu'; k.textContent = 'Nama dan email Anda disimpan untuk mengatur akses.';
+    const k = document.createElement('p'); k.className = 'mu'; k.textContent = 'Nama dan email Anda disimpan.';
     k.style.cssText = 'font-size:.8rem;line-height:1.5;margin:14px 0 0;text-wrap:balance';
     const f = document.createElement('div'); f.className = 'mu';
     f.style.cssText = 'font-size:.8rem;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)';
     const a = document.createElement('a'); a.className = 'wa'; a.textContent = 'Hubungi admin';
     a.href = 'https://wa.me/6285201197548?text=' + encodeURIComponent('Halo admin, saya butuh bantuan untuk masuk.');
     a.target = '_blank'; a.rel = 'noopener noreferrer';
-    f.append('Bukan situs resmi Universitas Terbuka', a);
-    a.style.cssText = 'display:block;width:max-content;margin:6px auto 0;white-space:nowrap';
+    f.append('Bukan situs resmi UT · ', a);
+    a.style.whiteSpace = 'nowrap';
     c.append(k, f);
   }
   box.replaceChildren(c);
@@ -120,7 +120,7 @@ export function gerbang() {
   return new Promise(lanjut => {
     const stop = onAuthStateChanged(auth, async user => {
       if (!user) {
-        layar('PGSD Learning Hub', 'Masuk dengan akun Google untuk mulai berlatih. Akun baru memerlukan persetujuan admin.', [
+        layar('PGSD Learning Hub', '', [
           ['Masuk dengan Google', (p, b) => {
             const t = b.querySelector('.lbl');
             b.disabled = true; t.textContent = 'Membuka Google…';
@@ -166,7 +166,7 @@ export function gerbang() {
             ganti]);
           return;
         }
-        layar('Menunggu persetujuan', 'Akun ini sudah terdaftar:\n' + user.email + '\nSoal dapat dibuka setelah admin menyetujui akun Anda.', [
+        layar('Menunggu persetujuan', '\n' + user.email + '\nSoal terbuka setelah akun disetujui admin.', [
           ulang,
           ['Hubungi admin', 'https://wa.me/6285201197548?text=' + encodeURIComponent('Halo admin, mohon setujui akun saya: ' + user.email)],
           ganti]);
