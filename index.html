@@ -1808,7 +1808,7 @@ function z2(n){return (n<10?'0':'')+n}
 function isoD(d){return d.getFullYear()+'-'+z2(d.getMonth()+1)+'-'+z2(d.getDate())}
 function dm(d){return d.getDate()+' '+MON[d.getMonth()]}
 function dmy(d){return dm(d)+' '+d.getFullYear()}
-function rng(x){if(+x.s===+x.e)return dmy(x.s);return (x.s.getFullYear()===x.e.getFullYear()?dm(x.s):dmy(x.s))+' \u2013 '+dmy(x.e)}
+function rng(x){if(+x.s===+x.e)return dmy(x.s);if(x.s.getFullYear()===x.e.getFullYear()&&x.s.getMonth()===x.e.getMonth())return x.s.getDate()+'\u2013'+dmy(x.e);return (x.s.getFullYear()===x.e.getFullYear()?dm(x.s):dmy(x.s))+' \u2013 '+dmy(x.e)}
 function ago(x){var d=df(x.e,TODAY);if(d<1)return 'Hari ini';if(d<7)return d+' hari lalu';if(d<30)return Math.floor(d/7)+' minggu lalu';return Math.floor(d/30)+' bulan lalu'}
 function ld(k,f){try{var v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -1931,7 +1931,7 @@ function addForm(){
  r.append(ok,cn);c.append(el('b','','Tambah jadwal pribadi'),lb('Nama kegiatan','kj-t'),t,lb('Tanggal mulai','kj-s'),s,lb('Tanggal selesai (boleh dikosongkan)','kj-e'),e,er,r);
  setTimeout(function(){t.focus()},60);return c}
 function vSaya(){
- var f=document.createDocumentFragment(),inf=el('div','mn-card');inf.append(el('b','','Pengingat bawaan'),el('div','mu','Aktif untuk kegiatan penting seperti tutorial, TAPS, ujian, dan pengumuman nilai. Pengaturan ini tidak dapat diubah. Pengingat hanya muncul saat aplikasi dibuka; aktifkan notifikasi agar tampil sebagai pemberitahuan.'));f.append(inf);
+ var f=document.createDocumentFragment(),inf=el('div','mn-card');inf.append(el('b','','Pengingat bawaan'),el('div','mu','Aktif untuk tutorial, TAPS, ujian, dan nilai. Nyalakan notifikasi agar muncul sebagai pemberitahuan.'));f.append(inf);
  if(adding)f.append(addForm());
  else{var ab=el('button','mn-btn','Tambah jadwal pribadi');ab.type='button';ab.onclick=function(){adding=true;err='';keep(paint)};f.append(ab)}
  f.append(notifBtn());
@@ -1945,7 +1945,7 @@ function paint(){
   var b=pill(t[1],tab===t[0],function(){tab=t[0];flt='all';fOpen=false;adding=false;err='';jump();paint()});b.setAttribute('role','tab');b.setAttribute('aria-selected',String(tab===t[0]));b.removeAttribute('aria-pressed');tabBox.append(b)});
  fltBox.replaceChildren();
  var curN=flt==='all'?base.length:(cnt[flt]||0),fb=el('button','kj-fb'+(flt!=='all'?' on':''));fb.type='button';fb.setAttribute('aria-expanded',String(fOpen));
- fb.append(el('span','',flt==='all'?'Semua kategori':JD_CAT[flt][0]),el('span','mu',' \u00b7 '+curN+' kegiatan'),el('i','kj-chv'));
+ fb.append(el('span','',flt==='all'?'Semua kategori':JD_CAT[flt][0]),el('span','mu',' \u00b7 '+(tab==='saya'?base.filter(function(x){return (flt==='all'||x.k===flt)&&st(x)!=='done'}).length+' aktif \u00b7 ':'')+curN+' kegiatan'),el('i','kj-chv'));
  fb.onclick=function(){fOpen=!fOpen;keep(paint)};fltBox.append(fb);
  if(fOpen){var pn=el('div','tabs kj-fp');
   pn.append(pill('Semua '+base.length,flt==='all',function(){flt='all';fOpen=false;keep(paint)}));
