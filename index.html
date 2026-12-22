@@ -1019,11 +1019,14 @@ body:has(#cetak)>*:not(#cetak){display:none!important}
 @media (hover:hover){.row .qk:hover{background:var(--anb)}}
 </style>
 <style>
-.air{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-.air .rpt{margin-top:0}
+.air{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;margin-top:12px}
+.air .rpt,.air .aib{margin-top:0;justify-content:center;text-align:center;min-width:0}
+.air>.aip{grid-column:1/-1}
+.aip .air{grid-template-columns:repeat(3,1fr)}
+@media(max-width:340px){.air,.aip .air{grid-template-columns:1fr}}
 .aib{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1.5px solid var(--bd);border-radius:10px;background:transparent;color:var(--ac);font:600 .85rem var(--sans);text-decoration:none;cursor:pointer}
 .aib:hover{border-color:var(--ac)}
-.aip{flex-basis:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card)}
+.aip{padding:12px 14px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card)}
 .aip[hidden],.aip [hidden]{display:none}
 </style>
 </head><body><div id="spl" role="status" aria-label="Memuat PGSD Learning Hub"><img class="sl-l" src="pgsd-logo-horizontal.png" alt="PGSD Learning Hub" width="340" height="113"><img class="sl-d" src="pgsd-icon-512.png" alt="PGSD Learning Hub" width="132" height="132"><div class="sbar"><div id="splb"></div></div><span id="splt"></span><div class="sby"><i>BY</i><b>FAIZ</b></div></div>
@@ -1386,10 +1389,10 @@ function aiRow(q,sj){sj=sj||CUR;
   function fb(t,a){ta.value=t;ta.hidden=false;ta.focus();ta.select();lk.textContent='Buka '+a[1];lk.href=a[2];lk.hidden=false;st.textContent='Tidak bisa menyalin otomatis. Salin teks di bawah secara manual, lalu buka '+a[1]+'.'}
   tg.onclick=function(){const o=pn.hidden;pn.hidden=!o;tg.setAttribute('aria-expanded',String(o))};
   pn.append(hd,bt,st,ta,lk);row.append(tg,reportEl(q,sj),pn);return row}
-function noteBox(q){const o=rdN(CUR),d=$('div','nt'),ta=document.createElement('textarea'),st=$('div','mu','');
-  ta.className='nta';ta.rows=2;ta.placeholder='Tulis pengingat untuk soal ini (tersimpan di perangkat ini)';ta.value=o[q.n]||'';ta.setAttribute('aria-label','Catatan pribadi untuk soal ini');
+function noteBox(q){const o=rdN(CUR),d=$('div','nt'),ta=document.createElement('textarea'),HNT='Catatan tersimpan otomatis di perangkat ini.',st=$('div','mu',HNT);
+  ta.className='nta';ta.rows=2;ta.placeholder='Tulis catatan untuk soal ini';ta.value=o[q.n]||'';ta.setAttribute('aria-label','Catatan pribadi untuk soal ini');
   const fit=()=>{ta.style.height='auto';ta.style.height=Math.max(ta.scrollHeight+2,60)+'px'};
-  const sv=()=>{const x=rdN(CUR);if(ta.value.trim())x[q.n]=ta.value;else delete x[q.n];wrN(CUR,x);st.textContent=ta.value.trim()?'Tersimpan':''};
+  const sv=()=>{const x=rdN(CUR);if(ta.value.trim())x[q.n]=ta.value;else delete x[q.n];wrN(CUR,x);st.textContent=ta.value.trim()?'Tersimpan di perangkat ini':HNT};
   let t=null;ta.oninput=()=>{fit();clearTimeout(t);st.textContent='Menyimpan...';t=setTimeout(sv,400)};ta.onblur=()=>{clearTimeout(t);sv()};
   d.append($('div','pt3','\ud83d\udcdd Catatan saya'),ta,st);setTimeout(fit,0);return d}
 const centerCur=el=>{const g=el&&el.querySelector('.grid'),c=g&&g.querySelector('.nb.cur');if(g&&c&&g.scrollWidth>g.clientWidth+2)g.scrollLeft=c.offsetLeft-g.clientWidth/2+c.offsetWidth/2};
